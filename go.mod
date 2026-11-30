@@ -6,7 +6,7 @@ toolchain go1.27.4
 
 require (
 	github.com/highfivelabs/krm-rest-runtime v0.0.0-20261125153350-fad382d05df5
-	k8s.io/api v0.37.0
+	k8s.io/api v0.37.2
 	k8s.io/apimachinery v0.37.2
 	sigs.k8s.io/controller-runtime v0.25.3
 )

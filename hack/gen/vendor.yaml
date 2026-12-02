@@ -16,7 +16,7 @@ terraform:
 specs:
 - file: specs/confluent.yaml
   url: https://docs.confluent.io/cloud/current/openapi.yaml
-  sha256: 4d2a5f295d93781c8bc125c319c3b9f4aa22052390021b710291545e5c01c956
+  sha256: 57b21a7c19cecf30cc7d267369a14a112c866f1eaaf178ca4e0e1ead6bfba422
 # Required query parameters filled from the spec: Confluent Cloud reads,
 # updates and deletes most resources only with ?environment=<the spec's
 # environment.id> (and Tableflow's with ?spec.kafka_cluster=...).

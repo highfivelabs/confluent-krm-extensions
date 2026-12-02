@@ -79,4 +79,5 @@ tableflow,/tableflow/v1/tableflow-topics/{display_name},crud,confluent_tableflow
 usm,/usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name},crud,,,
 usm,/usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name}/config,settings,,,
 usm,/usm/v1/connect-clusters/{id},crud,,,
+usm,/usm/v1/connect-clusters/{id}/management-mode,settings,,,
 usm,/usm/v1/kafka-clusters/{id},crud,,,

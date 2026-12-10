@@ -54,6 +54,15 @@ spec:
               description:
                 description: A human readable description for the API key
                 type: string
+              expires_at:
+                description: 'The UTC date on which this API key expires, as an ISO 8601 date (YYYY-MM-DD). The key remains valid
+
+                  through the end of this date and expires at 23:59:59Z. Once expired, the key is rejected for
+
+                  authentication; access to some services may continue briefly while the expiration propagates.
+
+                  '
+                type: string
               owner:
                 description: The owner to which this belongs. The owner can be one of iam.v2.User, iam.v2.ServiceAccount.
                 type: object

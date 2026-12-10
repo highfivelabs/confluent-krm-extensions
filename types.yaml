@@ -69,6 +69,7 @@ kinds:
     param: id
     from: id
   createOnly:
+  - expires_at
   - owner
   - resource
   envelope: spec
@@ -82,6 +83,7 @@ kinds:
       resource_name: example-resource-name
     display_name: example-display-name
   serverFields:
+    created_by: u-a83k9b
     secret: R15hoiDIq8Nxu/lY4mPO3DwAVIfU5W7OI+efsB607mLgHTnVW5XJGVqX2ysDx987
   secretOutputs:
   - secret

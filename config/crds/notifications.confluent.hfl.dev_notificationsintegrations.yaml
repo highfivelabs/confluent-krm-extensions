@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: confluent_notifications_integration
     hfl.dev/api-path: /notifications/v1/integrations/{id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: notifications.confluent.hfl.dev
   scope: Namespaced

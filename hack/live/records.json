@@ -148,15 +148,19 @@
     "lastPass": "2026-11-20T23:57:29Z"
   },
   "NotificationsIntegration.notifications.confluent.hfl.dev": {
-    "result": "fail",
+    "result": "pass",
     "steps": [
-      "create"
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
     ],
-    "reason": "read (right after create: the API should answer what was sent): Ready reason Updated, want [Unchanged]: the API answers target = {\"kind\":\"Webhook\"}, sent {\"kind\":\"Webhook\",\"url\":\"https://example.com/hfl-live\"}",
-    "run": "hfl-live-2611202356-ee33",
-    "date": "2026-11-20T23:57:00Z",
+    "run": "hfl-live-2612100038-233b",
+    "date": "2026-12-10T00:39:04Z",
     "target": "Confluent Cloud trial",
-    "lastPass": "2026-11-17T01:33:31Z"
+    "lastPass": "2026-12-10T00:39:04Z"
   },
   "NotificationsResourcePreference.notifications.confluent.hfl.dev": {
     "result": "pass",
@@ -215,6 +219,19 @@
     "date": "2026-11-20T23:57:09Z",
     "target": "Confluent Cloud trial",
     "lastPass": "2026-11-20T23:57:09Z"
+  },
+  "ProviderIntegrationV2.provider.confluent.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100038-233b",
+    "date": "2026-12-10T00:39:12Z",
+    "target": "Confluent Cloud trial",
+    "lastPass": "2026-12-10T00:39:12Z"
   },
   "ServiceAccount.service.confluent.hfl.dev": {
     "result": "pass",

@@ -1,15 +1,20 @@
 {
-  "recorded": "2026-11-20T23:57:30Z",
+  "recorded": "2026-12-10T00:39:12Z",
   "target": "Confluent Cloud trial",
+  "vars": {
+    "env": "env-oj2zpx",
+    "envcrn": "crn://confluent.cloud/organization=ad2fbe08-9a81-4047-aa64-46231ae9af33/environment=env-oj2zpx",
+    "sa": "sa-v1m5210"
+  },
   "interactions": [
     {
       "method": "DELETE",
-      "path": "/iam/v2/service-accounts/sa-5m3099z",
+      "path": "/iam/v2/service-accounts/sa-v1m5210",
       "status": 204
     },
     {
       "method": "DELETE",
-      "path": "/org/v2/environments/env-qqkyyd",
+      "path": "/org/v2/environments/env-oj2zpx",
       "status": 204
     }
   ]

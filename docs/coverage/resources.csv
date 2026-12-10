@@ -22,6 +22,7 @@ dek-registry,/dek-registry/v1/keks/{name},crud,confluent_schema_registry_kek,,Sc
 dek-registry,/dek-registry/v1/keks/{name}/deks/{subject},crud,confluent_schema_registry_dek,,SchemaRegistryDek
 fcpm,/fcpm/v2/compute-pool-config,settings,confluent_flink_compute_pool_config,,FlinkComputePoolConfig
 fcpm,/fcpm/v2/compute-pools/{id},crud,confluent_flink_compute_pool,,FlinkComputePool
+iam,/iam/v2/api-key-org-settings,settings,,,
 iam,/iam/v2/api-keys/{id},crud,confluent_api_key,,ApiKey
 iam,/iam/v2/certificate-authorities/{certificate_authority_id}/identity-pools/{id},crud,confluent_certificate_pool,,CertificatePool
 iam,/iam/v2/certificate-authorities/{id},crud,confluent_certificate_authority,,CertificateAuthority

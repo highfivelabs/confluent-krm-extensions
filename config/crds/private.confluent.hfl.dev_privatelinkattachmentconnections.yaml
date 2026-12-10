@@ -49,56 +49,38 @@ spec:
             type: object
             properties:
               display_name:
-                description: The name of the PrivateLink attachment connection.
                 type: string
               cloud:
-                description: The cloud-specific PrivateLink attachment connection details.
                 type: object
                 properties:
                   kind:
-                    description: PrivateLinkAttachmentConnection kind.
                     type: string
                     enum:
                     - AwsPrivateLinkAttachmentConnection
                     - AzurePrivateLinkAttachmentConnection
                     - GcpPrivateLinkAttachmentConnection
                   vpc_endpoint_id:
-                    description: Id of a VPC Endpoint that is connected to the VPC Endpoint service.
                     type: string
                   private_endpoint_resource_id:
-                    description: 'Resource Id of the PrivateEndpoint that is connected to the PrivateLink service.
-
-                      '
                     type: string
                   private_service_connect_connection_id:
-                    description: Id of the Private Service connection.
                     type: string
                 required:
                 - kind
               environment:
-                description: The environment to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               private_link_attachment:
-                description: The private_link_attachment to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -145,6 +127,10 @@ spec:
               message: spec.environment is required (or set it from spec.fieldRefs.environment or spec.secretRefs.environment)
             - rule: has(self.private_link_attachment) || (has(self.fieldRefs) && 'private_link_attachment' in self.fieldRefs) || (has(self.secretRefs) && 'private_link_attachment' in self.secretRefs)
               message: spec.private_link_attachment is required (or set it from spec.fieldRefs.private_link_attachment or spec.secretRefs.private_link_attachment)
+            - rule: "!has(self.environment) || has(self.environment.id) || (has(self.fieldRefs) && 'environment.id' in self.fieldRefs)"
+              message: spec.environment.id is required (or set it from spec.fieldRefs.environment.id)
+            - rule: "!has(self.private_link_attachment) || has(self.private_link_attachment.id) || (has(self.fieldRefs) && 'private_link_attachment.id' in self.fieldRefs)"
+              message: spec.private_link_attachment.id is required (or set it from spec.fieldRefs.private_link_attachment.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

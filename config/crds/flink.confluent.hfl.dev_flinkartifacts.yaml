@@ -49,46 +49,32 @@ spec:
             type: object
             properties:
               cloud:
-                description: Cloud provider where the Flink Artifact archive is uploaded.
                 type: string
               region:
-                description: The Cloud provider region the Flink Artifact archive is uploaded.
                 type: string
               environment:
-                description: Environment the Flink Artifact belongs to.
                 type: string
               display_name:
-                description: Unique name of the Flink Artifact per cloud, region, environment scope.
                 type: string
               class:
-                description: Java class or alias for the artifact as provided by developer. Deprecated
                 type: string
               content_format:
-                description: Archive format of the Flink Artifact.
                 type: string
               description:
-                description: Description of the Flink Artifact.
                 type: string
               documentation_link:
-                description: Documentation link of the Flink Artifact.
                 type: string
               runtime_language:
-                description: Runtime language of the Flink Artifact.
                 type: string
               upload_source:
-                description: Upload source of the Flink Artifact source.
                 type: object
                 properties:
                   metadata:
                     type: object
                     properties: {}
                   location:
-                    description: 'Location of the Flink Artifact source.
-
-                      '
                     type: string
                   upload_id:
-                    description: Upload ID returned by the `/presigned-upload-url` API. This field returns an empty string in all responses.
                     type: string
               connectionRef:
                 type: object

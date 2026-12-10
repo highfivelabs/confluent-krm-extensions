@@ -69,104 +69,65 @@ spec:
                     additionalProperties:
                       type: string
               name:
-                description: The user-provided name of the resource, unique within the Kafka cluster. May contain ASCII alphanumerics, '.', '_' and '-'; must not be '.' or '..'; max length 249.
                 type: string
               spec:
-                description: The specifications of the Materialized Table.
                 type: object
                 properties:
                   kafka_cluster_id:
-                    description: 'The ID of the Kafka cluster hosting the Materialized Table''s topic.
-
-                      This value must match the `kafka_cluster_id` path parameter.
-
-                      It is immutable after creation and is ignored or rejected on update if changed.'
                     type: string
                   compute_pool_id:
-                    description: 'The id associated with the compute pool in context.
-
-                      If not specified, the materialized table will use the default compute pool. The default pool is automatically determined by the system.'
                     type: string
                   principal:
-                    description: The id of a principal this Materialized Table query runs as.
                     type: string
                   stopped:
-                    description: Indicates whether the Materialized Table query should be stopped.
                     type: boolean
                   scaling:
-                    description: Mutable scaling configuration for this Materialized Table.
                     type: object
                     properties:
                       baseline_cfu:
-                        description: 'The baseline number of Confluent Flink Units (CFUs) targeted for the statement.
-
-                          This is a best-effort target rather than a guarantee, and the statement may auto-scale above it.
-
-                          '
                         type: integer
                   table_options:
-                    description: Defines configuration properties for the table, equivalent to the SQL 'WITH' clause
                     type: object
                     additionalProperties:
                       type: string
                   session_options:
-                    description: Session configurations equivalent to the SQL 'SET' statement. Only applicable on creation; ignored on update.
                     type: object
                     additionalProperties:
                       type: string
                   columns:
-                    description: Details of each column in Materialized Table resource. If columns are not specified, we infer from query. If it's specified it must be compatible with the types in the query.
                     type: array
                     items:
-                      description: Details of a column in the Materialized Table.
                       type: object
                       properties:
                         name:
-                          description: The name of the column.
                           type: string
                         type:
                           type: object
                           properties:
                             type:
-                              description: 'The data type of the column, for example `INTEGER`, `VARCHAR`, `ARRAY`, `MAP`, `ROW` or `VARIANT`.
-
-                                '
                               type: string
                             nullable:
-                              description: Indicates whether values in this column can be null.
                               type: boolean
                             length:
-                              description: The length of the data type.
                               type: integer
                             precision:
-                              description: The precision of the data type.
                               type: integer
                             scale:
-                              description: The scale of the data type.
                               type: integer
                             key_type:
-                              description: The type of the key in the data type (if applicable).
                               type: object
                               properties:
                                 type:
-                                  description: 'The data type of the column, for example `INTEGER`, `VARCHAR`, `ARRAY`, `MAP`, `ROW` or `VARIANT`.
-
-                                    '
                                   type: string
                                 nullable:
-                                  description: Indicates whether values in this column can be null.
                                   type: boolean
                                 length:
-                                  description: The length of the data type.
                                   type: integer
                                 precision:
-                                  description: The precision of the data type.
                                   type: integer
                                 scale:
-                                  description: The scale of the data type.
                                   type: integer
                                 key_type:
-                                  description: The type of the key in the data type (if applicable).
                                   type: object
                                   properties:
                                     type:
@@ -197,7 +158,6 @@ spec:
                                   - nullable
                                   - type
                                 value_type:
-                                  description: The type of the value in the data type (if applicable).
                                   type: object
                                   properties:
                                     type:
@@ -228,7 +188,6 @@ spec:
                                   - nullable
                                   - type
                                 element_type:
-                                  description: The type of the element in the data type (if applicable).
                                   type: object
                                   properties:
                                     type:
@@ -259,45 +218,32 @@ spec:
                                   - nullable
                                   - type
                                 fields:
-                                  description: The fields of the element in the data type (if applicable).
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 resolution:
-                                  description: The resolution of the data type (if applicable).
                                   type: string
                                 fractional_precision:
-                                  description: The fractional precision of the data type (if applicable).
                                   type: integer
                                 class_name:
-                                  description: The class name of the structured data type (if applicable).
                                   type: string
                               required:
                               - nullable
                               - type
                             value_type:
-                              description: The type of the value in the data type (if applicable).
                               type: object
                               properties:
                                 type:
-                                  description: 'The data type of the column, for example `INTEGER`, `VARCHAR`, `ARRAY`, `MAP`, `ROW` or `VARIANT`.
-
-                                    '
                                   type: string
                                 nullable:
-                                  description: Indicates whether values in this column can be null.
                                   type: boolean
                                 length:
-                                  description: The length of the data type.
                                   type: integer
                                 precision:
-                                  description: The precision of the data type.
                                   type: integer
                                 scale:
-                                  description: The scale of the data type.
                                   type: integer
                                 key_type:
-                                  description: The type of the key in the data type (if applicable).
                                   type: object
                                   properties:
                                     type:
@@ -328,7 +274,6 @@ spec:
                                   - nullable
                                   - type
                                 value_type:
-                                  description: The type of the value in the data type (if applicable).
                                   type: object
                                   properties:
                                     type:
@@ -359,7 +304,6 @@ spec:
                                   - nullable
                                   - type
                                 element_type:
-                                  description: The type of the element in the data type (if applicable).
                                   type: object
                                   properties:
                                     type:
@@ -390,45 +334,32 @@ spec:
                                   - nullable
                                   - type
                                 fields:
-                                  description: The fields of the element in the data type (if applicable).
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 resolution:
-                                  description: The resolution of the data type (if applicable).
                                   type: string
                                 fractional_precision:
-                                  description: The fractional precision of the data type (if applicable).
                                   type: integer
                                 class_name:
-                                  description: The class name of the structured data type (if applicable).
                                   type: string
                               required:
                               - nullable
                               - type
                             element_type:
-                              description: The type of the element in the data type (if applicable).
                               type: object
                               properties:
                                 type:
-                                  description: 'The data type of the column, for example `INTEGER`, `VARCHAR`, `ARRAY`, `MAP`, `ROW` or `VARIANT`.
-
-                                    '
                                   type: string
                                 nullable:
-                                  description: Indicates whether values in this column can be null.
                                   type: boolean
                                 length:
-                                  description: The length of the data type.
                                   type: integer
                                 precision:
-                                  description: The precision of the data type.
                                   type: integer
                                 scale:
-                                  description: The scale of the data type.
                                   type: integer
                                 key_type:
-                                  description: The type of the key in the data type (if applicable).
                                   type: object
                                   properties:
                                     type:
@@ -459,7 +390,6 @@ spec:
                                   - nullable
                                   - type
                                 value_type:
-                                  description: The type of the value in the data type (if applicable).
                                   type: object
                                   properties:
                                     type:
@@ -490,7 +420,6 @@ spec:
                                   - nullable
                                   - type
                                 element_type:
-                                  description: The type of the element in the data type (if applicable).
                                   type: object
                                   properties:
                                     type:
@@ -521,24 +450,19 @@ spec:
                                   - nullable
                                   - type
                                 fields:
-                                  description: The fields of the element in the data type (if applicable).
                                   type: array
                                   items:
                                     x-kubernetes-preserve-unknown-fields: true
                                 resolution:
-                                  description: The resolution of the data type (if applicable).
                                   type: string
                                 fractional_precision:
-                                  description: The fractional precision of the data type (if applicable).
                                   type: integer
                                 class_name:
-                                  description: The class name of the structured data type (if applicable).
                                   type: string
                               required:
                               - nullable
                               - type
                             fields:
-                              description: The fields of the element in the data type (if applicable).
                               type: array
                               items:
                                 type: object
@@ -553,42 +477,33 @@ spec:
                                 - field_type
                                 - name
                             resolution:
-                              description: The resolution of the data type (if applicable).
                               type: string
                             fractional_precision:
-                              description: The fractional precision of the data type (if applicable).
                               type: integer
                             class_name:
-                              description: The class name of the structured data type (if applicable).
                               type: string
                           required:
                           - nullable
                           - type
                         comment:
-                          description: A comment or description for the column.
                           type: string
                         kind:
-                          description: The kind of column.
                           type: string
                           enum:
                           - Physical
                           - Metadata
                           - Computed
                         metadata_key:
-                          description: The system metadata key to reference.
                           type: string
                         virtual:
-                          description: Indicates if the metadata column is virtual.
                           type: boolean
                         expression:
-                          description: The SQL expression used to compute the column value.
                           type: string
                       required:
                       - kind
                       - name
                       - type
                   watermark:
-                    description: Watermark strategy for the Materialized Table resource.
                     type: object
                     properties:
                       column:
@@ -596,105 +511,46 @@ spec:
                       expression:
                         type: string
                   constraints:
-                    description: Specify table constraints.
                     type: array
                     items:
-                      description: A constraint on the materialized table.
                       type: object
                       properties:
                         name:
                           type: string
                         type:
-                          description: The type of constraint.
                           type: string
                         columns:
                           type: array
                           items:
                             type: string
                         enforced:
-                          description: Whether the constraint is enforced.
                           type: boolean
                   distribution:
-                    description: Only applicable on creation; ignored on update.
                     type: object
                     properties:
                       kind:
-                        description: 'The kind of distribution. When omitted, the distribution algorithm is
-
-                          connector-dependent, which is the case for a table declared with a
-
-                          bucket count but no bucket keys.
-
-                          '
                         type: string
                       keys:
                         type: array
                         items:
                           type: string
                       bucket_count:
-                        description: The number of buckets.
                         type: integer
                   query:
-                    description: Contains the query section (usually starting with a SELECT) of the latest Materialized Table.
                     type: string
                   start_mode:
-                    description: 'Controls where the Materialized Table begins reading source data on
-
-                      initial creation and on each evolution. When omitted, defaults to
-
-                      `RESUME_OR_FROM_BEGINNING`.
-
-                      '
                     type: object
                     properties:
                       kind:
-                        description: 'The start mode strategy.
-
-
-                          - `FROM_BEGINNING` reprocesses all available data from the source(s), starting from the beginning of history.
-
-                          - `FROM_NOW` consumes from the latest stream record, or from a past point obtained by subtracting `time_interval` from the current time.
-
-                          - `FROM_TIMESTAMP` begins processing from the absolute point in time given by `timestamp`. `timestamp` is required.
-
-                          - `RESUME_O'
                         type: string
                       timestamp:
-                        description: 'Absolute point in time to start processing from. Required when
-
-                          `kind` is `FROM_TIMESTAMP` or `RESUME_OR_FROM_TIMESTAMP`; ignored
-
-                          otherwise. Must be an RFC 3339 timestamp that includes a time
-
-                          offset (either `Z` for UTC or an explicit offset such as
-
-                          `+02:00` or `-07:00`); the offset alone determines the exact
-
-                          timezone.
-
-                          '
                         type: string
                       time_interval:
-                        description: 'Lookback interval applied to the `FROM_NOW` semantics. Only
-
-                          meaningful when `kind` is `FROM_NOW` or `RESUME_OR_FROM_NOW`.
-
-                          When set, consumption starts from a past point obtained by
-
-                          subtracting this interval from the current time (e.g.
-
-                          `1 HOURS` means "start from one hour ago"). When omitted with
-
-                          `FROM_NOW`, consumption starts from the latest stream record.
-
-                          '
                         type: object
                         properties:
                           interval:
-                            description: Numeric value of the time interval.
                             type: integer
                           time_unit:
-                            description: Unit of time for the interval.
                             type: string
                         required:
                         - interval
@@ -702,7 +558,6 @@ spec:
                     required:
                     - kind
                 required:
-                - kafka_cluster_id
                 - query
               connectionRef:
                 type: object
@@ -756,6 +611,8 @@ spec:
               message: spec.organizationID is required (or set it from spec.fieldRefs.organizationID)
             - rule: has(self.spec) || (has(self.fieldRefs) && 'spec' in self.fieldRefs) || (has(self.secretRefs) && 'spec' in self.secretRefs)
               message: spec.spec is required (or set it from spec.fieldRefs.spec or spec.secretRefs.spec)
+            - rule: "!has(self.spec) || has(self.spec.kafka_cluster_id) || (has(self.fieldRefs) && 'spec.kafka_cluster_id' in self.fieldRefs)"
+              message: spec.spec.kafka_cluster_id is required (or set it from spec.fieldRefs.spec.kafka_cluster_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

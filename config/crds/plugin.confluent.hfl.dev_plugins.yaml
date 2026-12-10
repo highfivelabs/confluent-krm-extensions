@@ -49,26 +49,18 @@ spec:
             type: object
             properties:
               cloud:
-                description: Cloud provider where the Custom Connect Plugin archive is uploaded.
                 type: string
               display_name:
-                description: Display name of Custom Connect Plugin.
                 type: string
               description:
-                description: Description of Custom Connect Plugin.
                 type: string
               environment:
-                description: The environment to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -115,6 +107,8 @@ spec:
               message: spec.display_name is required (or set it from spec.fieldRefs.display_name or spec.secretRefs.display_name)
             - rule: has(self.environment) || (has(self.fieldRefs) && 'environment' in self.fieldRefs) || (has(self.secretRefs) && 'environment' in self.secretRefs)
               message: spec.environment is required (or set it from spec.fieldRefs.environment or spec.secretRefs.environment)
+            - rule: "!has(self.environment) || has(self.environment.id) || (has(self.fieldRefs) && 'environment.id' in self.fieldRefs)"
+              message: spec.environment.id is required (or set it from spec.fieldRefs.environment.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

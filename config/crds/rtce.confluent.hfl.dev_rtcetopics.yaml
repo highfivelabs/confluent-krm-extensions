@@ -49,41 +49,27 @@ spec:
             type: object
             properties:
               cloud:
-                description: The cloud provider where the RTCE topic is deployed.
                 type: string
               region:
-                description: The cloud region where the RTCE topic is deployed.
                 type: string
               topic_name:
-                description: The Kafka topic name containing the data for the RTCE topic.
                 type: string
               description:
-                description: A model-readable description of the RTCE topic.
                 type: string
               environment:
-                description: The environment to which the target Kafka cluster belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               kafka_cluster:
-                description: The Kafka cluster containing the topic to be materialized.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -136,6 +122,10 @@ spec:
               message: spec.region is required (or set it from spec.fieldRefs.region or spec.secretRefs.region)
             - rule: has(self.topic_name) || (has(self.fieldRefs) && 'topic_name' in self.fieldRefs) || (has(self.secretRefs) && 'topic_name' in self.secretRefs)
               message: spec.topic_name is required (or set it from spec.fieldRefs.topic_name or spec.secretRefs.topic_name)
+            - rule: "!has(self.environment) || has(self.environment.id) || (has(self.fieldRefs) && 'environment.id' in self.fieldRefs)"
+              message: spec.environment.id is required (or set it from spec.fieldRefs.environment.id)
+            - rule: "!has(self.kafka_cluster) || has(self.kafka_cluster.id) || (has(self.fieldRefs) && 'kafka_cluster.id' in self.fieldRefs)"
+              message: spec.kafka_cluster.id is required (or set it from spec.fieldRefs.kafka_cluster.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

@@ -49,18 +49,8 @@ spec:
             type: object
             properties:
               default_pool_enabled:
-                description: 'Whether default compute pools are enabled for the organization.
-
-                  When enabled, environments can have default compute pools created automatically.
-
-                  '
                 type: boolean
               default_pool_max_cfu:
-                description: 'Maximum number of Confluent Flink Units (CFUs) that default compute pools
-
-                  in this organization should auto-scale to.
-
-                  '
                 type: integer
               connectionRef:
                 type: object

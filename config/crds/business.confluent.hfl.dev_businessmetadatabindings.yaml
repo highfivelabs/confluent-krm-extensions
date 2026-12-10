@@ -49,17 +49,13 @@ spec:
             type: object
             properties:
               typeName:
-                description: The business metadata name
                 type: string
               attributes:
-                description: The business metadata attributes
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               entityType:
-                description: The entity type
                 type: string
               entityName:
-                description: The qualified name of the entity
                 type: string
               connectionRef:
                 type: object

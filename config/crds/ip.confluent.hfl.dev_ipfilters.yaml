@@ -52,50 +52,21 @@ spec:
                 type: object
                 properties: {}
               filter_name:
-                description: 'A human readable name for an IP Filter. Can contain any unicode letter or number, the ASCII space character,
-
-                  or any of the following special characters: `[`, `]`, `|`, `&`, `+`, `-`, `_`, `/`, `.`, `,`.
-
-                  '
                 type: string
               resource_group:
-                description: 'Scope of resources covered by this IP filter. Available resource groups include "management" and "multiple".
-
-                  '
                 type: string
               resource_scope:
-                description: 'A CRN that specifies the scope of the ip filter, specifically the organization
-
-                  or environment. Without specifying this property, the ip filter
-
-                  would apply to the whole organization.
-
-                  '
                 type: string
               operation_groups:
-                description: 'Scope of resources covered by this IP filter. Resource group must be set to ''multiple''
-
-                  in order to use this property.During update operations, note that the operation
-
-                  groups passed in will replace the list of existing operation groups
-
-                  (passing in an empty list will remove all operation groups) from the filter
-
-                  (in line with the behavior for ip_groups).
-
-                  '
                 type: array
                 items:
                   type: string
               ip_groups:
-                description: A list of IP Groups.
                 type: array
                 items:
-                  description: ObjectReference provides information for you to locate the referred object
                   type: object
                   properties:
                     id:
-                      description: ID of the referred resource
                       type: string
                   required:
                   - id

@@ -52,37 +52,18 @@ spec:
                 type: object
                 properties: {}
               display_name:
-                description: The human-readable name of the certificate authority.
                 type: string
               description:
-                description: A description of the certificate authority.
                 type: string
               certificate_chain:
-                description: 'The PEM encoded string containing the signing certificate chain
-
-                  used to validate client certs.'
                 type: string
               certificate_chain_filename:
-                description: The name of the certificate file.
                 type: string
               crl_url:
-                description: The url from which to fetch the CRL for the certificate authority if crl_source is URL.
                 type: string
               crl_chain:
-                description: 'The PEM encoded string containing the CRL for this certificate authority.
-
-                  Defaults to this over `crl_url` if available.'
                 type: string
               require_crl_on_client_certificate:
-                description: 'Whether to require CRL validation on client certificates.
-
-                  If `require_crl_on_client_certificate` is true, then a CRL must be configured. At time of mTLS auth,
-
-                  if the client certificate is revoked in the CRL or the client issuer does not match the CRL issuer,
-
-                  certificate verification will fail even if TLS handshake is successful (OpenSSL -crl_check default behavior).
-
-                  If `require_crl_on_client_certi'
                 type: boolean
               connectionRef:
                 type: object

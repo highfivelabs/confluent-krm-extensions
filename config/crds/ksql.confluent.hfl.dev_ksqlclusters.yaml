@@ -49,48 +49,28 @@ spec:
             type: object
             properties:
               display_name:
-                description: The name of the ksqlDB cluster.
                 type: string
               use_detailed_processing_log:
-                description: 'This flag controls whether you want to include the row data in the processing log topic. Turn it off if you
-
-                  don''t want to emit sensitive information to the processing log
-
-                  '
                 type: boolean
               csu:
-                description: The number of CSUs (Confluent Streaming Units) in a ksqlDB cluster.
                 type: integer
               kafka_cluster:
-                description: The kafka_cluster to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               credential_identity:
-                description: The credential_identity to which this belongs. The credential_identity can be one of iam.v2.User, iam.v2.ServiceAccount.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
-                required:
-                - id
               environment:
-                description: The environment to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -141,6 +121,12 @@ spec:
               message: spec.environment is required (or set it from spec.fieldRefs.environment or spec.secretRefs.environment)
             - rule: has(self.kafka_cluster) || (has(self.fieldRefs) && 'kafka_cluster' in self.fieldRefs) || (has(self.secretRefs) && 'kafka_cluster' in self.secretRefs)
               message: spec.kafka_cluster is required (or set it from spec.fieldRefs.kafka_cluster or spec.secretRefs.kafka_cluster)
+            - rule: "!has(self.credential_identity) || has(self.credential_identity.id) || (has(self.fieldRefs) && 'credential_identity.id' in self.fieldRefs)"
+              message: spec.credential_identity.id is required (or set it from spec.fieldRefs.credential_identity.id)
+            - rule: "!has(self.environment) || has(self.environment.id) || (has(self.fieldRefs) && 'environment.id' in self.fieldRefs)"
+              message: spec.environment.id is required (or set it from spec.fieldRefs.environment.id)
+            - rule: "!has(self.kafka_cluster) || has(self.kafka_cluster.id) || (has(self.fieldRefs) && 'kafka_cluster.id' in self.fieldRefs)"
+              message: spec.kafka_cluster.id is required (or set it from spec.fieldRefs.kafka_cluster.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

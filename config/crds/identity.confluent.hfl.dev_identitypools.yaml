@@ -55,22 +55,12 @@ spec:
                 type: object
                 properties: {}
               display_name:
-                description: The name of the `IdentityPool`.
                 type: string
               description:
-                description: A description of how this `IdentityPool` is used
                 type: string
               identity_claim:
-                description: 'The JSON Web Token (JWT) claim to extract the authenticating identity to Confluent resources from
-
-                  (see [Registered Claim Names](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1) for more details).
-
-                  This appears in the audit log records, showing, for example, that "identity Z used identity pool X to access
-
-                  topic A".'
                 type: string
               filter:
-                description: A filter expression in [Supported Common Expression Language (CEL)](https://docs.confluent.io/cloud/current/access-management/authenticate/oauth/identity-pools.html#supported-common-expression-language-cel-filters) that specifies which identities can authenticate using your identity pool (see [Set identity pool filters](https://docs.confluent.io/cloud/current/access-management/authenticate/oauth/i
                 type: string
               connectionRef:
                 type: object

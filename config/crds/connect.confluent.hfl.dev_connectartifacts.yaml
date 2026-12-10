@@ -49,32 +49,22 @@ spec:
             type: object
             properties:
               cloud:
-                description: Cloud provider where the Connect Artifact archive is uploaded.
                 type: string
               environment:
-                description: Environment the Connect Artifact belongs to.
                 type: string
               display_name:
-                description: Unique name of the Connect Artifact archive per cloud, environment scope.
                 type: string
               description:
-                description: Description of the Connect Artifact.
                 type: string
               upload_source:
-                description: Upload source of the Connect Artifact.
                 type: object
                 properties:
                   location:
-                    description: 'Location of the Connect Artifact source.
-
-                      '
                     type: string
                   upload_id:
-                    description: Upload ID returned by the `/presigned-upload-url` API. This field returns an empty string in all responses.
                     type: string
                 required:
                 - location
-                - upload_id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -121,6 +111,8 @@ spec:
               message: spec.display_name is required (or set it from spec.fieldRefs.display_name or spec.secretRefs.display_name)
             - rule: has(self.environment) || (has(self.fieldRefs) && 'environment' in self.fieldRefs) || (has(self.secretRefs) && 'environment' in self.secretRefs)
               message: spec.environment is required (or set it from spec.fieldRefs.environment or spec.secretRefs.environment)
+            - rule: "!has(self.upload_source) || has(self.upload_source.upload_id) || (has(self.fieldRefs) && 'upload_source.upload_id' in self.fieldRefs)"
+              message: spec.upload_source.upload_id is required (or set it from spec.fieldRefs.upload_source.upload_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

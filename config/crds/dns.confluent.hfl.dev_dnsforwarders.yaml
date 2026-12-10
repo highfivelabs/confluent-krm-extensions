@@ -49,55 +49,39 @@ spec:
             type: object
             properties:
               display_name:
-                description: The name of the DNS forwarder
                 type: string
               domains:
-                description: List of domains for the DNS forwarder to use
                 type: array
                 items:
                   type: string
               config:
-                description: The specific details of different kinds of configuration for DNS Forwarder.
                 type: object
                 properties:
                   kind:
-                    description: DNS Forwarder Configured via DNS Server IPs kind type.
                     type: string
                     enum:
                     - ForwardViaIp
                   dns_server_ips:
-                    description: List of IP addresses of the DNS server
                     type: array
                     items:
-                      description: IPv4 Address
                       type: string
                 required:
                 - dns_server_ips
                 - kind
               environment:
-                description: The environment to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               gateway:
-                description: The gateway to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -146,6 +130,10 @@ spec:
               message: spec.environment is required (or set it from spec.fieldRefs.environment or spec.secretRefs.environment)
             - rule: has(self.gateway) || (has(self.fieldRefs) && 'gateway' in self.fieldRefs) || (has(self.secretRefs) && 'gateway' in self.secretRefs)
               message: spec.gateway is required (or set it from spec.fieldRefs.gateway or spec.secretRefs.gateway)
+            - rule: "!has(self.environment) || has(self.environment.id) || (has(self.fieldRefs) && 'environment.id' in self.fieldRefs)"
+              message: spec.environment.id is required (or set it from spec.fieldRefs.environment.id)
+            - rule: "!has(self.gateway) || has(self.gateway.id) || (has(self.fieldRefs) && 'gateway.id' in self.fieldRefs)"
+              message: spec.gateway.id is required (or set it from spec.fieldRefs.gateway.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

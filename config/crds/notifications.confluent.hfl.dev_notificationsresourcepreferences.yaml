@@ -52,21 +52,10 @@ spec:
                 type: object
                 properties: {}
               resource:
-                description: Denotes the Confluent Cloud resource definition.
                 type: string
               resource_type:
-                description: Denotes the Confluent Cloud resource type.
                 type: string
               current_state:
-                description: 'Denotes the state of the resource preference. When the resource preference is ENABLED, the user will receive
-
-                  notifications for the Confluent Cloud resource. If the resource preference is DISABLED, the user will not
-
-                  receive any notification for the resource.
-
-                  Note that, you will still receive notifications for `REQUIRED` notification type even when it is DISABLED.
-
-                  '
                 type: string
               connectionRef:
                 type: object

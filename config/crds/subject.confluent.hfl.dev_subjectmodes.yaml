@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {subject} in /mode/{subject}.
               mode:
-                description: Schema Registry operating mode
                 type: string
               connectionRef:
                 type: object

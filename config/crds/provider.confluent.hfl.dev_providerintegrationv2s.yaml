@@ -49,57 +49,29 @@ spec:
             type: object
             properties:
               display_name:
-                description: Display name of Provider Integration.
                 type: string
               provider:
-                description: Cloud provider to which access is provided through provider integration.
                 type: string
               config:
-                description: 'Cloud provider specific configuration for the provider integration.
-
-                  Required only when updating integrations with `DRAFT` status. Not required during creation.
-
-                  '
                 type: object
                 properties:
                   customer_google_service_account:
-                    description: 'The ID of the Google Service Account that Confluent Cloud impersonates
-
-                      to access resources in your GCP Project.
-
-                      '
                     type: string
                   kind:
-                    description: Cloud provider specific config to which access is provided through provider integration.
                     type: string
                   customer_azure_tenant_id:
-                    description: 'The ID of the customer''s Azure Active Directory (Azure AD) tenant
-
-                      '
                     type: string
                   customer_iam_role_arn:
-                    description: 'Amazon Resource Name (ARN) that identifies the Amazon Web Services (AWS)
-
-                      Identity and Access Management (IAM) role that Confluent Cloud assumes when
-
-                      it accesses resources in your AWS account.
-
-                      '
                     type: string
                 required:
                 - kind
               environment:
-                description: The environment to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -142,6 +114,8 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.environment) || (has(self.fieldRefs) && 'environment' in self.fieldRefs) || (has(self.secretRefs) && 'environment' in self.secretRefs)
               message: spec.environment is required (or set it from spec.fieldRefs.environment or spec.secretRefs.environment)
+            - rule: "!has(self.environment) || has(self.environment.id) || (has(self.fieldRefs) && 'environment.id' in self.fieldRefs)"
+              message: spec.environment.id is required (or set it from spec.fieldRefs.environment.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

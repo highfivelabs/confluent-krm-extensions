@@ -52,34 +52,18 @@ spec:
                 type: object
                 properties: {}
               current_state:
-                description: 'Denotes the state of the subscription. When the subscription is ENABLED, the user will receive
-
-                  notification on the configured Integrations. If the subscription is DISABLED, the user will not
-
-                  recieve any notification for the configured notification type. Note that, you cannot disable
-
-                  a subscription for `REQUIRED` notification type.
-
-                  '
                 type: string
               notification_type:
-                description: The type of notification to subscribe to.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
-                required:
-                - id
               integrations:
-                description: Integrations to which notifications are to be sent.
                 type: array
                 items:
-                  description: ObjectReference provides information for you to locate the referred object
                   type: object
                   properties:
                     id:
-                      description: ID of the referred resource
                       type: string
                   required:
                   - id
@@ -127,6 +111,8 @@ spec:
               message: spec.integrations is required (or set it from spec.fieldRefs.integrations or spec.secretRefs.integrations)
             - rule: has(self.notification_type) || (has(self.fieldRefs) && 'notification_type' in self.fieldRefs) || (has(self.secretRefs) && 'notification_type' in self.secretRefs)
               message: spec.notification_type is required (or set it from spec.fieldRefs.notification_type or spec.secretRefs.notification_type)
+            - rule: "!has(self.notification_type) || has(self.notification_type.id) || (has(self.fieldRefs) && 'notification_type.id' in self.fieldRefs)"
+              message: spec.notification_type.id is required (or set it from spec.fieldRefs.notification_type.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

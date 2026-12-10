@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {name} in /dek-registry/v1/keks/{name}/deks/{subject}.
               subject:
-                description: Subject of the dek
                 type: string
               version:
-                description: Version of the dek
                 type: integer
               algorithm:
                 type: string
@@ -64,10 +62,8 @@ spec:
                 - AES256_GCM
                 - AES256_SIV
               encryptedKeyMaterial:
-                description: Encrypted key material of the dek
                 type: string
               deleted:
-                description: Whether the dek is deleted
                 type: boolean
               connectionRef:
                 type: object

@@ -49,50 +49,24 @@ spec:
             type: object
             properties:
               display_name:
-                description: A human readable name for the API key
                 type: string
               description:
-                description: A human readable description for the API key
                 type: string
               expires_at:
-                description: 'The UTC date on which this API key expires, as an ISO 8601 date (YYYY-MM-DD). The key remains valid
-
-                  through the end of this date and expires at 23:59:59Z. Once expired, the key is rejected for
-
-                  authentication; access to some services may continue briefly while the expiration propagates.
-
-                  '
                 type: string
               owner:
-                description: The owner to which this belongs. The owner can be one of iam.v2.User, iam.v2.ServiceAccount.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
-                required:
-                - id
               resource:
-                description: 'The resource associated with this object. The resource can be one of Kafka Cluster ID (example: lkc-12345),
-
-                  Schema Registry Cluster ID (example: lsrc-12345), ksqlDB Cluster ID (example: lksqlc-12345), or Flink
-
-                  (Environment + Region pair, example: env-abc123.aws.us-east-2).
-
-                  May be null or omitted if not associated with a resource. For creating Cloud API key, resource id should be `CLOUD`,
-
-                  for creat'
                 nullable: true
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -143,6 +117,10 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.owner) || (has(self.fieldRefs) && 'owner' in self.fieldRefs) || (has(self.secretRefs) && 'owner' in self.secretRefs)
               message: spec.owner is required (or set it from spec.fieldRefs.owner or spec.secretRefs.owner)
+            - rule: "!has(self.owner) || has(self.owner.id) || (has(self.fieldRefs) && 'owner.id' in self.fieldRefs)"
+              message: spec.owner.id is required (or set it from spec.fieldRefs.owner.id)
+            - rule: "!has(self.resource) || has(self.resource.id) || (has(self.fieldRefs) && 'resource.id' in self.fieldRefs)"
+              message: spec.resource.id is required (or set it from spec.fieldRefs.resource.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

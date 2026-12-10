@@ -49,27 +49,20 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the kek
                 type: string
               kmsType:
-                description: KMS type of the kek
                 type: string
               kmsKeyId:
-                description: KMS key ID of the kek
                 type: string
               kmsProps:
-                description: Properties of the kek
                 type: object
                 additionalProperties:
                   type: string
               doc:
-                description: Description of the kek
                 type: string
               shared:
-                description: Whether the kek is shared
                 type: boolean
               deleted:
-                description: Whether the kek is deleted
                 type: boolean
               connectionRef:
                 type: object

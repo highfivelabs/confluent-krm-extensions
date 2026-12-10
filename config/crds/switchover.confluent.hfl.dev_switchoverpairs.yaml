@@ -49,61 +49,24 @@ spec:
             type: object
             properties:
               environment:
-                description: Filter a collection by a string search
                 type: string
               environment_crn:
-                description: 'The CRN of the environment this resource belongs to.
-
-
-                  Every reference in a request body is a CRN (see `member_crn`), so this is one too rather
-
-                  than an `{id}` relationship object — callers learn a single convention, and the
-
-                  organization always travels with the reference. A CRN that names no environment is
-
-                  rejected; it is not defaulted.
-
-
-                  The `?environment=` query parameter on the other operations re'
                 type: string
               display_name:
-                description: A human-readable name for the switchover pair.
                 type: string
               members:
-                description: 'The two clusters participating in this switchover pair. Must contain exactly 2 members.
-
-                  '
                 type: array
                 items:
-                  description: One side (cluster) of a `SwitchoverPair`.
                   type: object
                   properties:
                     name:
-                      description: A logical name for this member (e.g. "west" or "east"), unique within the pair.
                       type: string
                     member_crn:
-                      description: 'The Confluent Resource Name (CRN) of the resource this member represents.
-
-
-                        A CRN rather than an ID plus an environment because member types do not share a parent
-
-                        hierarchy: a Kafka cluster is `environment → cloud-cluster`, a Flink compute pool is
-
-                        `environment → flink-region → compute-pool`, and a Connect connector is
-
-                        `environment → cloud-cluster → connector` with a *name* as its leaf, unique only '
                       type: string
                   required:
                   - member_crn
                   - name
               active_member:
-                description: 'The name of the member that is currently active. On create, this selects which member
-
-                  starts as active; it must match one of the `members[].name` values. Use the `:failover`
-
-                  operation to change the active member after creation.
-
-                  '
                 type: string
               connectionRef:
                 type: object

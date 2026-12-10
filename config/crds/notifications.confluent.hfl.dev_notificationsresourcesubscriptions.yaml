@@ -52,40 +52,22 @@ spec:
                 type: object
                 properties: {}
               resource:
-                description: Denotes the Confluent Cloud resource definition.
                 type: string
               resource_type:
-                description: Denotes the Confluent Cloud resource type.
                 type: string
               current_state:
-                description: 'Denotes the state of the resource preference. When the resource preference is ENABLED, the user will receive
-
-                  notifications for the Confluent Cloud resource. If the resource preference is DISABLED, the user will not
-
-                  receive any notification for the resource.
-
-                  Note that, you will still receive notifications for `REQUIRED` notification type even when it is DISABLED.
-
-                  '
                 type: string
               notification_type:
-                description: The type of notification to subscribe to.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
-                required:
-                - id
               integrations:
-                description: Integrations to which notifications are to be sent.
                 type: array
                 items:
-                  description: ObjectReference provides information for you to locate the referred object
                   type: object
                   properties:
                     id:
-                      description: ID of the referred resource
                       type: string
                   required:
                   - id
@@ -137,6 +119,8 @@ spec:
               message: spec.resource is required (or set it from spec.fieldRefs.resource or spec.secretRefs.resource)
             - rule: has(self.resource_type) || (has(self.fieldRefs) && 'resource_type' in self.fieldRefs) || (has(self.secretRefs) && 'resource_type' in self.secretRefs)
               message: spec.resource_type is required (or set it from spec.fieldRefs.resource_type or spec.secretRefs.resource_type)
+            - rule: "!has(self.notification_type) || has(self.notification_type.id) || (has(self.fieldRefs) && 'notification_type.id' in self.fieldRefs)"
+              message: spec.notification_type.id is required (or set it from spec.fieldRefs.notification_type.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

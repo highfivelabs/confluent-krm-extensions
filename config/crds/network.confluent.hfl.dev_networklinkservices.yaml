@@ -49,52 +49,32 @@ spec:
             type: object
             properties:
               display_name:
-                description: The name of the network link service
                 type: string
               description:
-                description: The description of the network link service
                 type: string
               accept:
-                description: Network Link Service Accept policy
                 type: object
                 properties:
                   environments:
-                    description: 'List of environments from which connections can be accepted.
-
-                      All networks win the list of environment will be allowed.
-
-                      '
                     type: array
                     items:
                       type: string
                   networks:
-                    description: 'List of networks from which connections can be accepted.
-
-                      '
                     type: array
                     items:
                       type: string
               environment:
-                description: The environment to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
-                required:
-                - id
               network:
-                description: The network to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -139,6 +119,10 @@ spec:
               message: spec.environment is required (or set it from spec.fieldRefs.environment or spec.secretRefs.environment)
             - rule: has(self.network) || (has(self.fieldRefs) && 'network' in self.fieldRefs) || (has(self.secretRefs) && 'network' in self.secretRefs)
               message: spec.network is required (or set it from spec.fieldRefs.network or spec.secretRefs.network)
+            - rule: "!has(self.environment) || has(self.environment.id) || (has(self.fieldRefs) && 'environment.id' in self.fieldRefs)"
+              message: spec.environment.id is required (or set it from spec.fieldRefs.environment.id)
+            - rule: "!has(self.network) || has(self.network.id) || (has(self.fieldRefs) && 'network.id' in self.fieldRefs)"
+              message: spec.network.id is required (or set it from spec.fieldRefs.network.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

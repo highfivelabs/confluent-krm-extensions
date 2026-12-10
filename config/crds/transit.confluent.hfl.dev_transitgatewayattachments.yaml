@@ -49,58 +49,40 @@ spec:
             type: object
             properties:
               display_name:
-                description: The name of the TGW attachment
                 type: string
               cloud:
-                description: The cloud-specific Transit Gateway details.
                 type: object
                 properties:
                   kind:
-                    description: AWS Transit Gateway Attachment kind type.
                     type: string
                     enum:
                     - AwsTransitGatewayAttachment
                   ram_share_arn:
-                    description: The full AWS Resource Name (ARN) for the AWS Resource Access Manager (RAM) Share of the Transit Gateways that you want Confluent Cloud to be attached to.
                     type: string
                   transit_gateway_id:
-                    description: The ID of the AWS Transit Gateway that you want Confluent CLoud to be attached to.
                     type: string
                   routes:
-                    description: List of destination routes.
                     type: array
                     items:
-                      description: IPv4 CIDR block
                       type: string
                 required:
                 - kind
                 - ram_share_arn
                 - routes
-                - transit_gateway_id
               environment:
-                description: The environment to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               network:
-                description: The network to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -147,6 +129,12 @@ spec:
               message: spec.environment is required (or set it from spec.fieldRefs.environment or spec.secretRefs.environment)
             - rule: has(self.network) || (has(self.fieldRefs) && 'network' in self.fieldRefs) || (has(self.secretRefs) && 'network' in self.secretRefs)
               message: spec.network is required (or set it from spec.fieldRefs.network or spec.secretRefs.network)
+            - rule: "!has(self.cloud) || has(self.cloud.transit_gateway_id) || (has(self.fieldRefs) && 'cloud.transit_gateway_id' in self.fieldRefs)"
+              message: spec.cloud.transit_gateway_id is required (or set it from spec.fieldRefs.cloud.transit_gateway_id)
+            - rule: "!has(self.environment) || has(self.environment.id) || (has(self.fieldRefs) && 'environment.id' in self.fieldRefs)"
+              message: spec.environment.id is required (or set it from spec.fieldRefs.environment.id)
+            - rule: "!has(self.network) || has(self.network.id) || (has(self.fieldRefs) && 'network.id' in self.fieldRefs)"
+              message: spec.network.id is required (or set it from spec.fieldRefs.network.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

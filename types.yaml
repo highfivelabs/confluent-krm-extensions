@@ -1457,7 +1457,7 @@ kinds:
   serverFields:
     api_version: notifications/v1
     kind: Integration
-  readiness: fake
+  readiness: live
 - kind: NotificationsResourcePreference
   group: notifications.confluent.hfl.dev
   version: v1alpha1
@@ -1846,7 +1846,7 @@ kinds:
     kind: Integration
     status: CREATED
     usages: []
-  readiness: fake
+  readiness: live
 - kind: RtceTopic
   group: rtce.confluent.hfl.dev
   version: v1alpha1

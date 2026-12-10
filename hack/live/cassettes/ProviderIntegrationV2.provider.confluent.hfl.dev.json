@@ -1,0 +1,38 @@
+{
+  "recorded": "2026-12-10T00:39:04Z",
+  "target": "Confluent Cloud trial",
+  "vars": {
+    "env": "env-oj2zpx",
+    "envcrn": "crn://confluent.cloud/organization=ad2fbe08-9a81-4047-aa64-46231ae9af33/environment=env-oj2zpx",
+    "sa": "sa-v1m5210"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/pim/v2/integrations",
+      "body": "{\"display_name\":\"{{name}}\",\"environment\":{\"id\":\"env-oj2zpx\"},\"provider\":\"azure\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"api_version\": \"pim/v2\",\n  \"config\": {\n    \"confluent_multi_tenant_app_id\": \"1b51d3fd-f3dd-43f4-9039-8fd62848cdbb\",\n    \"customer_azure_tenant_id\": \"\",\n    \"kind\": \"AzureIntegrationConfig\"\n  },\n  \"display_name\": \"{{name}}\",\n  \"environment\": {\n    \"id\": \"env-oj2zpx\",\n    \"related\": \"{{baseURL}}/org/v2/environments/env-oj2zpx\",\n    \"resource_name\": \"crn://confluent.cloud/organization=ad2fbe08-9a81-4047-aa64-46231ae9af33/environment=env-oj2zpx\"\n  },\n  \"id\": \"cspi-nz0jk\",\n  \"kind\": \"Integration\",\n  \"provider\": \"azure\",\n  \"status\": \"DRAFT\",\n  \"usages\": null\n}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/pim/v2/integrations/cspi-nz0jk?environment=env-oj2zpx",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\n  \"api_version\": \"pim/v2\",\n  \"config\": {\n    \"confluent_multi_tenant_app_id\": \"1b51d3fd-f3dd-43f4-9039-8fd62848cdbb\",\n    \"customer_azure_tenant_id\": \"\",\n    \"kind\": \"AzureIntegrationConfig\"\n  },\n  \"display_name\": \"{{name}}\",\n  \"environment\": {\n    \"id\": \"env-oj2zpx\",\n    \"related\": \"{{baseURL}}/org/v2/environments/env-oj2zpx\",\n    \"resource_name\": \"crn://confluent.cloud/organization=ad2fbe08-9a81-4047-aa64-46231ae9af33/environment=env-oj2zpx\"\n  },\n  \"id\": \"cspi-nz0jk\",\n  \"kind\": \"Integration\",\n  \"provider\": \"azure\",\n  \"status\": \"DRAFT\",\n  \"usages\": null\n}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/pim/v2/integrations/cspi-nz0jk?environment=env-oj2zpx",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/pim/v2/integrations/cspi-nz0jk?environment=env-oj2zpx",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\n  \"errors\": [\n    {\n      \"id\": \"c2c8cb2d4b33e7391795f53e7eb4002d\",\n      \"status\": \"404\",\n      \"code\": \"resource_not_found\",\n      \"detail\": \"Integration resource not found\",\n      \"source\": {}\n    }\n  ]\n}"
+    }
+  ]
+}

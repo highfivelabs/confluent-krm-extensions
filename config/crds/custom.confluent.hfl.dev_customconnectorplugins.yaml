@@ -52,51 +52,31 @@ spec:
                 type: object
                 properties: {}
               display_name:
-                description: Display name of Custom Connector Plugin.
                 type: string
               description:
-                description: Description of Custom Connector Plugin.
                 type: string
               documentation_link:
-                description: Document link of Custom Connector Plugin.
                 type: string
               connector_class:
-                description: Java class or alias for connector. You can get connector class from connector documentation provided by developer.
                 type: string
               connector_type:
-                description: 'Custom Connector type.
-
-                  '
                 type: string
               cloud:
-                description: Cloud provider where the Custom Connector Plugin archive is uploaded.
                 type: string
               sensitive_config_properties:
-                description: 'A sensitive property is a connector configuration property that must be hidden after a user enters property
-
-                  value when setting up connector.
-
-                  '
                 type: array
                 items:
                   type: string
               upload_source:
-                description: Upload source of Custom Connector Plugin. Only required in `create` request, will be ignored in `read`, `update` or `list`.
                 type: object
                 properties:
                   location:
-                    description: 'Location of the Custom Connector Plugin source.
-
-                      '
                     type: string
                   upload_id:
-                    description: Upload ID returned by the `/presigned-upload-url` API. This field returns an empty string in all responses.
                     type: string
                 required:
                 - location
-                - upload_id
               runtime_language:
-                description: Runtime language of Custom Connector Plugin.
                 type: string
               connectionRef:
                 type: object
@@ -146,6 +126,8 @@ spec:
               message: spec.display_name is required (or set it from spec.fieldRefs.display_name or spec.secretRefs.display_name)
             - rule: has(self.upload_source) || (has(self.fieldRefs) && 'upload_source' in self.fieldRefs) || (has(self.secretRefs) && 'upload_source' in self.secretRefs)
               message: spec.upload_source is required (or set it from spec.fieldRefs.upload_source or spec.secretRefs.upload_source)
+            - rule: "!has(self.upload_source) || has(self.upload_source.upload_id) || (has(self.fieldRefs) && 'upload_source.upload_id' in self.fieldRefs)"
+              message: spec.upload_source.upload_id is required (or set it from spec.fieldRefs.upload_source.upload_id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

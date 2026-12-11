@@ -49,48 +49,36 @@ spec:
             type: object
             properties:
               typeName:
-                description: The tag name
                 type: string
               attributes:
-                description: The tag attributes
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               entityGuid:
-                description: The internal entity guid
                 type: string
               entityStatus:
-                description: The entity status
                 type: string
                 enum:
                 - ACTIVE
                 - DELETED
                 - PURGED
               propagate:
-                description: Whether to propagate the tag
                 type: boolean
               validityPeriods:
-                description: The validity periods
                 type: array
                 items:
                   type: object
                   properties:
                     startTime:
-                      description: The start time of format yyyy/MM/dd HH:mm:ss
                       type: string
                     endTime:
-                      description: The end time of format yyyy/MM/dd HH:mm:ss
                       type: string
                     timeZone:
-                      description: The time zone (see java.util.TimeZone)
                       type: string
               removePropagationsOnEntityDelete:
-                description: Whether to remove propagations on entity delete
                 type: boolean
               entityType:
-                description: The entity type
                 type: string
               entityName:
-                description: The qualified name of the entity
                 type: string
               connectionRef:
                 type: object

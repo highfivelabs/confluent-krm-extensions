@@ -49,57 +49,26 @@ spec:
             type: object
             properties:
               environment:
-                description: Filter a collection by a string search
                 type: string
               parent_resource_crn:
-                description: 'The CRN of the switchover pair this endpoint is bound to. Must name the same environment as
-
-                  `environment_crn`: the pair is looked up in that scope, so a mismatch would report a
-
-                  confusing not-found rather than the inconsistency the caller introduced.
-
-                  '
                 type: string
               display_name:
-                description: A human-readable name for the switchover endpoint.
                 type: string
               endpoints:
-                description: 'The endpoint definitions, one per side (e.g. west/east). Must contain exactly 2 entries.
-
-                  '
                 type: array
                 items:
-                  description: Configuration for a single endpoint side of a `SwitchoverEndpoint`.
                   type: object
                   properties:
                     name:
-                      description: A logical name for this endpoint side (e.g. "west-platt"), unique within the resource.
                       type: string
                     endpoint_filter:
                       type: object
                       properties:
                         type:
-                          description: Whether the endpoint is private or public.
                           type: string
                         network_crn:
-                          description: 'CRN of the network to resolve this endpoint against. A private endpoint sets exactly one
-
-                            of this or `access_point_crn` — each independently resolves a unique endpoint, so a
-
-                            second selector is never needed and could only disagree with the first. A public
-
-                            endpoint sets neither.
-
-                            '
                           type: string
                         access_point_crn:
-                          description: 'CRN of the network access point, for access-point (PNI) endpoints — the alternative to
-
-                            `network_crn`; a private endpoint sets exactly one of the two. The `gateway` segment is
-
-                            part of the registered canonical form and is required.
-
-                            '
                           type: string
                       required:
                       - type

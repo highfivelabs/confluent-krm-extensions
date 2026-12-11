@@ -49,65 +49,40 @@ spec:
             type: object
             properties:
               display_name:
-                description: The name of the client quota.
                 type: string
               description:
-                description: A human readable description for the client quota.
                 type: string
               throughput:
-                description: Throughput for the client quota.
                 type: object
                 properties:
                   ingress_byte_rate:
-                    description: Ingress throughput limit for principals specified in bytes per second.
                     type: string
                   egress_byte_rate:
-                    description: Egress throughput limit for principals specified in bytes per second.
                     type: string
                 required:
                 - egress_byte_rate
                 - ingress_byte_rate
               cluster:
-                description: 'The ID of the Dedicated Kafka cluster where the client quota is applied.
-
-                  '
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               principals:
-                description: 'A list of principals to apply a client quota to.
-
-                  Use `"<default>"` to apply a client quota to all service accounts
-
-                  (see [Control application usage with Client Quotas](https://docs.confluent.io/cloud/current/clusters/client-quotas.html#control-application-usage-with-client-quotas) for more details).
-
-                  '
                 type: array
                 items:
-                  description: ObjectReference provides information for you to locate the referred object
                   type: object
                   properties:
                     id:
-                      description: ID of the referred resource
                       type: string
                   required:
                   - id
               environment:
-                description: The environment to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -147,6 +122,11 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
+            x-kubernetes-validations:
+            - rule: "!has(self.cluster) || has(self.cluster.id) || (has(self.fieldRefs) && 'cluster.id' in self.fieldRefs)"
+              message: spec.cluster.id is required (or set it from spec.fieldRefs.cluster.id)
+            - rule: "!has(self.environment) || has(self.environment.id) || (has(self.fieldRefs) && 'environment.id' in self.fieldRefs)"
+              message: spec.environment.id is required (or set it from spec.fieldRefs.environment.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

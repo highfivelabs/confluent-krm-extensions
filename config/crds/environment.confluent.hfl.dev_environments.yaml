@@ -52,20 +52,11 @@ spec:
                 type: object
                 properties: {}
               display_name:
-                description: A human-readable name for the Environment
                 type: string
               stream_governance_config:
-                description: Stream Governance configurations for the environment
                 type: object
                 properties:
                   package:
-                    description: 'Stream Governance Package. Supported values are ESSENTIALS and ADVANCED.
-
-                      Package comparison can be found
-
-                      [here](https://docs.confluent.io/cloud/current/stream-governance/packages.html#features-by-package-type).
-
-                      '
                     type: string
                 required:
                 - package

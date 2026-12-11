@@ -49,97 +49,52 @@ spec:
             type: object
             properties:
               display_name:
-                description: The name of the peering
                 type: string
               cloud:
-                description: The cloud-specific peering details.
                 type: object
                 properties:
                   kind:
-                    description: Peering kind type.
                     type: string
                     enum:
                     - AwsPeering
                     - GcpPeering
                     - AzurePeering
                   account:
-                    description: The AWS account ID associated with the VPC you are peering with Confluent Cloud network.
                     type: string
                   vpc:
-                    description: The VPC ID you are peering with Confluent Cloud network.
                     type: string
                   routes:
-                    description: 'The [CIDR blocks](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) of the VPC you are peering
-
-                      with Confluent Cloud network. This is used by Confluent Cloud network to route traffic back to your network.
-
-                      The CIDR block must be a private range and cannot overlap with the Confluent Cloud CIDR block.
-
-                      '
                     type: array
                     items:
-                      description: IPv4 CIDR block
                       type: string
                   customer_region:
-                    description: The region of the VPC you are peering with Confluent Cloud network.
                     type: string
                   project:
-                    description: 'The Google Cloud project ID associated with the VPC that you are peering with Confluent Cloud network.
-
-                      '
                     type: string
                   vpc_network:
-                    description: The name of the VPC that you are peering with Confluent Cloud network.
                     type: string
                   import_custom_routes:
-                    description: 'Enable customer route import. For more information, see
-
-                      [Importing custom routes](https://cloud.google.com/vpc/docs/vpc-peering#importing-exporting-routes).
-
-                      '
                     type: boolean
                   tenant:
-                    description: 'The Azure Tenant ID in which your Azure Subscription exists.
-
-                      Represents an organization in Azure Active Directory. You can find your Azure Tenant ID in the Azure Portal
-
-                      under
-
-                      [Azure Active Directory](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview).
-
-                      Must be a valid **32 character UUID string**.
-
-                      '
                     type: string
                   vnet:
-                    description: The resource ID of the VNet that you are peering with Confluent Cloud. You can find the name of your Azure VNet in the [Azure Portal on the Overview tab of your Azure Virtual Network](https://portal.azure.com/#blade/HubsExtension/BrowseResource/resourceType/Microsoft.Network%2FvirtualNetworks).
                     type: string
                 required:
                 - kind
               environment:
-                description: The environment to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               network:
-                description: The network to which this belongs.
                 type: object
                 properties:
                   id:
-                    description: ID of the referred resource
                     type: string
                   environment:
-                    description: Environment of the referred resource, if env-scoped
                     type: string
-                required:
-                - id
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -186,6 +141,10 @@ spec:
               message: spec.environment is required (or set it from spec.fieldRefs.environment or spec.secretRefs.environment)
             - rule: has(self.network) || (has(self.fieldRefs) && 'network' in self.fieldRefs) || (has(self.secretRefs) && 'network' in self.secretRefs)
               message: spec.network is required (or set it from spec.fieldRefs.network or spec.secretRefs.network)
+            - rule: "!has(self.environment) || has(self.environment.id) || (has(self.fieldRefs) && 'environment.id' in self.fieldRefs)"
+              message: spec.environment.id is required (or set it from spec.fieldRefs.environment.id)
+            - rule: "!has(self.network) || has(self.network.id) || (has(self.fieldRefs) && 'network.id' in self.fieldRefs)"
+              message: spec.network.id is required (or set it from spec.fieldRefs.network.id)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               category:
-                description: The category
                 type: string
                 enum:
                 - PRIMITIVE
@@ -63,114 +62,84 @@ spec:
                 - RELATIONSHIP
                 - BUSINESS_METADATA
               guid:
-                description: The internal guid
                 type: string
               createdBy:
-                description: The creator
                 type: string
               updatedBy:
-                description: The updater
                 type: string
               createTime:
-                description: The create time
                 type: integer
               updateTime:
-                description: The update time
                 type: integer
               version:
-                description: The version
                 type: integer
               name:
-                description: The name
                 type: string
               description:
-                description: The description
                 type: string
               typeVersion:
-                description: The type version
                 type: string
               serviceType:
-                description: The service type
                 type: string
               options:
-                description: The options
                 type: object
                 additionalProperties:
                   type: string
               attributeDefs:
-                description: The attribute definitions
                 type: array
                 items:
                   type: object
                   properties:
                     name:
-                      description: The name
                       type: string
                     typeName:
-                      description: The type name
                       type: string
                     isOptional:
-                      description: Whether is optional
                       type: boolean
                     cardinality:
-                      description: The cardinality
                       type: string
                       enum:
                       - SINGLE
                       - LIST
                       - SET
                     valuesMinCount:
-                      description: The values min count
                       type: integer
                     valuesMaxCount:
-                      description: The values max count
                       type: integer
                     isUnique:
-                      description: Whether is unique
                       type: boolean
                     isIndexable:
-                      description: Whether is indexable
                       type: boolean
                     includeInNotification:
-                      description: Whether to include in notifications
                       type: boolean
                     defaultValue:
-                      description: The default value
                       type: string
                     description:
-                      description: The description
                       type: string
                     searchWeight:
-                      description: The search weight
                       type: integer
                     indexType:
-                      description: The index type
                       type: string
                       enum:
                       - DEFAULT
                       - STRING
                     constraints:
-                      description: The constraints
                       type: array
                       items:
                         type: object
                         properties:
                           type:
-                            description: The type
                             type: string
                           params:
-                            description: The params
                             type: object
                             additionalProperties:
                               type: object
                               x-kubernetes-preserve-unknown-fields: true
                     options:
-                      description: The options
                       type: object
                       additionalProperties:
                         type: string
                     displayName:
-                      description: The display name
                       type: string
               connectionRef:
                 type: object

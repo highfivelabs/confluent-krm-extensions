@@ -58,22 +58,16 @@ spec:
                 type: object
                 properties:
                   self:
-                    description: Self is a Uniform Resource Locator (URL) at which an object can be addressed. This URL encodes the service location, API version, and other particulars necessary to locate the resource at a point in time
                     type: string
                   created_at:
-                    description: The date and time at which this object was created. It is represented in RFC3339 format and is in UTC.
                     type: string
                   updated_at:
-                    description: The date and time at which this object was last updated. It is represented in RFC3339 format and is in UTC.
                     type: string
                   uid:
-                    description: A system generated globally unique identifier for this resource.
                     type: string
                   resource_version:
-                    description: A system generated string that uniquely identifies the version of this resource.
                     type: string
                   labels:
-                    description: A map of key-value pairs that describe the resource.
                     type: object
                     additionalProperties:
                       type: string
@@ -82,43 +76,26 @@ spec:
                 required:
                 - self
               name:
-                description: The user provided name of the resource, unique within this environment.
                 type: string
               spec:
-                description: The specs of the Statement
                 type: object
                 properties:
                   statement:
-                    description: The raw SQL text statement.
                     type: string
                   properties:
-                    description: 'A map (key-value pairs) of statement properties.
-
-                      It is set when the statement is created and cannot be changed afterward.'
                     type: object
                     additionalProperties:
                       type: string
                   compute_pool_id:
-                    description: 'The id associated with the compute pool in context.
-
-                      If not specified, the statement will use the default compute pool. The default pool is automatically determined by the system.'
                     type: string
                   principal:
-                    description: "The id of the principal this statement runs as. Possible values:\n\n  * `u-abc123` — user\n  * `sa-abc123` — service account\n  * `pool-abc123` — identity pool (OAuth caller authorized\n    against a single pool, either explicitly supplied or\n    resolved by the server)\n  * an identity CRN equal to `status.identity` (OAuth caller\n    authorized against multiple identity pools)\n\nCustomers typically supp"
                     type: string
                   stopped:
-                    description: Indicates whether the statement should be stopped.
                     type: boolean
                   scaling:
-                    description: Mutable scaling configuration that can be updated for a running statement.
                     type: object
                     properties:
                       baseline_cfu:
-                        description: 'The baseline number of Confluent Flink Units (CFUs) targeted for the statement.
-
-                          This is a best-effort target rather than a guarantee, and the statement may auto-scale above it.
-
-                          '
                         type: integer
                 required:
                 - statement

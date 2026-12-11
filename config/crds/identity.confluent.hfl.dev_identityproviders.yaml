@@ -52,35 +52,14 @@ spec:
                 type: object
                 properties: {}
               display_name:
-                description: The human-readable name of the OAuth identity provider.
                 type: string
               description:
-                description: A description of the identity provider.
                 type: string
               identity_claim:
-                description: 'The JSON Web Token (JWT) claim to extract the authenticating identity to Confluent resources from
-
-                  [Registered Claim Names](https://datatracker.ietf.org/doc/html/rfc7519#section-4.1). This appears
-
-                  in audit log records. Note: if the client specifies mapping to one identity pool ID, the identity
-
-                  claim configured with that pool will be used instead.
-
-                  Note - The attribute is in an [Early Access lifecycl'
                 type: string
               issuer:
-                description: 'A publicly accessible URL uniquely identifying the OAuth
-
-                  identity provider authorized to issue access tokens.'
                 type: string
               jwks_uri:
-                description: 'A publicly accessible JSON Web Key Set (JWKS) URI for the OAuth
-
-                  identity provider. JWKS provides a set of crypotgraphic keys
-
-                  used to verify the authenticity and integrity of JSON Web
-
-                  Tokens (JWTs) issued by the OAuth identity provider.'
                 type: string
               connectionRef:
                 type: object

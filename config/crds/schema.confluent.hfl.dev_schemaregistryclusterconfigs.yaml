@@ -49,57 +49,35 @@ spec:
             type: object
             properties:
               alias:
-                description: 'If alias is specified, then this subject is an alias for the subject
-
-                  named by the alias. That means that any reference to this subject
-
-                  will be replaced by the alias.'
                 type: string
               normalize:
-                description: 'If true, then schemas are automatically normalized when registered
-
-                  or when passed during lookups. This means that clients do not have
-
-                  to pass the "normalize" query parameter to have normalization occur.'
                 type: boolean
               compatibility:
-                description: Compatibility Level
                 type: string
               compatibilityGroup:
-                description: 'Only schemas that belong to the same compatibility group will be
-
-                  checked for compatibility.'
                 type: string
               defaultMetadata:
-                description: Default value for the metadata to be used during schema registration.
                 type: object
                 properties:
                   properties:
-                    description: The metadata properties and their new values
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
               overrideMetadata:
-                description: Override value for the metadata to be used during schema registration.
                 type: object
                 properties:
                   properties:
-                    description: The metadata properties and their new values
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
               defaultRuleSet:
-                description: Default value for the ruleSet to be used during schema registration.
                 type: object
                 properties:
                   properties:
-                    description: The metadata properties and their new values
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
               overrideRuleSet:
-                description: Override value for the ruleSet to be used during schema registration.
                 type: object
                 properties:
                   properties:
-                    description: The metadata properties and their new values
                     type: object
                     x-kubernetes-preserve-unknown-fields: true
               connectionRef:

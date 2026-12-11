@@ -62,47 +62,22 @@ spec:
                   resource_version:
                     x-kubernetes-preserve-unknown-fields: true
               name:
-                description: The user provided name of the resource, unique within this environment.
                 type: string
               spec:
-                description: Encapsulates the model provider access details
                 type: object
                 properties:
                   connection_type:
-                    description: The type of this connection.
                     type: string
                   endpoint:
-                    description: The endpoint that is used to run model inferencing.
                     type: string
                   auth_data:
-                    description: 'The vendor specific authentication token details
-
-
-                      The contents are stored as opaque bytes given in plaintext by an EnvAdmin.
-
-                      In future, we would support more secure methods for distributing authentication tokens.
-
-                      '
                     type: object
                     properties:
                       kind:
-                        description: 'Plaintext Provider Kind Type
-
-                          '
                         type: string
                         enum:
                         - PlaintextProvider
                       data:
-                        description: 'Authentication token in plaintext JSON string.
-
-                          For composite tokens, provide them as JSON.
-
-                          This is sensitive piece of information stored as opaque bytes in an encrypted form with single level of encryption.
-
-
-                          Scoped to an endpoint of a `Connection` resource.
-
-                          '
                         type: string
                 required:
                 - auth_data

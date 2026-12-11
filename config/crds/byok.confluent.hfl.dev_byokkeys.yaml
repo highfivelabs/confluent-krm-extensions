@@ -52,55 +52,25 @@ spec:
                 type: object
                 properties: {}
               key:
-                description: 'The cloud-specific key details.
-
-
-                  For AWS, provide the corresponding `key_arn`.
-
-
-                  For Azure, provide the corresponding `key_id`.
-
-
-                  For GCP, provide the corresponding `key_id`.
-
-                  '
                 type: object
                 properties:
                   key_arn:
-                    description: 'The Amazon Resource Name (ARN) of an AWS KMS key.
-
-                      '
                     type: string
                   kind:
-                    description: 'BYOK kind type.
-
-                      '
                     type: string
                     enum:
                     - AwsKey
                     - AzureKey
                     - GcpKey
                   key_id:
-                    description: 'The unique Key Object Identifier URL without version of an Azure Key Vault key.
-
-                      '
                     type: string
                   key_vault_id:
-                    description: 'Key Vault ID containing the key
-
-                      '
                     type: string
                   tenant_id:
-                    description: 'Tenant ID (uuid) hosting the Key Vault containing the key
-
-                      '
                     type: string
                 required:
                 - kind
               display_name:
-                description: 'The human-readable name of the key object.
-
-                  '
                 type: string
               connectionRef:
                 type: object

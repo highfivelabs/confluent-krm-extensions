@@ -52,23 +52,13 @@ spec:
                 type: object
                 properties: {}
               display_name:
-                description: 'A human readable name for the particular integration
-
-                  '
                 type: string
               description:
-                description: 'A human readable description for the particular integration
-
-                  '
                 type: string
               target:
-                description: 'Integration-specific details (integration targets)
-
-                  '
                 type: object
                 properties:
                   kind:
-                    description: Integration Type
                     type: string
                     enum:
                     - Slack
@@ -78,22 +68,17 @@ spec:
                     - MsTeams
                     - InApp
                   webhook_url:
-                    description: Slack Webhook URL for the particular Slack channel
                     type: string
                   role_name:
-                    description: name of the role
                     type: string
                   user:
-                    description: Reference to the user
                     type: object
                     properties:
                       id:
-                        description: ID of the referred resource
                         type: string
                     required:
                     - id
                   url:
-                    description: URL endpoint for the webhook
                     type: string
                 required:
                 - kind

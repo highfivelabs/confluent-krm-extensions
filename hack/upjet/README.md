@@ -17,7 +17,7 @@ Terraform's documentation, only the field paths are kept.
 
 | File | Provider | Release | Commit | Licence |
 | --- | --- | --- | --- | --- |
-| [`provider-confluent.json`](provider-confluent.json) | [crossplane-contrib/provider-confluent](https://github.com/crossplane-contrib/provider-confluent) | v1.0.1 | `da10bee62f44` | Apache-2.0 |
+| [`provider-confluent.json`](provider-confluent.json) | [crossplane-contrib/provider-confluent](https://github.com/crossplane-contrib/provider-confluent) | v1.1.0 | `2e56f7d45491` | Apache-2.0 |
 
 Each provider is its authors' work, licensed under the licence named
 above; the facts here are derived from its source at the commit named.

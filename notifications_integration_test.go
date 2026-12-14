@@ -4,11 +4,9 @@
 package extensions
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
-	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	corev1 "k8s.io/api/core/v1"
@@ -25,10 +23,9 @@ import (
 	"github.com/highfivelabs/krm-rest-runtime/reconciler"
 )
 
-// Confluent never reads a webhook integration's URL back (the live run of
-// 2026-11-20: target = {kind: Webhook}). The URL is write-only, so a read
-// without it is not drift (HFL-675).
-func TestWebhookIntegrationURLIsNotDrift(t *testing.T) {
+// Confluent returns only target.kind for a webhook. A URL change must be
+// applied once and tracked by its digest (HFL-675).
+func TestWebhookIntegrationWriteOnlyURL(t *testing.T) {
 	f, err := descriptor.Parse(Types)
 	if err != nil {
 		t.Fatal(err)
@@ -42,28 +39,11 @@ func TestWebhookIntegrationURLIsNotDrift(t *testing.T) {
 	if k == nil {
 		t.Fatal("NotificationsIntegration not in types.yaml")
 	}
-	api := apifake.New(f)
-	// As Confluent does, whatever the descriptor says: reads leave out
-	// target.url.
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		rec := httptest.NewRecorder()
-		api.ServeHTTP(rec, r)
-		body := rec.Body.Bytes()
-		if r.Method == http.MethodGet {
-			var m map[string]any
-			if json.Unmarshal(body, &m) == nil {
-				if tg, ok := m["target"].(map[string]any); ok {
-					delete(tg, "url")
-				}
-				body, _ = json.Marshal(m)
-			}
-		}
-		for h, v := range rec.Header() {
-			w.Header()[h] = v
-		}
-		w.WriteHeader(rec.Code)
-		_, _ = w.Write(bytes.TrimSpace(body))
-	}))
+	// The fake omits target.url even if generation drops the override.
+	apiKind := *k
+	apiKind.WriteOnly = []string{"target.url"}
+	api := apifake.New(&descriptor.File{Kinds: []descriptor.Kind{apiKind}})
+	srv := httptest.NewServer(api)
 	defer srv.Close()
 
 	scheme := runtime.NewScheme()
@@ -87,24 +67,76 @@ func TestWebhookIntegrationURLIsNotDrift(t *testing.T) {
 	obj.SetGroupVersionKind(k.GVK())
 	obj.SetNamespace("team-a")
 	obj.SetName("hook")
-	obj.Object["spec"] = map[string]any{"display_name": "hook", "target": map[string]any{"kind": "Webhook", "url": "https://example.com/hook"}}
+	const originalURL = "https://example.com/hook"
+	const updatedURL = "https://example.com/new-hook"
+	obj.Object["spec"] = map[string]any{"display_name": "hook", "target": map[string]any{"kind": "Webhook", "url": originalURL}}
 	c := fake.NewClientBuilder().WithScheme(scheme).WithRESTMapper(mapper).WithObjects(secret, conn, obj).WithStatusSubresource(obj).Build()
 	r := &reconciler.Reconciler{Client: c, Kind: k, Vendor: Vendor, Connection: f.ConnectionGVK(), Kinds: reconciler.KindsByName(f)}
 	req := ctrl.Request{NamespacedName: types.NamespacedName{Namespace: "team-a", Name: "hook"}}
 
-	for i, want := range []string{"Created", "Unchanged"} {
-		if _, err := r.Reconcile(context.Background(), req); err != nil {
-			t.Fatalf("reconcile %d: %v", i+1, err)
+	ctx := context.Background()
+	reconcile := func(wantReason, wantURL string) (*unstructured.Unstructured, string) {
+		t.Helper()
+		if _, err := r.Reconcile(ctx, req); err != nil {
+			t.Fatalf("reconcile for %s: %v", wantReason, err)
 		}
 		got := &unstructured.Unstructured{}
 		got.SetGroupVersionKind(k.GVK())
-		if err := c.Get(context.Background(), req.NamespacedName, got); err != nil {
+		if err := c.Get(ctx, req.NamespacedName, got); err != nil {
 			t.Fatal(err)
 		}
 		conds, _, _ := unstructured.NestedSlice(got.Object, "status", "conditions")
+		if len(conds) == 0 {
+			t.Fatal("no status conditions")
+		}
 		cond, _ := conds[0].(map[string]any)
-		if cond["status"] != "True" || cond["reason"] != want {
-			t.Fatalf("reconcile %d: Ready %v %v (%v), want True %s", i+1, cond["status"], cond["reason"], cond["message"], want)
+		if cond["status"] != "True" || cond["reason"] != wantReason {
+			t.Fatalf("Ready %v %v (%v), want True %s", cond["status"], cond["reason"], cond["message"], wantReason)
+		}
+		if _, found, err := unstructured.NestedFieldNoCopy(got.Object, "status", "atProvider", "target", "url"); err != nil || found {
+			t.Fatalf("unexpected status.atProvider.target.url: found=%v, err=%v", found, err)
+		}
+		hash, _, _ := unstructured.NestedString(got.Object, "status", "appliedHash")
+		if hash == "" {
+			t.Fatal("status.appliedHash is empty")
+		}
+		id, _, _ := unstructured.NestedString(got.Object, "status", "id")
+		stored, _ := api.Get(strings.Replace(k.Read.Path, "{id}", id, 1))
+		url, _, _ := unstructured.NestedString(stored, "target", "url")
+		if url != wantURL {
+			t.Fatalf("fake API stored URL %q, want %q", url, wantURL)
+		}
+		return got, hash
+	}
+
+	_, createdHash := reconcile("Created", originalURL)
+	current, unchangedHash := reconcile("Unchanged", originalURL)
+	if unchangedHash != createdHash {
+		t.Fatal("applied hash changed on the first unchanged reconcile")
+	}
+	if err := unstructured.SetNestedField(current.Object, updatedURL, "spec", "target", "url"); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Update(ctx, current); err != nil {
+		t.Fatal(err)
+	}
+	_, updatedHash := reconcile("Updated", updatedURL)
+	if updatedHash == createdHash {
+		t.Fatal("applied hash stayed the same after changing the URL")
+	}
+	if _, unchangedHash := reconcile("Unchanged", updatedURL); unchangedHash != updatedHash {
+		t.Fatal("applied hash changed on an unchanged reconcile after the update")
+	}
+
+	srv.Close() // Wait for all handlers before inspecting the fake API's call counts.
+	callsByMethod := map[string]int{}
+	for call, count := range api.Calls {
+		method, _, _ := strings.Cut(call, " ")
+		callsByMethod[method] += count
+	}
+	for _, method := range []string{k.Create.Method, k.Update.Method} {
+		if n := callsByMethod[method]; n != 1 {
+			t.Fatalf("%s called %d times, want 1", method, n)
 		}
 	}
 }

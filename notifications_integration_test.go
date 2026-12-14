@@ -4,9 +4,12 @@
 package extensions
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
+	"net/http"
 	"net/http/httptest"
-	"strings"
+	"sync"
 	"testing"
 
 	corev1 "k8s.io/api/core/v1"
@@ -21,6 +24,7 @@ import (
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
 	apifake "github.com/highfivelabs/krm-rest-runtime/fake"
 	"github.com/highfivelabs/krm-rest-runtime/reconciler"
+	"github.com/highfivelabs/krm-rest-runtime/rest"
 )
 
 // Confluent returns only target.kind for a webhook. A URL change must be
@@ -43,7 +47,14 @@ func TestWebhookIntegrationWriteOnlyURL(t *testing.T) {
 	apiKind := *k
 	apiKind.WriteOnly = []string{"target.url"}
 	api := apifake.New(&descriptor.File{Kinds: []descriptor.Kind{apiKind}})
-	srv := httptest.NewServer(api)
+	var callsMu sync.Mutex
+	calls := map[string]int{}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		callsMu.Lock()
+		calls[r.Method+" "+r.URL.Path]++
+		callsMu.Unlock()
+		api.ServeHTTP(w, r)
+	}))
 	defer srv.Close()
 
 	scheme := runtime.NewScheme()
@@ -75,6 +86,18 @@ func TestWebhookIntegrationWriteOnlyURL(t *testing.T) {
 	req := ctrl.Request{NamespacedName: types.NamespacedName{Namespace: "team-a", Name: "hook"}}
 
 	ctx := context.Background()
+	itemPath := func(got *unstructured.Unstructured, template string) string {
+		t.Helper()
+		id, _, _ := unstructured.NestedString(got.Object, "status", "id")
+		if id == "" {
+			t.Fatal("status.id is empty")
+		}
+		path, err := rest.Expand(template, map[string]string{k.ID.Param: id})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return path
+	}
 	reconcile := func(wantReason, wantURL string) (*unstructured.Unstructured, string) {
 		t.Helper()
 		if _, err := r.Reconcile(ctx, req); err != nil {
@@ -93,15 +116,22 @@ func TestWebhookIntegrationWriteOnlyURL(t *testing.T) {
 		if cond["status"] != "True" || cond["reason"] != wantReason {
 			t.Fatalf("Ready %v %v (%v), want True %s", cond["status"], cond["reason"], cond["message"], wantReason)
 		}
-		if _, found, err := unstructured.NestedFieldNoCopy(got.Object, "status", "atProvider", "target", "url"); err != nil || found {
-			t.Fatalf("unexpected status.atProvider.target.url: found=%v, err=%v", found, err)
+		status, err := json.Marshal(got.Object["status"])
+		if err != nil {
+			t.Fatal(err)
+		}
+		if bytes.Contains(status, []byte(originalURL)) || bytes.Contains(status, []byte(updatedURL)) {
+			t.Fatal("status contains a raw webhook URL")
 		}
 		hash, _, _ := unstructured.NestedString(got.Object, "status", "appliedHash")
 		if hash == "" {
 			t.Fatal("status.appliedHash is empty")
 		}
-		id, _, _ := unstructured.NestedString(got.Object, "status", "id")
-		stored, _ := api.Get(strings.Replace(k.Read.Path, "{id}", id, 1))
+		path := itemPath(got, k.Read.Path)
+		stored, found := api.Get(path)
+		if !found {
+			t.Fatalf("fake API did not store a resource at %s", path)
+		}
 		url, _, _ := unstructured.NestedString(stored, "target", "url")
 		if url != wantURL {
 			t.Fatalf("fake API stored URL %q, want %q", url, wantURL)
@@ -124,19 +154,15 @@ func TestWebhookIntegrationWriteOnlyURL(t *testing.T) {
 	if updatedHash == createdHash {
 		t.Fatal("applied hash stayed the same after changing the URL")
 	}
-	if _, unchangedHash := reconcile("Unchanged", updatedURL); unchangedHash != updatedHash {
+	current, unchangedHash = reconcile("Unchanged", updatedURL)
+	if unchangedHash != updatedHash {
 		t.Fatal("applied hash changed on an unchanged reconcile after the update")
 	}
 
 	srv.Close() // Wait for all handlers before inspecting the fake API's call counts.
-	callsByMethod := map[string]int{}
-	for call, count := range api.Calls {
-		method, _, _ := strings.Cut(call, " ")
-		callsByMethod[method] += count
-	}
-	for _, method := range []string{k.Create.Method, k.Update.Method} {
-		if n := callsByMethod[method]; n != 1 {
-			t.Fatalf("%s called %d times, want 1", method, n)
+	for _, call := range []string{k.Create.Method + " " + k.Create.Path, k.Update.Method + " " + itemPath(current, k.Update.Path)} {
+		if n := calls[call]; n != 1 {
+			t.Fatalf("%s called %d times, want 1", call, n)
 		}
 	}
 }

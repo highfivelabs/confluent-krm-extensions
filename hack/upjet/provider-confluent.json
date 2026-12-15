@@ -3,18 +3,18 @@
  "generatedBy": "factory upjet sync (upjet/README.md in highfivelabs/factory)",
  "provider": {
   "repo": "crossplane-contrib/provider-confluent",
-  "tag": "v1.0.1",
-  "commit": "da10bee62f443f3bfab497f0cabe7492f49b042f",
-  "commitDate": "2026-11-17T11:22:13Z",
+  "tag": "v1.1.0",
+  "commit": "2e56f7d4549179d92807234874c76aa2258d117f",
+  "commitDate": "2026-12-01T18:36:29Z",
   "licence": "Apache-2.0"
  },
  "join": "types.yaml terraform",
  "counts": {
   "ours": 62,
-  "matched": 6,
-  "references": 6,
-  "referencesOur": 6,
-  "handExamples": 4,
+  "matched": 10,
+  "references": 9,
+  "referencesOur": 9,
+  "handExamples": 8,
   "notTested": 0
  },
  "entries": [
@@ -147,6 +147,140 @@
   },
   {
    "ours": {
+    "kind": "CertificateAuthority",
+    "group": "certificate.confluent.hfl.dev"
+   },
+   "facts": {
+    "terraform": "confluent_certificate_authority",
+    "group": "confluent.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "CertificateAuthority",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:24"
+    },
+    "async": {
+     "at": "config/confluent_certificate_authority/config.go:10"
+    },
+    "examples": [
+     {
+      "id": "confluent/v1alpha1/certificateauthority",
+      "at": "examples-generated/confluent/certificateauthority.yaml",
+      "origin": "generated",
+      "fields": [
+       "certificate_chain_filename",
+       "description",
+       "display_name"
+      ]
+     },
+     {
+      "at": "examples/certificateauthority/certificateauthority.yaml",
+      "origin": "hand",
+      "fields": [
+       "certificate_chain_filename",
+       "description",
+       "display_name"
+      ],
+      "values": {
+       "certificate_chain_filename": "ca.pem",
+       "description": "Test Certificate Authority for provider-confluent",
+       "display_name": "provider-confluent-test-certificate-authority"
+      }
+     }
+    ],
+    "renamed": {
+     "kind": "CertificateAuthority",
+     "shortGroup": "confluent",
+     "at": "config/confluent_certificate_authority/config.go:9"
+    }
+   }
+  },
+  {
+   "ours": {
+    "kind": "CertificatePool",
+    "group": "certificate.confluent.hfl.dev"
+   },
+   "facts": {
+    "terraform": "confluent_certificate_pool",
+    "group": "confluent.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "CertificatePool",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:25"
+    },
+    "references": [
+     {
+      "field": "certificate_authority.id",
+      "target": "confluent_certificate_authority",
+      "targetKind": "confluent.crossplane.io/CertificateAuthority",
+      "source": "both",
+      "at": "config/confluent_certificate_pool/config.go:14"
+     }
+    ],
+    "async": {
+     "at": "config/confluent_certificate_pool/config.go:10"
+    },
+    "examples": [
+     {
+      "id": "confluent/v1alpha1/certificatepool",
+      "at": "examples-generated/confluent/certificatepool.yaml",
+      "origin": "generated",
+      "fields": [
+       "certificate_authority",
+       "description",
+       "display_name",
+       "external_identifier",
+       "filter"
+      ],
+      "refFields": [
+       "certificate_authority.id"
+      ]
+     },
+     {
+      "at": "examples/certificatepool/certificatepool.yaml",
+      "origin": "hand",
+      "fields": [
+       "certificate_authority",
+       "description",
+       "display_name",
+       "external_identifier",
+       "filter"
+      ],
+      "refFields": [
+       "certificate_authority.id"
+      ],
+      "values": {
+       "certificate_authority": [
+        {}
+       ],
+       "description": "Test Certificate Pool for provider-confluent",
+       "display_name": "provider-confluent-test-certificate-pool",
+       "external_identifier": "CN",
+       "filter": "CN == \"provider-confluent-test\""
+      }
+     }
+    ],
+    "renamed": {
+     "kind": "CertificatePool",
+     "shortGroup": "confluent",
+     "at": "config/confluent_certificate_pool/config.go:9"
+    }
+   },
+   "targetsOurs": {
+    "confluent_certificate_authority": [
+     "certificate.confluent.hfl.dev/CertificateAuthority"
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "Environment",
     "group": "environment.confluent.hfl.dev"
    },
@@ -180,6 +314,146 @@
     "renamed": {
      "shortGroup": "confluent",
      "at": "config/confluent_environment/config.go:9"
+    }
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityPool",
+    "group": "identity.confluent.hfl.dev"
+   },
+   "facts": {
+    "terraform": "confluent_identity_pool",
+    "group": "confluent.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "IdentityPool",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:22"
+    },
+    "references": [
+     {
+      "field": "identity_provider.id",
+      "target": "confluent_identity_provider",
+      "targetKind": "confluent.crossplane.io/IdentityProvider",
+      "source": "both",
+      "at": "config/confluent_identity_pool/config.go:14"
+     }
+    ],
+    "async": {
+     "at": "config/confluent_identity_pool/config.go:10"
+    },
+    "examples": [
+     {
+      "id": "confluent/v1alpha1/identitypool",
+      "at": "examples-generated/confluent/identitypool.yaml",
+      "origin": "generated",
+      "with": [
+       "confluent_identity_provider"
+      ],
+      "fields": [
+       "description",
+       "display_name",
+       "filter",
+       "identity_claim",
+       "identity_provider"
+      ],
+      "refFields": [
+       "identity_provider.id"
+      ]
+     },
+     {
+      "at": "examples/identitypool/identitypool.yaml",
+      "origin": "hand",
+      "fields": [
+       "description",
+       "display_name",
+       "filter",
+       "identity_claim",
+       "identity_provider"
+      ],
+      "refFields": [
+       "identity_provider.id"
+      ],
+      "values": {
+       "description": "Test Identity Pool for provider-confluent",
+       "display_name": "provider-confluent-test-identity-pool",
+       "filter": "claims.aud==\"confluent\"",
+       "identity_claim": "claims.sub",
+       "identity_provider": [
+        {}
+       ]
+      }
+     }
+    ],
+    "renamed": {
+     "kind": "IdentityPool",
+     "shortGroup": "confluent",
+     "at": "config/confluent_identity_pool/config.go:9"
+    }
+   },
+   "targetsOurs": {
+    "confluent_identity_provider": [
+     "identity.confluent.hfl.dev/IdentityProvider"
+    ]
+   }
+  },
+  {
+   "ours": {
+    "kind": "IdentityProvider",
+    "group": "identity.confluent.hfl.dev"
+   },
+   "facts": {
+    "terraform": "confluent_identity_provider",
+    "group": "confluent.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "IdentityProvider",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:23"
+    },
+    "async": {
+     "at": "config/confluent_identity_provider/config.go:10"
+    },
+    "examples": [
+     {
+      "id": "confluent/v1alpha1/identityprovider",
+      "at": "examples-generated/confluent/identityprovider.yaml",
+      "origin": "generated",
+      "fields": [
+       "description",
+       "display_name",
+       "issuer",
+       "jwks_uri"
+      ]
+     },
+     {
+      "at": "examples/identityprovider/identityprovider.yaml",
+      "origin": "hand",
+      "fields": [
+       "description",
+       "display_name",
+       "issuer",
+       "jwks_uri"
+      ],
+      "values": {
+       "description": "Test Identity Provider for provider-confluent",
+       "display_name": "provider-confluent-test-identity-provider",
+       "issuer": "https://login.microsoftonline.com/${data.confluent_tenant_id}/v2.0",
+       "jwks_uri": "https://login.microsoftonline.com/${data.confluent_tenant_id}/discovery/v2.0/keys"
+      }
+     }
+    ],
+    "renamed": {
+     "kind": "IdentityProvider",
+     "shortGroup": "confluent",
+     "at": "config/confluent_identity_provider/config.go:9"
     }
    }
   },
@@ -401,6 +675,15 @@
      "expr": "config.IdentifierFromProvider",
      "at": "config/external_name.go:14"
     },
+    "references": [
+     {
+      "field": "kafka_cluster.id",
+      "target": "confluent_kafka_cluster",
+      "targetKind": "confluent.crossplane.io/Cluster",
+      "source": "both",
+      "at": "config/confluent_kafka_cluster_config/config.go:13"
+     }
+    ],
     "async": {
      "at": "config/confluent_kafka_cluster_config/config.go:10"
     },
@@ -413,8 +696,10 @@
        "config",
        "credentials",
        "kafka_cluster",
-       "kafka_cluster.id",
        "rest_endpoint"
+      ],
+      "refFields": [
+       "kafka_cluster.id"
       ]
      }
     ],
@@ -422,6 +707,11 @@
      "shortGroup": "confluent",
      "at": "config/confluent_kafka_cluster_config/config.go:9"
     }
+   },
+   "targetsOurs": {
+    "confluent_kafka_cluster": [
+     "kafka.confluent.hfl.dev/KafkaCluster"
+    ]
    }
   },
   {
@@ -482,8 +772,6 @@
   "byok.confluent.hfl.dev/ByokKey",
   "catalog.confluent.hfl.dev/CatalogEntityAttributes",
   "catalog.confluent.hfl.dev/CatalogIntegration",
-  "certificate.confluent.hfl.dev/CertificateAuthority",
-  "certificate.confluent.hfl.dev/CertificatePool",
   "connect.confluent.hfl.dev/ConnectArtifact",
   "custom.confluent.hfl.dev/CustomConnectorPlugin",
   "custom.confluent.hfl.dev/CustomConnectorPluginVersion",
@@ -497,8 +785,6 @@
   "flink.confluent.hfl.dev/FlinkStatement",
   "gateway.confluent.hfl.dev/Gateway",
   "group.confluent.hfl.dev/GroupMapping",
-  "identity.confluent.hfl.dev/IdentityPool",
-  "identity.confluent.hfl.dev/IdentityProvider",
   "invitation.confluent.hfl.dev/Invitation",
   "ip.confluent.hfl.dev/IpFilter",
   "ip.confluent.hfl.dev/IpGroup",

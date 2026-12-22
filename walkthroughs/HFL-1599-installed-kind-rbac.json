@@ -1,0 +1,35 @@
+{
+  "summary": "Generate the manager's Kubernetes permissions from the install bundle. Every installed resource becomes reconcilable, including kinds whose existing ClusterRole entries were missing.",
+  "primer": {
+    "question": "How does the manager discover and reconcile each kind installed by the bundle?",
+    "use_cases": [
+      {
+        "name": "A Kubernetes user installs the default bundle",
+        "teams": ["Kubernetes operators"],
+        "resources": ["config/crds/kustomization.yaml", "config/rbac/rbac.yaml"],
+        "decided": ["The installed CRD list is the source for the manager's CRD permissions.", "Each generated rule applies to one API group and its installed resources."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Generate rules from the installed CRDs",
+      "rationale": "A hand-maintained list omitted some installed resources. Deriving the rules from the bundle also means a draft CRD outside the bundle cannot receive reconciliation permissions.",
+      "example": "The bundle includes SubjectMode in subject.confluent.hfl.dev. The manager can now watch subjectmodes, patch their status and update their finalizers.",
+      "eli5": "The list of object types installed in Kubernetes also tells Kubernetes which types the manager can work on.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "- apiGroups: [subject.confluent.hfl.dev]\n  resources: [subjectconfigs, subjectmodes]\n  verbs: [get, list, watch, update, patch]"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The ClusterRole grants reconciliation verbs to previously ungranted installed kinds. Each rule names one group and its resources explicitly.",
+    "Connection objects are read-only to the manager. The shared rules for Secrets, leader election and Events are outside the generated block."
+  ],
+  "questions": []
+}

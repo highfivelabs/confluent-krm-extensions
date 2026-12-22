@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: confluent_flink_compute_pool
     hfl.dev/api-path: /fcpm/v2/compute-pools/{id}
-    hfl.dev/readiness: live
+    hfl.dev/readiness: fake
 spec:
   group: flink.confluent.hfl.dev
   scope: Namespaced

@@ -1,0 +1,36 @@
+{
+  "summary": "Manage Confluent Cloud role bindings as Kubernetes objects. Each object grants one role to one principal on a Confluent Resource Name pattern.",
+  "primer": {
+    "question": "How can a Kubernetes user grant access to a Confluent Cloud resource from versioned configuration?",
+    "use_cases": [
+      {
+        "name": "A Kafka operator grants a service account read access to a topic",
+        "teams": ["Kafka operators"],
+        "resources": ["RoleBinding", "Connection"],
+        "decided": ["A binding uses the Cloud IAM API and the ID returned at creation.", "Changes to the principal, role or resource pattern require a new binding."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Use one Kubernetes object per immutable Cloud grant",
+      "rationale": "Confluent Cloud offers create, read and delete for role bindings. An explicit new object lets the operator control when the old grant is revoked.",
+      "example": "Create a binding that grants DeveloperRead on the events topic to a service account. Deleting that Kubernetes object revokes the grant recorded in its status.",
+      "eli5": "This object is one permission for one account. Removing it takes that permission back.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: role.confluent.hfl.dev/v1alpha1\nkind: RoleBinding\nmetadata:\n  name: events-reader\nspec:\n  principal: User:sa-example\n  role_name: DeveloperRead\n  crn_pattern: crn://confluent.cloud/organization=org-example/environment=env-example/cloud-cluster=lkc-example/kafka=lkc-example/topic=events"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The Cloud Connection's Secret supplies the existing IAM client credentials. The vendor enforces the caller's authority to grant or revoke roles on the requested scope.",
+    "The Kubernetes ClusterRole adds update, watch and status access to rolebindings in role.confluent.hfl.dev. Bindings in the Kubernetes RBAC API group are outside this rule.",
+    "The role and CRN pattern define the extent of the external grant. The fake API verifies lifecycle and request shape."
+  ],
+  "questions": []
+}

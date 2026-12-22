@@ -31,7 +31,7 @@ iam,/iam/v2/identity-providers/{provider_id}/identity-pools/{id},crud,confluent_
 iam,/iam/v2/invitations/{id},crud,confluent_invitation,,Invitation
 iam,/iam/v2/ip-filters/{id},crud,confluent_ip_filter,,IpFilter
 iam,/iam/v2/ip-groups/{id},crud,confluent_ip_group,,IpGroup
-iam,/iam/v2/role-bindings/{id},crud,,,
+iam,/iam/v2/role-bindings/{id},crud,confluent_role_binding,,RoleBinding
 iam,/iam/v2/service-accounts/{id},crud,confluent_service_account,,ServiceAccount
 iam,/iam/v2/sso/group-mappings/{id},crud,confluent_group_mapping,,GroupMapping
 kafka-quotas,/kafka-quotas/v1/client-quotas/{id},crud,confluent_kafka_client_quota,,KafkaClientQuota

@@ -1,13 +1,11 @@
 # confluent-krm-extensions
 
 Kubernetes kinds for the Confluent Cloud configuration that Terraform's
-`confluentinc/confluent` provider manages and Confluent Cloud's operators do not. Confluent for Kubernetes (CFK) deploys Confluent Platform and manages topics, schemas, connectors, role bindings, cluster links and schema exporters; some of these can point at Confluent Cloud. It does not manage Cloud environments, clusters, networking, service accounts or API keys.
+`confluentinc/confluent` provider manages and Confluent Cloud's operators do not. Confluent for Kubernetes (CFK) deploys Confluent Platform and can manage Cloud Kafka topics, cluster links and schemas. These extensions use Confluent Cloud APIs for control-plane resources such as environments, clusters, networking, service accounts, API keys and role bindings.
 
-By the numbers: `confluentinc/confluent` is the #18 Terraform provider by downloads
-(620,704,761); version 2.95.0 has 70 resources. Operators
-cover 6. This repository adds **62 kinds** standing in for
-**63 more** of the other 64, plus kinds for API resources without standalone
-Terraform types. The one remaining Terraform type is under "Not covered".
+The [generated report](zz_generated.report.md) lists the Terraform mappings
+and test readiness. The [coverage inventory](docs/coverage/README.md) also
+tracks API resources without standalone Terraform types.
 
 **Two kinds of host.** Most kinds call the control plane at
 api.confluent.cloud. The Schema Registry, Stream Catalog, Kafka REST and
@@ -111,6 +109,7 @@ and pass `--groups` to the manager.
 | `private.confluent.hfl.dev/v1alpha1` `PrivateLinkAttachmentConnection` | `confluent_private_link_attachment_connection` | crud | `GET /networking/v1/private-link-attachment-connections/{id}` |
 | `provider.confluent.hfl.dev/v1alpha1` `ProviderIntegration` | `confluent_provider_integration` | crud | `GET /pim/v1/integrations/{id}` |
 | `provider.confluent.hfl.dev/v1alpha1` `ProviderIntegrationV2` | `confluent_provider_integration_authorization`, `confluent_provider_integration_setup` | crud | `GET /pim/v2/integrations/{id}` |
+| `role.confluent.hfl.dev/v1alpha1` `RoleBinding` | `confluent_role_binding` | crud | `GET /iam/v2/role-bindings/{id}` |
 | `rtce.confluent.hfl.dev/v1alpha1` `RtceTopic` | `confluent_rtce_topic` | crud | `GET /rtce/v1/rtce-topics/{topic_name}` |
 | `schema.confluent.hfl.dev/v1alpha1` `SchemaRegistryClusterConfig` | `confluent_schema_registry_cluster_config` | upsert | `GET /config` |
 | `schema.confluent.hfl.dev/v1alpha1` `SchemaRegistryClusterMode` | `confluent_schema_registry_cluster_mode` | settings | `GET /mode` |
@@ -127,6 +126,15 @@ and pass `--groups` to the manager.
 | `transit.confluent.hfl.dev/v1alpha1` `TransitGatewayAttachment` | `confluent_transit_gateway_attachment` | crud | `GET /networking/v1/transit-gateway-attachments/{id}` |
 | `usm.confluent.hfl.dev/v1alpha1` `UsmConnectCluster` | | crud | `GET /usm/v1/connect-clusters/{id}` |
 | `usm.confluent.hfl.dev/v1alpha1` `UsmKafkaCluster` | | crud | `GET /usm/v1/kafka-clusters/{id}` |
+
+### Cloud role bindings
+
+`RoleBinding` in `role.confluent.hfl.dev/v1alpha1` grants a Confluent Cloud
+principal the specified `role_name` on the resources matched by `crn_pattern`.
+Use a control-plane `Connection` authorized to grant that role on the target
+scope. The Cloud API creates and deletes bindings by ID. To change a binding,
+create a new object for the desired grant and delete the old object when its
+grant should be revoked.
 
 ### Unified Stream Manager registrations
 
@@ -223,7 +231,7 @@ elsewhere if a `KafkaTopicConfig` owns it.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-1 of the 64 Terraform gap types have no kind: 1 is not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+1 of the 65 Terraform gap types have no kind: 1 is not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |

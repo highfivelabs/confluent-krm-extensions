@@ -53,6 +53,7 @@ resources:
 - private.confluent.hfl.dev_privatelinkattachments.yaml
 - provider.confluent.hfl.dev_providerintegrations.yaml
 - provider.confluent.hfl.dev_providerintegrationv2s.yaml
+- role.confluent.hfl.dev_rolebindings.yaml
 - rtce.confluent.hfl.dev_rtcetopics.yaml
 - schema.confluent.hfl.dev_schemaregistryclusterconfigs.yaml
 - schema.confluent.hfl.dev_schemaregistryclustermodes.yaml

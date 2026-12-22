@@ -1849,6 +1849,33 @@ kinds:
     status: CREATED
     usages: []
   readiness: live
+- kind: RoleBinding
+  group: role.confluent.hfl.dev
+  version: v1alpha1
+  plural: rolebindings
+  shape: crud
+  create:
+    method: POST
+    path: /iam/v2/role-bindings
+  read:
+    method: GET
+    path: /iam/v2/role-bindings/{id}
+  delete:
+    method: DELETE
+    path: /iam/v2/role-bindings/{id}
+  id:
+    param: id
+    from: id
+  terraform:
+  - confluent_role_binding
+  sample:
+    crn_pattern: crn://confluent.cloud/organization=1111aaaa-11aa-11aa-11aa-111111aaaaaa/environment=env-aaa1111/cloud-cluster=lkc-1111aaa
+    principal: User:u-111aaa
+    role_name: CloudClusterAdmin
+  serverFields:
+    api_version: iam/v2
+    kind: RoleBinding
+  readiness: fake
 - kind: RtceTopic
   group: rtce.confluent.hfl.dev
   version: v1alpha1

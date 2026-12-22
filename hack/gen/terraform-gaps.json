@@ -8,7 +8,6 @@
    "confluent_kafka_topic",
    "confluent_schema",
    "confluent_connector",
-   "confluent_role_binding",
    "confluent_cluster_link",
    "confluent_schema_exporter"
   ],
@@ -62,6 +61,7 @@
    "confluent_provider_integration",
    "confluent_provider_integration_authorization",
    "confluent_provider_integration_setup",
+   "confluent_role_binding",
    "confluent_rtce_topic",
    "confluent_schema_registry_cluster_config",
    "confluent_schema_registry_cluster_mode",

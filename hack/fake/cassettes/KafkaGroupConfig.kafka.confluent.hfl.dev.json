@@ -1,0 +1,97 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "env": 280000001,
+    "envcrn": "rehearsal-envcrn",
+    "sa": 280000002
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "body": "{\"value\":\"example-value\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cluster_id\":\"example-cluster-id\",\"group_id\":\"example-group-id\",\"is_default\":true,\"is_read_only\":true,\"is_sensitive\":true,\"kind\":\"example-kind\",\"metadata\":{\"self\":\"example-self\"},\"source\":\"example-source\",\"synonyms\":[],\"value\":\"example-value\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cluster_id\":\"example-cluster-id\",\"group_id\":\"example-group-id\",\"is_default\":true,\"is_read_only\":true,\"is_sensitive\":true,\"kind\":\"example-kind\",\"metadata\":{\"self\":\"example-self\"},\"source\":\"example-source\",\"synonyms\":[],\"value\":\"example-value\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cluster_id\":\"example-cluster-id\",\"group_id\":\"example-group-id\",\"is_default\":true,\"is_read_only\":true,\"is_sensitive\":true,\"kind\":\"example-kind\",\"metadata\":{\"self\":\"example-self\"},\"source\":\"example-source\",\"synonyms\":[],\"value\":\"example-value\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "body": "{\"value\":\"changed-value\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cluster_id\":\"example-cluster-id\",\"group_id\":\"example-group-id\",\"is_default\":true,\"is_read_only\":true,\"is_sensitive\":true,\"kind\":\"example-kind\",\"metadata\":{\"self\":\"example-self\"},\"source\":\"example-source\",\"synonyms\":[],\"value\":\"changed-value\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cluster_id\":\"example-cluster-id\",\"group_id\":\"example-group-id\",\"is_default\":true,\"is_read_only\":true,\"is_sensitive\":true,\"kind\":\"example-kind\",\"metadata\":{\"self\":\"example-self\"},\"source\":\"example-source\",\"synonyms\":[],\"value\":\"changed-value\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "body": "{\"value\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cluster_id\":\"example-cluster-id\",\"group_id\":\"example-group-id\",\"is_default\":true,\"is_read_only\":true,\"is_sensitive\":true,\"kind\":\"example-kind\",\"metadata\":{\"self\":\"example-self\"},\"source\":\"example-source\",\"synonyms\":[],\"value\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cluster_id\":\"example-cluster-id\",\"group_id\":\"example-group-id\",\"is_default\":true,\"is_read_only\":true,\"is_sensitive\":true,\"kind\":\"example-kind\",\"metadata\":{\"self\":\"example-self\"},\"source\":\"example-source\",\"synonyms\":[],\"value\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "body": "{\"value\":\"changed-value\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cluster_id\":\"example-cluster-id\",\"group_id\":\"example-group-id\",\"is_default\":true,\"is_read_only\":true,\"is_sensitive\":true,\"kind\":\"example-kind\",\"metadata\":{\"self\":\"example-self\"},\"source\":\"example-source\",\"synonyms\":[],\"value\":\"changed-value\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cluster_id\":\"example-cluster-id\",\"group_id\":\"example-group-id\",\"is_default\":true,\"is_read_only\":true,\"is_sensitive\":true,\"kind\":\"example-kind\",\"metadata\":{\"self\":\"example-self\"},\"source\":\"example-source\",\"synonyms\":[],\"value\":\"changed-value\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/kafka/v3/clusters/example-cluster-id/groups/example-group-id/configs/example-name",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

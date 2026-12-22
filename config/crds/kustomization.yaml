@@ -35,7 +35,9 @@ resources:
 - kafka.confluent.hfl.dev_kafkaclientquotas.yaml
 - kafka.confluent.hfl.dev_kafkaclusterconfigs.yaml
 - kafka.confluent.hfl.dev_kafkaclusters.yaml
+- kafka.confluent.hfl.dev_kafkagroupconfigs.yaml
 - kafka.confluent.hfl.dev_kafkamirrortopics.yaml
+- kafka.confluent.hfl.dev_kafkatopicconfigs.yaml
 - ksql.confluent.hfl.dev_ksqlclusters.yaml
 - network.confluent.hfl.dev_networklinkendpoints.yaml
 - network.confluent.hfl.dev_networklinkservices.yaml

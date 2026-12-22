@@ -2322,6 +2322,84 @@ kinds:
       resource_name: example-resource-name
     display_name: example-display-name
   readiness: fake
+- kind: KafkaGroupConfig
+  group: kafka.confluent.hfl.dev
+  version: v1alpha1
+  plural: kafkagroupconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}
+  update:
+    method: PUT
+    path: /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}
+  delete:
+    method: DELETE
+    path: /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}
+  params:
+  - name: cluster_id
+    field: clusterID
+  - name: group_id
+    field: groupID
+  - name: name
+    field: name
+  terraform: []
+  sample:
+    clusterID: example-cluster-id
+    groupID: example-group-id
+    name: example-name
+    value: example-value
+  serverFields:
+    cluster_id: example-cluster-id
+    group_id: example-group-id
+    is_default: true
+    is_read_only: true
+    is_sensitive: true
+    kind: example-kind
+    metadata:
+      self: example-self
+    source: example-source
+    synonyms: []
+  readiness: fake
+- kind: KafkaTopicConfig
+  group: kafka.confluent.hfl.dev
+  version: v1alpha1
+  plural: kafkatopicconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}
+  update:
+    method: PUT
+    path: /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}
+  delete:
+    method: DELETE
+    path: /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}
+  params:
+  - name: cluster_id
+    field: clusterID
+  - name: topic_name
+    field: topicName
+  - name: name
+    field: name
+  terraform: []
+  sample:
+    clusterID: example-cluster-id
+    topicName: example-topic-name
+    name: example-name
+    value: example-value
+  serverFields:
+    cluster_id: example-cluster-id
+    is_default: true
+    is_read_only: true
+    is_sensitive: true
+    kind: example-kind
+    metadata:
+      self: example-self
+    source: example-source
+    synonyms: []
+    topic_name: example-topic-name
+  readiness: fake
 - kind: CatalogEntityAttributes
   group: catalog.confluent.hfl.dev
   version: v1alpha1

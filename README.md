@@ -125,6 +125,17 @@ and pass `--groups` to the manager.
 | `tag.confluent.hfl.dev/v1alpha1` `Tag` | `confluent_tag` | crud | `GET /catalog/v1/types/tagdefs/{tagName}` |
 | `tag.confluent.hfl.dev/v1alpha1` `TagBinding` | `confluent_tag_binding` | crud | `GET /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/tags` |
 | `transit.confluent.hfl.dev/v1alpha1` `TransitGatewayAttachment` | `confluent_transit_gateway_attachment` | crud | `GET /networking/v1/transit-gateway-attachments/{id}` |
+| `usm.confluent.hfl.dev/v1alpha1` `UsmConnectCluster` | | crud | `GET /usm/v1/connect-clusters/{id}` |
+| `usm.confluent.hfl.dev/v1alpha1` `UsmKafkaCluster` | | crud | `GET /usm/v1/kafka-clusters/{id}` |
+
+### Unified Stream Manager registrations
+
+`UsmKafkaCluster` registers an existing Confluent Platform Kafka cluster in a
+Confluent Cloud environment. `UsmConnectCluster` registers a self-managed
+Connect cluster and takes its metadata Kafka cluster ID in `kafka_cluster_id`.
+Set `environment.id` on either kind. Both use the Confluent Cloud control-plane
+`Connection`. Deleting these objects deregisters the clusters from Unified
+Stream Manager. The clusters and their agents run independently.
 
 ## Data-plane kinds
 

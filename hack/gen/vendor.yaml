@@ -45,6 +45,8 @@ overrides:
   apiResources:
     /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}: KafkaGroupConfig
     /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}: KafkaTopicConfig
+    /usm/v1/connect-clusters/{id}: UsmConnectCluster
+    /usm/v1/kafka-clusters/{id}: UsmKafkaCluster
   # Confluent never reads a webhook integration's URL back (the live run of
   # 2026-11-20 read target = {kind: Webhook} after sending the url), so it
   # is not compared for drift; it is sent when the spec changes (HFL-675).
@@ -117,10 +119,6 @@ overrides:
     confluent_business_metadata_binding: /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/businessmetadata/{bmName}
   kindNames:
     /pim/v2/integrations/{id}: ProviderIntegrationV2
-  excludePaths:
-  # Unified Stream Manager registers clusters outside Confluent Cloud; it
-  # only shares words with confluent_kafka_cluster_config.
-  - /usm/v1/kafka-clusters/{id}
   # Disaster-recovery switchover: every call but the create needs
   # ?environment=<env id>, which the body carries only inside a CRN
   # (parent_resource_crn, environment_crn): the spec names it again.
@@ -165,7 +163,6 @@ overrides:
   # The spec gives the client-quota create body as an example only, without a
   # schema; the body is the same {spec: ClientQuotaSpec} the update takes.
   extraFields:
-    # A topic config owns an explicit setting. DELETE restores the default.
     /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}:
       value: {type: string, required: true}
     /kafka-quotas/v1/client-quotas/{id}:

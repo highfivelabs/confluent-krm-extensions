@@ -67,3 +67,5 @@ resources:
 - tag.confluent.hfl.dev_tagbindings.yaml
 - tag.confluent.hfl.dev_tags.yaml
 - transit.confluent.hfl.dev_transitgatewayattachments.yaml
+- usm.confluent.hfl.dev_usmconnectclusters.yaml
+- usm.confluent.hfl.dev_usmkafkaclusters.yaml

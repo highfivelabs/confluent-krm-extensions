@@ -622,7 +622,9 @@ kinds:
     param: id
     from: id
   createOnly:
+  - byok
   - cloud
+  - default_pool
   - enable_ai
   - network
   - region
@@ -639,7 +641,7 @@ kinds:
       resource_name: example-resource-name
     max_cfu: 5
     region: us-west-1
-  readiness: live
+  readiness: fake
 - kind: FlinkComputePoolConfig
   group: flink.confluent.hfl.dev
   version: v1alpha1

@@ -6,4 +6,4 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p specs
 [ -s specs/confluent.yaml ] || curl -fsSL -o specs/confluent.yaml "https://docs.confluent.io/cloud/current/openapi.yaml"
-echo "4d79d073584e150898b619c6503f29735a4afd81acc02712681acc33f4b604b3  specs/confluent.yaml" | sha256sum -c --quiet - || { echo "specs/confluent.yaml changed upstream: review, regenerate, and update sha256 in vendor.yaml" >&2; exit 1; }
+echo "062812e3bf4e6309dfc72b1084934181dcab54027a07c220ddaa00c0691282f6  specs/confluent.yaml" | sha256sum -c --quiet - || { echo "specs/confluent.yaml changed upstream: review, regenerate, and update sha256 in vendor.yaml" >&2; exit 1; }

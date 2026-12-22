@@ -2322,6 +2322,51 @@ kinds:
       resource_name: example-resource-name
     display_name: example-display-name
   readiness: fake
+- kind: CustomCodeLogging
+  group: custom.confluent.hfl.dev
+  version: v1alpha1
+  plural: customcodeloggings
+  shape: crud
+  create:
+    method: POST
+    path: /ccl/v1/custom-code-loggings
+  read:
+    method: GET
+    path: /ccl/v1/custom-code-loggings/{id}
+    query:
+      environment: "{environment.id}"
+  update:
+    method: PATCH
+    path: /ccl/v1/custom-code-loggings/{id}
+    query:
+      environment: "{environment.id}"
+  delete:
+    method: DELETE
+    path: /ccl/v1/custom-code-loggings/{id}
+    query:
+      environment: "{environment.id}"
+  id:
+    param: id
+    from: id
+  createOnly:
+  - cloud
+  - region
+  terraform: []
+  sample:
+    cloud: AWS
+    destination_settings:
+      cluster_id: lkc-123
+      kind: Kafka
+      topic: topic-123
+    environment:
+      id: example-id
+      related: example-related
+      resource_name: example-resource-name
+    region: us-west-2
+  serverFields:
+    api_version: ccl/v1
+    kind: CustomCodeLogging
+  readiness: fake
 - kind: KafkaGroupConfig
   group: kafka.confluent.hfl.dev
   version: v1alpha1
@@ -2434,6 +2479,32 @@ kinds:
     kind: ConnectCluster
     management_mode: CLOUD_MANAGED
     usm_kafka_cluster_id: usmkc-00000
+  readiness: fake
+- kind: UsmConnectClusterManagementMode
+  group: usm.confluent.hfl.dev
+  version: v1alpha1
+  plural: usmconnectclustermanagementmodes
+  shape: settings
+  read:
+    method: GET
+    path: /usm/v1/connect-clusters/{id}/management-mode
+    query:
+      environment: "{environment}"
+  update:
+    method: PUT
+    path: /usm/v1/connect-clusters/{id}/management-mode
+    query:
+      environment: "{environment}"
+  params:
+  - name: id
+    field: connectClusterID
+  queryFields:
+  - environment
+  terraform: []
+  sample:
+    connectClusterID: example-id
+    environment: example-environment
+    management_mode: CLOUD_MANAGED
   readiness: fake
 - kind: UsmKafkaCluster
   group: usm.confluent.hfl.dev

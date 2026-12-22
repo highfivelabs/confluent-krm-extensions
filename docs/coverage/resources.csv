@@ -6,7 +6,7 @@ catalog,/catalog/v1/entity/type/{typeName}/name/{qualifiedName}/businessmetadata
 catalog,/catalog/v1/entity/type/{typeName}/name/{qualifiedName}/tags/{tagName},crud,confluent_tag_binding,,TagBinding
 catalog,/catalog/v1/types/businessmetadatadefs/{bmName},crud,confluent_business_metadata,,BusinessMetadata
 catalog,/catalog/v1/types/tagdefs/{tagName},crud,confluent_tag,,Tag
-ccl,/ccl/v1/custom-code-loggings/{id},crud,,,
+ccl,/ccl/v1/custom-code-loggings/{id},crud,,,CustomCodeLogging
 ccpm,/ccpm/v1/plugins/{id},crud,confluent_plugin,,Plugin
 ccpm,/ccpm/v1/plugins/{plugin_id}/versions/{id},crud,confluent_custom_connector_plugin_version,,CustomConnectorPluginVersion
 cdx,/cdx/v1/opt-in,settings,,,
@@ -80,5 +80,5 @@ tableflow,/tableflow/v1/tableflow-topics/{display_name},crud,confluent_tableflow
 usm,/usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name},crud,,,
 usm,/usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name}/config,settings,,,
 usm,/usm/v1/connect-clusters/{id},crud,,,UsmConnectCluster
-usm,/usm/v1/connect-clusters/{id}/management-mode,settings,,,
+usm,/usm/v1/connect-clusters/{id}/management-mode,settings,,,UsmConnectClusterManagementMode
 usm,/usm/v1/kafka-clusters/{id},crud,,,UsmKafkaCluster

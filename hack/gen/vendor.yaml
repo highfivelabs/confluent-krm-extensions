@@ -43,9 +43,11 @@ hardBlocks:
 overrides:
   # Kafka REST exposes these per-setting APIs without standalone Terraform types.
   apiResources:
+    /ccl/v1/custom-code-loggings/{id}: CustomCodeLogging
     /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}: KafkaGroupConfig
     /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}: KafkaTopicConfig
     /usm/v1/connect-clusters/{id}: UsmConnectCluster
+    /usm/v1/connect-clusters/{id}/management-mode: UsmConnectClusterManagementMode
     /usm/v1/kafka-clusters/{id}: UsmKafkaCluster
   # Confluent never reads a webhook integration's URL back (the live run of
   # 2026-11-20 read target = {kind: Webhook} after sending the url), so it
@@ -123,6 +125,7 @@ overrides:
   # ?environment=<env id>, which the body carries only inside a CRN
   # (parent_resource_crn, environment_crn): the spec names it again.
   queryFields:
+    /usm/v1/connect-clusters/{id}/management-mode: [environment]
     /switchover/v1/switchover-endpoints/{id}: [environment]
     /switchover/v1/switchover-pairs/{id}: [environment]
   # A Kafka ACL is a link: made by POST .../acls, found in the cluster's
@@ -150,6 +153,7 @@ overrides:
     /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/tags/{tagName}: /catalog/v1/entity/tags
     /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/businessmetadata/{bmName}: /catalog/v1/entity/businessmetadata
   paramFields:
+    /usm/v1/connect-clusters/{id}/management-mode: {id: connectClusterID}
     /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/tags/{tagName}: {typeName: entityType, qualifiedName: entityName}
     /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/businessmetadata/{bmName}: {typeName: entityType, qualifiedName: entityName}
   readFrom:

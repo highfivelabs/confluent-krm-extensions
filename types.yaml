@@ -2400,6 +2400,76 @@ kinds:
     synonyms: []
     topic_name: example-topic-name
   readiness: fake
+- kind: UsmConnectCluster
+  group: usm.confluent.hfl.dev
+  version: v1alpha1
+  plural: usmconnectclusters
+  shape: crud
+  create:
+    method: POST
+    path: /usm/v1/connect-clusters
+  read:
+    method: GET
+    path: /usm/v1/connect-clusters/{id}
+    query:
+      environment: "{environment.id}"
+  delete:
+    method: DELETE
+    path: /usm/v1/connect-clusters/{id}
+    query:
+      environment: "{environment.id}"
+  id:
+    param: id
+    from: id
+  terraform: []
+  sample:
+    confluent_platform_connect_cluster_id: connect-group-xyz123
+    environment:
+      id: example-id
+      related: example-related
+      resource_name: example-resource-name
+    kafka_cluster_id: 4k0R9d1GTS5tI9f4Y2xZ0Q
+  serverFields:
+    api_version: usm/v1
+    kind: ConnectCluster
+    management_mode: CLOUD_MANAGED
+    usm_kafka_cluster_id: usmkc-00000
+  readiness: fake
+- kind: UsmKafkaCluster
+  group: usm.confluent.hfl.dev
+  version: v1alpha1
+  plural: usmkafkaclusters
+  shape: crud
+  create:
+    method: POST
+    path: /usm/v1/kafka-clusters
+  read:
+    method: GET
+    path: /usm/v1/kafka-clusters/{id}
+    query:
+      environment: "{environment.id}"
+  delete:
+    method: DELETE
+    path: /usm/v1/kafka-clusters/{id}
+    query:
+      environment: "{environment.id}"
+  id:
+    param: id
+    from: id
+  terraform: []
+  sample:
+    cloud: AWS
+    confluent_platform_kafka_cluster_id: 4k0R9d1GTS5tI9f4Y2xZ0Q
+    display_name: My-Prod-CP-Cluster
+    environment:
+      id: example-id
+      related: example-related
+      resource_name: example-resource-name
+    region: us-east-1
+  serverFields:
+    api_version: usm/v1
+    kind: KafkaCluster
+  readiness: fake
 - kind: CatalogEntityAttributes
   group: catalog.confluent.hfl.dev
   version: v1alpha1

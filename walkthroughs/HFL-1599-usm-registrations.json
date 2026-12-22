@@ -1,0 +1,35 @@
+{
+  "summary": "Register existing Kafka and Kafka Connect clusters with Unified Stream Manager through Kubernetes. Both kinds use the control-plane Connection and get Kubernetes permissions scoped to their own API group.",
+  "primer": {
+    "question": "How can an operator register a self-managed cluster from Kubernetes?",
+    "use_cases": [
+      {
+        "name": "A platform operator registers self-managed clusters in a Cloud environment",
+        "teams": ["Kafka operators"],
+        "resources": ["UsmKafkaCluster", "UsmConnectCluster", "Connection"],
+        "decided": ["Each Kubernetes object manages one Unified Stream Manager registration.", "The Connection handles authentication to the Confluent Cloud control plane."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Manage the registration separately from the cluster",
+      "rationale": "The Confluent Cloud API registers a self-managed Kafka or Connect cluster by its existing ID. Registration has its own lifecycle and cloud-side ID.",
+      "example": "An operator creates a Kafka registration with the environment ID and existing Confluent Platform cluster ID. Deleting the object deregisters the cluster from Unified Stream Manager.",
+      "eli5": "This adds an existing Kafka cluster to the cloud inventory. The cluster runs wherever the operator set it up.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: usm.confluent.hfl.dev/v1alpha1\nkind: UsmKafkaCluster\nmetadata:\n  name: streaming\nspec:\n  display_name: streaming\n  confluent_platform_kafka_cluster_id: example-cluster-id\n  cloud: AWS\n  region: us-east-1\n  environment:\n    id: env-example"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    "The manager ClusterRole adds access to usmkafkaclusters and usmconnectclusters and their subresources in the USM API group. It uses the existing Connection Secret for the Confluent Cloud API.",
+    "Deregistration removes the cluster from the Unified Stream Manager inventory. The fake tests verify request shape and lifecycle. Live verification remains separate."
+  ],
+  "questions": []
+}

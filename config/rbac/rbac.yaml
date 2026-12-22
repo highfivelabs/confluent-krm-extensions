@@ -307,6 +307,15 @@ rules:
 - apiGroups: [transit.confluent.hfl.dev]
   resources: [transitgatewayattachments/finalizers]
   verbs: [update]
+- apiGroups: [usm.confluent.hfl.dev]
+  resources: [usmconnectclusters, usmkafkaclusters]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [usm.confluent.hfl.dev]
+  resources: [usmconnectclusters/status, usmkafkaclusters/status]
+  verbs: [get, update, patch]
+- apiGroups: [usm.confluent.hfl.dev]
+  resources: [usmconnectclusters/finalizers, usmkafkaclusters/finalizers]
+  verbs: [update]
 # END generated CRD rules
 - apiGroups:
   - ''

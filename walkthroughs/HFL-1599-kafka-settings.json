@@ -1,0 +1,42 @@
+{
+  "summary": "KafkaGroupConfig and KafkaTopicConfig let Kubernetes manage individual settings on existing Kafka groups and topics. The manager uses its Kafka REST connection and gets Kubernetes permissions for those two kinds.",
+  "primer": {
+    "question": "How can a user manage one Kafka setting when another system owns the group or topic?",
+    "use_cases": [
+      {
+        "name": "An operator manages a topic retention setting",
+        "teams": ["Kafka operators"],
+        "resources": ["KafkaTopicConfig", "KafkaGroupConfig", "Connection"],
+        "decided": ["A Kubernetes object owns one setting and uses the Kafka REST API to update it.", "The manager gets access to the new resources and their status and finalizer subresources."],
+        "open_rows": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "title": "Give each Kafka setting its own lifecycle",
+      "rationale": "The Kafka REST API provides read, write and reset operations at the same path for a named setting. Topic and group ownership can stay with an existing operator.",
+      "example": "An operator sets retention.ms to 172800000 on an existing events topic. Deleting the Kubernetes object resets that setting to the default.",
+      "eli5": "The Kubernetes object controls one setting on a topic or group. Removing it resets that setting.",
+      "artifacts": [
+        {
+          "kind": "code",
+          "language": "yaml",
+          "code": "apiVersion: kafka.confluent.hfl.dev/v1alpha1\nkind: KafkaTopicConfig\nmetadata:\n  name: events-retention\nspec:\n  connectionRef:\n    name: kafka-rest\n  clusterID: lkc-example\n  topicName: events\n  name: retention.ms\n  value: '172800000'"
+        }
+      ]
+    },
+    {
+      "title": "Grant access to the two new resources in the Kafka group",
+      "rationale": "The manager needs the same list, watch and reconciliation verbs used for existing kinds, scoped to the new resource names and their subresources.",
+      "example": "The manager lists kafkatopicconfigs in kafka.confluent.hfl.dev and patches their status as it reconciles each object.",
+      "eli5": "Kubernetes lets the manager see and report progress on the two new object types."
+    }
+  ],
+  "risks": [
+    "The manager ClusterRole gains access to two resource names and their subresources in the Kafka group. The Kafka REST connection continues to use its referenced Secret.",
+    "Two systems managing the same setting can fight over its value. The README calls for one owner per setting.",
+    "The fake API verifies request paths and lifecycle. The kinds have yet to run against a live Confluent account."
+  ],
+  "questions": []
+}

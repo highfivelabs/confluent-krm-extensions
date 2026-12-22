@@ -95,6 +95,33 @@ rules:
   - watch
   - update
   - patch
+- apiGroups:
+  - kafka.confluent.hfl.dev
+  resources:
+  - kafkagroupconfigs
+  - kafkatopicconfigs
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - kafka.confluent.hfl.dev
+  resources:
+  - kafkagroupconfigs/status
+  - kafkatopicconfigs/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - kafka.confluent.hfl.dev
+  resources:
+  - kafkagroupconfigs/finalizers
+  - kafkatopicconfigs/finalizers
+  verbs:
+  - update
 - apiGroups: *id001
   resources:
   - accesspoints/status

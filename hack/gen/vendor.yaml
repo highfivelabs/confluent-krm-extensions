@@ -41,6 +41,10 @@ hardBlocks:
     Not an API resource: it reads existing resources and writes Terraform
     configuration and state for them, on the machine running Terraform.
 overrides:
+  # Kafka REST exposes these per-setting APIs without standalone Terraform types.
+  apiResources:
+    /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}: KafkaGroupConfig
+    /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}: KafkaTopicConfig
   # Confluent never reads a webhook integration's URL back (the live run of
   # 2026-11-20 read target = {kind: Webhook} after sending the url), so it
   # is not compared for drift; it is sent when the spec changes (HFL-675).
@@ -161,6 +165,9 @@ overrides:
   # The spec gives the client-quota create body as an example only, without a
   # schema; the body is the same {spec: ClientQuotaSpec} the update takes.
   extraFields:
+    # A topic config owns an explicit setting. DELETE restores the default.
+    /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}:
+      value: {type: string, required: true}
     /kafka-quotas/v1/client-quotas/{id}:
       spec:
         $ref: '#/components/schemas/kafka-quotas.v1.ClientQuotaSpec'

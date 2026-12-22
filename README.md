@@ -6,8 +6,8 @@ Kubernetes kinds for the Confluent Cloud configuration that Terraform's
 By the numbers: `confluentinc/confluent` is the #18 Terraform provider by downloads
 (620,704,761); version 2.95.0 has 70 resources. Operators
 cover 6. This repository adds **62 kinds** standing in for
-**63 more** of the other 64. Each kind is listed below with its Terraform
-equivalent; the one left is under "Not covered".
+**63 more** of the other 64, plus kinds for API resources without standalone
+Terraform types. The one remaining Terraform type is under "Not covered".
 
 **Two kinds of host.** Most kinds call the control plane at
 api.confluent.cloud. The Schema Registry, Stream Catalog, Kafka REST and
@@ -25,8 +25,8 @@ networking, as untested there until they have.
 The kinds are generated, not hand-written. `hack/gen/vendor.yaml` pins
 Confluent Cloud's OpenAPI spec; [krm-rest-runtime](https://github.com/highfivelabs/krm-rest-runtime)'s
 generator finds every resource the API exposes in a create/read/update/delete
-shape, keeps those that stand in for a Terraform resource in the gap list
-(`hack/gen/terraform-gaps.json`), and writes:
+shape and keeps those that stand in for a Terraform resource in the gap list
+(`hack/gen/terraform-gaps.json`) or appear in `overrides.apiResources`. It writes:
 
 - `types.yaml`: per kind, its API calls, path parameters and Terraform equivalents
 - `config/crds/`: one CRD per kind, its spec the API's request body
@@ -93,7 +93,9 @@ and pass `--groups` to the manager.
 | `kafka.confluent.hfl.dev/v1alpha1` `KafkaClientQuota` | `confluent_kafka_client_quota` | crud | `GET /kafka-quotas/v1/client-quotas/{id}` |
 | `kafka.confluent.hfl.dev/v1alpha1` `KafkaCluster` | `confluent_kafka_cluster` | crud | `GET /cmk/v2/clusters/{id}` |
 | `kafka.confluent.hfl.dev/v1alpha1` `KafkaClusterConfig` | `confluent_kafka_cluster_config` | upsert | `GET /kafka/v3/clusters/{cluster_id}/broker-configs/{name}` |
+| `kafka.confluent.hfl.dev/v1alpha1` `KafkaGroupConfig` | | upsert | `GET /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}` |
 | `kafka.confluent.hfl.dev/v1alpha1` `KafkaMirrorTopic` | `confluent_kafka_mirror_topic` | crud | `GET /kafka/v3/clusters/{cluster_id}/links/{link_name}/mirrors/{mirror_topic_name}` |
+| `kafka.confluent.hfl.dev/v1alpha1` `KafkaTopicConfig` | | upsert | `GET /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}` |
 | `ksql.confluent.hfl.dev/v1alpha1` `KsqlCluster` | `confluent_ksql_cluster` | crud | `GET /ksqldbcm/v2/clusters/{id}` |
 | `network.confluent.hfl.dev/v1alpha1` `Network` | `confluent_network` | crud | `GET /networking/v1/networks/{id}` |
 | `network.confluent.hfl.dev/v1alpha1` `NetworkLinkEndpoint` | `confluent_network_link_endpoint` | crud | `GET /networking/v1/network-link-endpoints/{id}` |
@@ -135,7 +137,7 @@ endpoint's own API key. Make a second Connection (and Secret, with
 | --- | --- | --- |
 | `SchemaRegistryClusterConfig`, `SchemaRegistryClusterMode`, `SubjectConfig`, `SubjectMode`, `SchemaRegistryKek`, `SchemaRegistryDek` | the Schema Registry cluster's REST endpoint, `https://psrc-xxxxx.<region>.<cloud>.confluent.cloud` | a Schema Registry API key (an API key whose resource is the Schema Registry cluster) |
 | `Tag`, `BusinessMetadata`, `TagBinding`, `BusinessMetadataBinding`, `CatalogEntityAttributes` (Stream Catalog, `/catalog/v1`) | the same Schema Registry endpoint | the same Schema Registry API key |
-| `KafkaClusterConfig`, `KafkaAcl`, `KafkaMirrorTopic` | the Kafka cluster's REST endpoint, `https://pkc-xxxxx.<region>.<cloud>.confluent.cloud:443` | a Kafka API key for that cluster |
+| `KafkaClusterConfig`, `KafkaAcl`, `KafkaGroupConfig`, `KafkaMirrorTopic`, `KafkaTopicConfig` | the Kafka cluster's REST endpoint, `https://pkc-xxxxx.<region>.<cloud>.confluent.cloud:443` | a Kafka API key for that cluster |
 | `FlinkStatement`, `FlinkMaterializedTable`, `FlinkConnection` (Flink SQL, `/sql/v1`) | the region's Flink endpoint, `https://flink.<region>.<cloud>.confluent.cloud` | a Flink API key for the environment and region |
 
 ```yaml
@@ -198,6 +200,14 @@ A few behave differently from their Terraform resources:
 is (`DELETE .../topics/{name}`, the name its read answers). Its
 `mirror_status` is read, not managed: pausing, resuming, promoting or
 failing it over (Terraform's `status`) is not done.
+
+### Kafka group and topic settings
+
+`KafkaGroupConfig` and `KafkaTopicConfig` each manage one configuration value
+on an existing group or topic. Use the Kafka REST `Connection`. Deleting the
+object clears the override through the Kafka API and restores the default. Give
+each setting one owner. For example, omit `retention.ms` from a topic managed
+elsewhere if a `KafkaTopicConfig` owns it.
 
 ## Not covered
 

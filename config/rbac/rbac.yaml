@@ -15,219 +15,299 @@ kind: ClusterRole
 metadata:
   name: confluent-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - access.confluent.hfl.dev
-  - api.confluent.hfl.dev
-  - byok.confluent.hfl.dev
-  - catalog.confluent.hfl.dev
-  - certificate.confluent.hfl.dev
-  - connect.confluent.hfl.dev
-  - custom.confluent.hfl.dev
-  - dns.confluent.hfl.dev
-  - environment.confluent.hfl.dev
-  - flink.confluent.hfl.dev
-  - gateway.confluent.hfl.dev
-  - group.confluent.hfl.dev
-  - identity.confluent.hfl.dev
-  - invitation.confluent.hfl.dev
-  - ip.confluent.hfl.dev
-  - kafka.confluent.hfl.dev
-  - ksql.confluent.hfl.dev
-  - network.confluent.hfl.dev
-  - notifications.confluent.hfl.dev
-  - peering.confluent.hfl.dev
-  - plugin.confluent.hfl.dev
-  - private.confluent.hfl.dev
-  - provider.confluent.hfl.dev
-  - rtce.confluent.hfl.dev
-  - service.confluent.hfl.dev
-  - switchover.confluent.hfl.dev
-  - tableflow.confluent.hfl.dev
-  - transit.confluent.hfl.dev
-  resources:
-  - accesspoints
-  - apikeys
-  - byokkeys
-  - catalogintegrations
-  - certificateauthorities
-  - certificatepools
-  - connectartifacts
-  - customconnectorplugins
-  - customconnectorpluginversions
-  - dnsforwarders
-  - dnsrecords
-  - environments
-  - flinkartifacts
-  - flinkcomputepoolconfigs
-  - flinkcomputepools
-  - gateways
-  - groupmappings
-  - identitypools
-  - identityproviders
-  - invitations
-  - ipfilters
-  - ipgroups
-  - kafkaclientquotas
-  - kafkaclusters
-  - ksqlclusters
-  - networklinkendpoints
-  - networklinkservices
-  - networks
-  - notificationsintegrations
-  - notificationsresourcepreferences
-  - notificationsresourcesubscriptions
-  - notificationssubscriptions
-  - peerings
-  - plugins
-  - privatelinkaccesses
-  - privatelinkattachmentconnections
-  - privatelinkattachments
-  - providerintegrations
-  - rtcetopics
-  - serviceaccounts
-  - switchoverendpoints
-  - switchoverpairs
-  - tableflowtopics
-  - transitgatewayattachments
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups:
-  - kafka.confluent.hfl.dev
-  resources:
-  - kafkagroupconfigs
-  - kafkatopicconfigs
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups:
-  - kafka.confluent.hfl.dev
-  resources:
-  - kafkagroupconfigs/status
-  - kafkatopicconfigs/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups:
-  - kafka.confluent.hfl.dev
-  resources:
-  - kafkagroupconfigs/finalizers
-  - kafkatopicconfigs/finalizers
-  verbs:
-  - update
-- apiGroups: *id001
-  resources:
-  - accesspoints/status
-  - apikeys/status
-  - byokkeys/status
-  - catalogintegrations/status
-  - certificateauthorities/status
-  - certificatepools/status
-  - connectartifacts/status
-  - customconnectorplugins/status
-  - customconnectorpluginversions/status
-  - dnsforwarders/status
-  - dnsrecords/status
-  - environments/status
-  - flinkartifacts/status
-  - flinkcomputepoolconfigs/status
-  - flinkcomputepools/status
-  - gateways/status
-  - groupmappings/status
-  - identitypools/status
-  - identityproviders/status
-  - invitations/status
-  - ipfilters/status
-  - ipgroups/status
-  - kafkaclientquotas/status
-  - kafkaclusters/status
-  - ksqlclusters/status
-  - networklinkendpoints/status
-  - networklinkservices/status
-  - networks/status
-  - notificationsintegrations/status
-  - notificationsresourcepreferences/status
-  - notificationsresourcesubscriptions/status
-  - notificationssubscriptions/status
-  - peerings/status
-  - plugins/status
-  - privatelinkaccesses/status
-  - privatelinkattachmentconnections/status
-  - privatelinkattachments/status
-  - providerintegrations/status
-  - rtcetopics/status
-  - serviceaccounts/status
-  - switchoverendpoints/status
-  - switchoverpairs/status
-  - tableflowtopics/status
-  - transitgatewayattachments/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - accesspoints/finalizers
-  - apikeys/finalizers
-  - byokkeys/finalizers
-  - catalogintegrations/finalizers
-  - certificateauthorities/finalizers
-  - certificatepools/finalizers
-  - connectartifacts/finalizers
-  - customconnectorplugins/finalizers
-  - customconnectorpluginversions/finalizers
-  - dnsforwarders/finalizers
-  - dnsrecords/finalizers
-  - environments/finalizers
-  - flinkartifacts/finalizers
-  - flinkcomputepoolconfigs/finalizers
-  - flinkcomputepools/finalizers
-  - gateways/finalizers
-  - groupmappings/finalizers
-  - identitypools/finalizers
-  - identityproviders/finalizers
-  - invitations/finalizers
-  - ipfilters/finalizers
-  - ipgroups/finalizers
-  - kafkaclientquotas/finalizers
-  - kafkaclusters/finalizers
-  - ksqlclusters/finalizers
-  - networklinkendpoints/finalizers
-  - networklinkservices/finalizers
-  - networks/finalizers
-  - notificationsintegrations/finalizers
-  - notificationsresourcepreferences/finalizers
-  - notificationsresourcesubscriptions/finalizers
-  - notificationssubscriptions/finalizers
-  - peerings/finalizers
-  - plugins/finalizers
-  - privatelinkaccesses/finalizers
-  - privatelinkattachmentconnections/finalizers
-  - privatelinkattachments/finalizers
-  - providerintegrations/finalizers
-  - rtcetopics/finalizers
-  - serviceaccounts/finalizers
-  - switchoverendpoints/finalizers
-  - switchoverpairs/finalizers
-  - tableflowtopics/finalizers
-  - transitgatewayattachments/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - core.confluent.hfl.dev
-  resources:
-  - connections
-  verbs:
-  - get
-  - list
-  - watch
+# BEGIN generated CRD rules (hack/gen/rbac.py)
+- apiGroups: [core.confluent.hfl.dev]
+  resources: [connections]
+  verbs: [get, list, watch]
+- apiGroups: [access.confluent.hfl.dev]
+  resources: [accesspoints]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [access.confluent.hfl.dev]
+  resources: [accesspoints/status]
+  verbs: [get, update, patch]
+- apiGroups: [access.confluent.hfl.dev]
+  resources: [accesspoints/finalizers]
+  verbs: [update]
+- apiGroups: [api.confluent.hfl.dev]
+  resources: [apikeys]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [api.confluent.hfl.dev]
+  resources: [apikeys/status]
+  verbs: [get, update, patch]
+- apiGroups: [api.confluent.hfl.dev]
+  resources: [apikeys/finalizers]
+  verbs: [update]
+- apiGroups: [business.confluent.hfl.dev]
+  resources: [businessmetadatabindings, businessmetadatas]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [business.confluent.hfl.dev]
+  resources: [businessmetadatabindings/status, businessmetadatas/status]
+  verbs: [get, update, patch]
+- apiGroups: [business.confluent.hfl.dev]
+  resources: [businessmetadatabindings/finalizers, businessmetadatas/finalizers]
+  verbs: [update]
+- apiGroups: [byok.confluent.hfl.dev]
+  resources: [byokkeys]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [byok.confluent.hfl.dev]
+  resources: [byokkeys/status]
+  verbs: [get, update, patch]
+- apiGroups: [byok.confluent.hfl.dev]
+  resources: [byokkeys/finalizers]
+  verbs: [update]
+- apiGroups: [catalog.confluent.hfl.dev]
+  resources: [catalogentityattributeses, catalogintegrations]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [catalog.confluent.hfl.dev]
+  resources: [catalogentityattributeses/status, catalogintegrations/status]
+  verbs: [get, update, patch]
+- apiGroups: [catalog.confluent.hfl.dev]
+  resources: [catalogentityattributeses/finalizers, catalogintegrations/finalizers]
+  verbs: [update]
+- apiGroups: [certificate.confluent.hfl.dev]
+  resources: [certificateauthorities, certificatepools]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [certificate.confluent.hfl.dev]
+  resources: [certificateauthorities/status, certificatepools/status]
+  verbs: [get, update, patch]
+- apiGroups: [certificate.confluent.hfl.dev]
+  resources: [certificateauthorities/finalizers, certificatepools/finalizers]
+  verbs: [update]
+- apiGroups: [connect.confluent.hfl.dev]
+  resources: [connectartifacts]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [connect.confluent.hfl.dev]
+  resources: [connectartifacts/status]
+  verbs: [get, update, patch]
+- apiGroups: [connect.confluent.hfl.dev]
+  resources: [connectartifacts/finalizers]
+  verbs: [update]
+- apiGroups: [custom.confluent.hfl.dev]
+  resources: [customconnectorplugins, customconnectorpluginversions]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [custom.confluent.hfl.dev]
+  resources: [customconnectorplugins/status, customconnectorpluginversions/status]
+  verbs: [get, update, patch]
+- apiGroups: [custom.confluent.hfl.dev]
+  resources: [customconnectorplugins/finalizers, customconnectorpluginversions/finalizers]
+  verbs: [update]
+- apiGroups: [dns.confluent.hfl.dev]
+  resources: [dnsforwarders, dnsrecords]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [dns.confluent.hfl.dev]
+  resources: [dnsforwarders/status, dnsrecords/status]
+  verbs: [get, update, patch]
+- apiGroups: [dns.confluent.hfl.dev]
+  resources: [dnsforwarders/finalizers, dnsrecords/finalizers]
+  verbs: [update]
+- apiGroups: [environment.confluent.hfl.dev]
+  resources: [environments]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [environment.confluent.hfl.dev]
+  resources: [environments/status]
+  verbs: [get, update, patch]
+- apiGroups: [environment.confluent.hfl.dev]
+  resources: [environments/finalizers]
+  verbs: [update]
+- apiGroups: [flink.confluent.hfl.dev]
+  resources: [flinkartifacts, flinkcomputepoolconfigs, flinkcomputepools, flinkconnections, flinkmaterializedtables, flinkstatements]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [flink.confluent.hfl.dev]
+  resources: [flinkartifacts/status, flinkcomputepoolconfigs/status, flinkcomputepools/status, flinkconnections/status, flinkmaterializedtables/status, flinkstatements/status]
+  verbs: [get, update, patch]
+- apiGroups: [flink.confluent.hfl.dev]
+  resources: [flinkartifacts/finalizers, flinkcomputepoolconfigs/finalizers, flinkcomputepools/finalizers, flinkconnections/finalizers, flinkmaterializedtables/finalizers, flinkstatements/finalizers]
+  verbs: [update]
+- apiGroups: [gateway.confluent.hfl.dev]
+  resources: [gateways]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [gateway.confluent.hfl.dev]
+  resources: [gateways/status]
+  verbs: [get, update, patch]
+- apiGroups: [gateway.confluent.hfl.dev]
+  resources: [gateways/finalizers]
+  verbs: [update]
+- apiGroups: [group.confluent.hfl.dev]
+  resources: [groupmappings]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [group.confluent.hfl.dev]
+  resources: [groupmappings/status]
+  verbs: [get, update, patch]
+- apiGroups: [group.confluent.hfl.dev]
+  resources: [groupmappings/finalizers]
+  verbs: [update]
+- apiGroups: [identity.confluent.hfl.dev]
+  resources: [identitypools, identityproviders]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [identity.confluent.hfl.dev]
+  resources: [identitypools/status, identityproviders/status]
+  verbs: [get, update, patch]
+- apiGroups: [identity.confluent.hfl.dev]
+  resources: [identitypools/finalizers, identityproviders/finalizers]
+  verbs: [update]
+- apiGroups: [invitation.confluent.hfl.dev]
+  resources: [invitations]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [invitation.confluent.hfl.dev]
+  resources: [invitations/status]
+  verbs: [get, update, patch]
+- apiGroups: [invitation.confluent.hfl.dev]
+  resources: [invitations/finalizers]
+  verbs: [update]
+- apiGroups: [ip.confluent.hfl.dev]
+  resources: [ipfilters, ipgroups]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [ip.confluent.hfl.dev]
+  resources: [ipfilters/status, ipgroups/status]
+  verbs: [get, update, patch]
+- apiGroups: [ip.confluent.hfl.dev]
+  resources: [ipfilters/finalizers, ipgroups/finalizers]
+  verbs: [update]
+- apiGroups: [kafka.confluent.hfl.dev]
+  resources: [kafkaacls, kafkaclientquotas, kafkaclusterconfigs, kafkaclusters, kafkagroupconfigs, kafkamirrortopics, kafkatopicconfigs]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [kafka.confluent.hfl.dev]
+  resources: [kafkaacls/status, kafkaclientquotas/status, kafkaclusterconfigs/status, kafkaclusters/status, kafkagroupconfigs/status, kafkamirrortopics/status, kafkatopicconfigs/status]
+  verbs: [get, update, patch]
+- apiGroups: [kafka.confluent.hfl.dev]
+  resources: [kafkaacls/finalizers, kafkaclientquotas/finalizers, kafkaclusterconfigs/finalizers, kafkaclusters/finalizers, kafkagroupconfigs/finalizers, kafkamirrortopics/finalizers, kafkatopicconfigs/finalizers]
+  verbs: [update]
+- apiGroups: [ksql.confluent.hfl.dev]
+  resources: [ksqlclusters]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [ksql.confluent.hfl.dev]
+  resources: [ksqlclusters/status]
+  verbs: [get, update, patch]
+- apiGroups: [ksql.confluent.hfl.dev]
+  resources: [ksqlclusters/finalizers]
+  verbs: [update]
+- apiGroups: [network.confluent.hfl.dev]
+  resources: [networklinkendpoints, networklinkservices, networks]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [network.confluent.hfl.dev]
+  resources: [networklinkendpoints/status, networklinkservices/status, networks/status]
+  verbs: [get, update, patch]
+- apiGroups: [network.confluent.hfl.dev]
+  resources: [networklinkendpoints/finalizers, networklinkservices/finalizers, networks/finalizers]
+  verbs: [update]
+- apiGroups: [notifications.confluent.hfl.dev]
+  resources: [notificationsintegrations, notificationsresourcepreferences, notificationsresourcesubscriptions, notificationssubscriptions]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [notifications.confluent.hfl.dev]
+  resources: [notificationsintegrations/status, notificationsresourcepreferences/status, notificationsresourcesubscriptions/status, notificationssubscriptions/status]
+  verbs: [get, update, patch]
+- apiGroups: [notifications.confluent.hfl.dev]
+  resources: [notificationsintegrations/finalizers, notificationsresourcepreferences/finalizers, notificationsresourcesubscriptions/finalizers, notificationssubscriptions/finalizers]
+  verbs: [update]
+- apiGroups: [peering.confluent.hfl.dev]
+  resources: [peerings]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [peering.confluent.hfl.dev]
+  resources: [peerings/status]
+  verbs: [get, update, patch]
+- apiGroups: [peering.confluent.hfl.dev]
+  resources: [peerings/finalizers]
+  verbs: [update]
+- apiGroups: [plugin.confluent.hfl.dev]
+  resources: [plugins]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [plugin.confluent.hfl.dev]
+  resources: [plugins/status]
+  verbs: [get, update, patch]
+- apiGroups: [plugin.confluent.hfl.dev]
+  resources: [plugins/finalizers]
+  verbs: [update]
+- apiGroups: [private.confluent.hfl.dev]
+  resources: [privatelinkaccesses, privatelinkattachmentconnections, privatelinkattachments]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [private.confluent.hfl.dev]
+  resources: [privatelinkaccesses/status, privatelinkattachmentconnections/status, privatelinkattachments/status]
+  verbs: [get, update, patch]
+- apiGroups: [private.confluent.hfl.dev]
+  resources: [privatelinkaccesses/finalizers, privatelinkattachmentconnections/finalizers, privatelinkattachments/finalizers]
+  verbs: [update]
+- apiGroups: [provider.confluent.hfl.dev]
+  resources: [providerintegrations, providerintegrationv2s]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [provider.confluent.hfl.dev]
+  resources: [providerintegrations/status, providerintegrationv2s/status]
+  verbs: [get, update, patch]
+- apiGroups: [provider.confluent.hfl.dev]
+  resources: [providerintegrations/finalizers, providerintegrationv2s/finalizers]
+  verbs: [update]
+- apiGroups: [rtce.confluent.hfl.dev]
+  resources: [rtcetopics]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [rtce.confluent.hfl.dev]
+  resources: [rtcetopics/status]
+  verbs: [get, update, patch]
+- apiGroups: [rtce.confluent.hfl.dev]
+  resources: [rtcetopics/finalizers]
+  verbs: [update]
+- apiGroups: [schema.confluent.hfl.dev]
+  resources: [schemaregistryclusterconfigs, schemaregistryclustermodes, schemaregistrydeks, schemaregistrykeks]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [schema.confluent.hfl.dev]
+  resources: [schemaregistryclusterconfigs/status, schemaregistryclustermodes/status, schemaregistrydeks/status, schemaregistrykeks/status]
+  verbs: [get, update, patch]
+- apiGroups: [schema.confluent.hfl.dev]
+  resources: [schemaregistryclusterconfigs/finalizers, schemaregistryclustermodes/finalizers, schemaregistrydeks/finalizers, schemaregistrykeks/finalizers]
+  verbs: [update]
+- apiGroups: [service.confluent.hfl.dev]
+  resources: [serviceaccounts]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [service.confluent.hfl.dev]
+  resources: [serviceaccounts/status]
+  verbs: [get, update, patch]
+- apiGroups: [service.confluent.hfl.dev]
+  resources: [serviceaccounts/finalizers]
+  verbs: [update]
+- apiGroups: [subject.confluent.hfl.dev]
+  resources: [subjectconfigs, subjectmodes]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [subject.confluent.hfl.dev]
+  resources: [subjectconfigs/status, subjectmodes/status]
+  verbs: [get, update, patch]
+- apiGroups: [subject.confluent.hfl.dev]
+  resources: [subjectconfigs/finalizers, subjectmodes/finalizers]
+  verbs: [update]
+- apiGroups: [switchover.confluent.hfl.dev]
+  resources: [switchoverendpoints, switchoverpairs]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [switchover.confluent.hfl.dev]
+  resources: [switchoverendpoints/status, switchoverpairs/status]
+  verbs: [get, update, patch]
+- apiGroups: [switchover.confluent.hfl.dev]
+  resources: [switchoverendpoints/finalizers, switchoverpairs/finalizers]
+  verbs: [update]
+- apiGroups: [tableflow.confluent.hfl.dev]
+  resources: [tableflowtopics]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [tableflow.confluent.hfl.dev]
+  resources: [tableflowtopics/status]
+  verbs: [get, update, patch]
+- apiGroups: [tableflow.confluent.hfl.dev]
+  resources: [tableflowtopics/finalizers]
+  verbs: [update]
+- apiGroups: [tag.confluent.hfl.dev]
+  resources: [tagbindings, tags]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [tag.confluent.hfl.dev]
+  resources: [tagbindings/status, tags/status]
+  verbs: [get, update, patch]
+- apiGroups: [tag.confluent.hfl.dev]
+  resources: [tagbindings/finalizers, tags/finalizers]
+  verbs: [update]
+- apiGroups: [transit.confluent.hfl.dev]
+  resources: [transitgatewayattachments]
+  verbs: [get, list, watch, update, patch]
+- apiGroups: [transit.confluent.hfl.dev]
+  resources: [transitgatewayattachments/status]
+  verbs: [get, update, patch]
+- apiGroups: [transit.confluent.hfl.dev]
+  resources: [transitgatewayattachments/finalizers]
+  verbs: [update]
+# END generated CRD rules
 - apiGroups:
   - ''
   resources:

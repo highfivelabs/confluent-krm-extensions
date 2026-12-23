@@ -1,0 +1,51 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "ca": 280000004,
+    "env": 280000001,
+    "envcrn": "rehearsal-envcrn",
+    "hook": 280000005,
+    "idp": 280000003,
+    "sa": 280000002
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/cdx/v1/opt-in",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"kind\":\"OptIn\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cdx/v1/opt-in",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"kind\":\"OptIn\"}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/cdx/v1/opt-in",
+      "body": "{\"stream_share_enabled\":true}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"kind\":\"OptIn\",\"stream_share_enabled\":true}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cdx/v1/opt-in",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"kind\":\"OptIn\",\"stream_share_enabled\":true}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/cdx/v1/opt-in",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"kind\":\"OptIn\",\"stream_share_enabled\":true}\n"
+    }
+  ]
+}

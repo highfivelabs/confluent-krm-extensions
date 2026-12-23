@@ -6,12 +6,12 @@ catalog,/catalog/v1/entity/type/{typeName}/name/{qualifiedName}/businessmetadata
 catalog,/catalog/v1/entity/type/{typeName}/name/{qualifiedName}/tags/{tagName},crud,confluent_tag_binding,,TagBinding
 catalog,/catalog/v1/types/businessmetadatadefs/{bmName},crud,confluent_business_metadata,,BusinessMetadata
 catalog,/catalog/v1/types/tagdefs/{tagName},crud,confluent_tag,,Tag
-ccl,/ccl/v1/custom-code-loggings/{id},crud,,,
+ccl,/ccl/v1/custom-code-loggings/{id},crud,,,CustomCodeLogging
 ccpm,/ccpm/v1/plugins/{id},crud,confluent_plugin,,Plugin
 ccpm,/ccpm/v1/plugins/{plugin_id}/versions/{id},crud,confluent_custom_connector_plugin_version,,CustomConnectorPluginVersion
-cdx,/cdx/v1/opt-in,settings,,,
+cdx,/cdx/v1/opt-in,settings,,,StreamShareOptIn
 cdx,/cdx/v1/provider-shared-resources/{id},settings,,,
-cdx,/cdx/v1/provider-shares/{id},crud,,,
+cdx,/cdx/v1/provider-shares/{id},crud,,,StreamShare
 cmk,/cmk/v2/clusters/{id},crud,confluent_kafka_cluster,,KafkaCluster
 config,/config,upsert,confluent_schema_registry_cluster_config,,SchemaRegistryClusterConfig
 config,/config/{subject},upsert,confluent_subject_config,,SubjectConfig
@@ -22,7 +22,7 @@ dek-registry,/dek-registry/v1/keks/{name},crud,confluent_schema_registry_kek,,Sc
 dek-registry,/dek-registry/v1/keks/{name}/deks/{subject},crud,confluent_schema_registry_dek,,SchemaRegistryDek
 fcpm,/fcpm/v2/compute-pool-config,settings,confluent_flink_compute_pool_config,,FlinkComputePoolConfig
 fcpm,/fcpm/v2/compute-pools/{id},crud,confluent_flink_compute_pool,,FlinkComputePool
-iam,/iam/v2/api-key-org-settings,settings,,,
+iam,/iam/v2/api-key-org-settings,settings,,,ApiKeyOrganizationConfiguration
 iam,/iam/v2/api-keys/{id},crud,confluent_api_key,,ApiKey
 iam,/iam/v2/certificate-authorities/{certificate_authority_id}/identity-pools/{id},crud,confluent_certificate_pool,,CertificatePool
 iam,/iam/v2/certificate-authorities/{id},crud,confluent_certificate_authority,,CertificateAuthority
@@ -39,7 +39,7 @@ kafka,/kafka/v3/clusters/{cluster_id}/acls,assoc,confluent_kafka_acl,,KafkaAcl
 kafka,/kafka/v3/clusters/{cluster_id}/broker-configs/{name},upsert,confluent_kafka_cluster_config,,KafkaClusterConfig
 kafka,/kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name},upsert,,,KafkaGroupConfig
 kafka,/kafka/v3/clusters/{cluster_id}/links/{link_name},crud,,,
-kafka,/kafka/v3/clusters/{cluster_id}/links/{link_name}/configs/{config_name},upsert,,,
+kafka,/kafka/v3/clusters/{cluster_id}/links/{link_name}/configs/{config_name},upsert,,,KafkaClusterLinkConfig
 kafka,/kafka/v3/clusters/{cluster_id}/links/{link_name}/mirrors/{mirror_topic_name},crud,confluent_kafka_mirror_topic,,KafkaMirrorTopic
 kafka,/kafka/v3/clusters/{cluster_id}/topics/{topic_name},crud,,,KafkaMirrorTopic
 kafka,/kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name},upsert,,,KafkaTopicConfig
@@ -64,12 +64,14 @@ notifications,/notifications/v1/resource-subscriptions/{id},crud,confluent_notif
 notifications,/notifications/v1/subscriptions/{id},crud,confluent_notifications_subscription,,NotificationsSubscription
 notifications,/notifications/v1/user-notifications/{id},settings,,,
 org,/org/v2/environments/{id},crud,confluent_environment,,Environment
-org,/org/v2/organizations/{id},settings,,,
+org,/org/v2/organizations/{id},settings,,,OrganizationConfiguration
 pim,/pim/v1/integrations/{id},crud,confluent_provider_integration,,ProviderIntegration
 pim,/pim/v2/integrations/{id},crud,confluent_provider_integration_authorization;confluent_provider_integration_setup,,ProviderIntegrationV2
 rtce,/rtce/v1/rtce-topics/{topic_name},crud,confluent_rtce_topic,,RtceTopic
 scim,/scim/v2/sso/{connection_name}/Users/{id},crud,,,
 sql,/sql/v1/organizations/{organization_id}/environments/{environment_id}/connections/{connection_name},crud,confluent_flink_connection,,FlinkConnection
+sql,/sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{database_name}/tools/{tool_name},crud,,,FlinkAgentTool
+sql,/sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name},crud,,,FlinkAgent
 sql,/sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/materialized-tables/{table_name},crud,confluent_flink_materialized_table,,FlinkMaterializedTable
 sql,/sql/v1/organizations/{organization_id}/environments/{environment_id}/statements/{statement_name},crud,confluent_flink_statement,,FlinkStatement
 srcm,/srcm/v2/clusters/{id},crud,,,
@@ -80,5 +82,5 @@ tableflow,/tableflow/v1/tableflow-topics/{display_name},crud,confluent_tableflow
 usm,/usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name},crud,,,
 usm,/usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name}/config,settings,,,
 usm,/usm/v1/connect-clusters/{id},crud,,,UsmConnectCluster
-usm,/usm/v1/connect-clusters/{id}/management-mode,settings,,,
+usm,/usm/v1/connect-clusters/{id}/management-mode,settings,,,UsmConnectClusterManagementMode
 usm,/usm/v1/kafka-clusters/{id},crud,,,UsmKafkaCluster

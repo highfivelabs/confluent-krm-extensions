@@ -5,8 +5,8 @@ Kubernetes kinds for the Confluent Cloud configuration that Terraform's
 
 By the numbers: `confluentinc/confluent` is the #18 Terraform provider by downloads
 (620,704,761); version 2.95.0 has 70 resources. Operators
-cover 6. This repository adds **66 kinds**: 62 standing in for
-**63 more** of the other 64, plus 4 for API resources without standalone
+cover 6. This repository adds **75 kinds**: 62 standing in for
+**63 more** of the other 64, plus 13 for API resources without standalone
 Terraform types. The one remaining Terraform type is under "Not covered".
 
 **Two kinds of host.** Most kinds call the control plane at
@@ -148,8 +148,8 @@ endpoint's own API key. Make a second Connection (and Secret, with
 | --- | --- | --- |
 | `SchemaRegistryClusterConfig`, `SchemaRegistryClusterMode`, `SubjectConfig`, `SubjectMode`, `SchemaRegistryKek`, `SchemaRegistryDek` | the Schema Registry cluster's REST endpoint, `https://psrc-xxxxx.<region>.<cloud>.confluent.cloud` | a Schema Registry API key (an API key whose resource is the Schema Registry cluster) |
 | `Tag`, `BusinessMetadata`, `TagBinding`, `BusinessMetadataBinding`, `CatalogEntityAttributes` (Stream Catalog, `/catalog/v1`) | the same Schema Registry endpoint | the same Schema Registry API key |
-| `KafkaClusterConfig`, `KafkaAcl`, `KafkaGroupConfig`, `KafkaMirrorTopic`, `KafkaTopicConfig` | the Kafka cluster's REST endpoint, `https://pkc-xxxxx.<region>.<cloud>.confluent.cloud:443` | a Kafka API key for that cluster |
-| `FlinkStatement`, `FlinkMaterializedTable`, `FlinkConnection` (Flink SQL, `/sql/v1`) | the region's Flink endpoint, `https://flink.<region>.<cloud>.confluent.cloud` | a Flink API key for the environment and region |
+| `KafkaClusterConfig`, `KafkaAcl`, `KafkaClusterLinkConfig`, `KafkaGroupConfig`, `KafkaMirrorTopic`, `KafkaTopicConfig` | the Kafka cluster's REST endpoint, `https://pkc-xxxxx.<region>.<cloud>.confluent.cloud:443` | a Kafka API key for that cluster |
+| `FlinkStatement`, `FlinkMaterializedTable`, `FlinkConnection`, `FlinkAgent`, `FlinkAgentTool` (Flink SQL, `/sql/v1`) | the region's Flink endpoint, `https://flink.<region>.<cloud>.confluent.cloud` | a Flink API key for the environment and region |
 
 ```yaml
 apiVersion: core.confluent.hfl.dev/v1alpha1
@@ -220,6 +220,42 @@ on an existing group or topic. Use the Kafka REST `Connection`. Deleting the
 object clears the override through the Kafka API and restores the default. Give
 each setting one owner. For example, omit `retention.ms` from a topic managed
 elsewhere if a `KafkaTopicConfig` owns it.
+
+`KafkaClusterLinkConfig` does the same for one setting of an existing cluster
+link. Leave credentials (such as `sasl.jaas.config`) on the link: the API does
+not read a sensitive setting back, so this kind would write it again on every
+resync.
+
+### Organization settings
+
+`OrganizationConfiguration` (name, just-in-time and SCIM provisioning),
+`ApiKeyOrganizationConfiguration` (API key expiry and retention) and
+`StreamShareOptIn` (Stream Sharing on or off) each change the whole
+organization. Keep one object of each per organization. Deleting the object
+leaves the setting as it is.
+
+### Stream Sharing
+
+`StreamShare` invites one consumer, by email, to read the topics in
+`spec.resources`, which Confluent requires (the CRD does not check it, because a
+read never answers it). Creating the object sends the invitation; deleting it
+revokes the share. A share cannot be changed in place: a changed spec is
+reported as drift until the object is deleted and made again.
+
+**Revoke a share by deleting its object.** If someone revokes it in Confluent
+Cloud instead, the controller sees it missing, creates it again and sends a new
+invitation, as it does for any object removed outside Kubernetes.
+
+### Streaming Agents and custom code logs
+
+`FlinkAgent` and `FlinkAgentTool` are Preview APIs, and `CustomCodeLogging`
+(the Kafka topic that receives custom connector and Flink UDF logs) is Early
+Access: Confluent can change them, and an organization may need them turned
+on. A `FlinkAgentTool` cannot be updated in place, so a changed spec is
+reported as drift.
+
+`UsmConnectClusterManagementMode` sets who manages a registered Connect
+cluster's connectors. Deleting it leaves the mode as it is.
 
 ## Not covered
 

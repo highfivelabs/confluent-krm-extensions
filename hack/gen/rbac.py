@@ -33,7 +33,7 @@ def rules_for_bundle(crd_dir):
         else:
             groups[group].append(names['plural'])
     for group, resources in sorted(groups.items()):
-        resources.sort()
+        resources = sorted(set(resources))
         for suffix, verbs in (
             ('', ['get', 'list', 'watch', 'update', 'patch']),
             ('/status', ['get', 'update', 'patch']),

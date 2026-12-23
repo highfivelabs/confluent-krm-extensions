@@ -5,8 +5,8 @@ Kubernetes kinds for the Confluent Cloud configuration that Terraform's
 
 By the numbers: `confluentinc/confluent` is the #18 Terraform provider by downloads
 (620,704,761); version 2.95.0 has 70 resources. Operators
-cover 6. This repository adds **62 kinds** standing in for
-**63 more** of the other 64, plus kinds for API resources without standalone
+cover 6. This repository adds **66 kinds**: 62 standing in for
+**63 more** of the other 64, plus 4 for API resources without standalone
 Terraform types. The one remaining Terraform type is under "Not covered".
 
 **Two kinds of host.** Most kinds call the control plane at
@@ -174,9 +174,10 @@ spec:
   compatibility: BACKWARD
 ```
 
-Cluster-scoped paths carry the cluster in the URL: `KafkaClusterConfig`
-and `KafkaAcl` take `spec.clusterID` (`lkc-...`) as well as the Connection for that
-cluster's endpoint.
+Cluster-scoped paths carry the cluster in the URL: `KafkaClusterConfig`,
+`KafkaGroupConfig`, `KafkaTopicConfig`, `KafkaMirrorTopic` and `KafkaAcl` take
+`spec.clusterID` (`lkc-...`) as well as the Connection for that cluster's
+endpoint.
 
 A few behave differently from their Terraform resources:
 

@@ -237,9 +237,14 @@ leaves the setting as it is.
 ### Stream Sharing
 
 `StreamShare` invites one consumer, by email, to read the topics in
-`spec.resources`. Creating the object sends the invitation; deleting it
+`spec.resources`, which Confluent requires (the CRD does not check it, because a
+read never answers it). Creating the object sends the invitation; deleting it
 revokes the share. A share cannot be changed in place: a changed spec is
 reported as drift until the object is deleted and made again.
+
+**Revoke a share by deleting its object.** If someone revokes it in Confluent
+Cloud instead, the controller sees it missing, creates it again and sends a new
+invitation, as it does for any object removed outside Kubernetes.
 
 ### Streaming Agents and custom code logs
 

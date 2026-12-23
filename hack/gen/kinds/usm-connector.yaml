@@ -1,0 +1,47 @@
+# Hand-written: one connector of a self-managed Connect cluster registered
+# with Unified Stream Manager, by its name (an upsert, as Connector). Every
+# call names the environment. Source: the pinned spec
+# (updateUsmConnectV1ConnectorConfig, readUsmConnectV1Connector,
+# deleteUsmConnectV1Connector).
+# A secret setting is a reference (${provider:...}) that the worker resolves,
+# so there is no secret_config. hooks.go sends config as the whole body.
+kind: UsmConnector
+group: usm
+shape: upsert
+params:
+  environment:
+    type: string
+  connectClusterID:
+    type: string
+    placeholder: connect_cluster_id
+  connectorName:
+    type: string
+    placeholder: connector_name
+    minLength: 1
+fields:
+  config:
+    type: object
+    additionalProperties: {type: string}
+# hooks.go adds it.
+writeOnly: [config.name]
+required: [config]
+sample:
+  environment: env-123
+  connectClusterID: lcc-123
+  connectorName: orders-to-files
+  config: {connector.class: FileStreamSink, topics: orders, tasks.max: '1'}
+serverFields:
+  type: sink
+  tasks: []
+read:
+  method: GET
+  path: /usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name}
+  query: {environment: '{environment}'}
+update:
+  method: PUT
+  path: /usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name}/config
+  query: {environment: '{environment}'}
+delete:
+  method: DELETE
+  path: /usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name}
+  query: {environment: '{environment}'}

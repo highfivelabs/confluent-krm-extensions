@@ -55,6 +55,8 @@ overrides:
     # Stream Sharing: the organization's opt-in, and an invitation to read topics.
     /cdx/v1/opt-in: StreamShareOptIn
     /cdx/v1/provider-shares/{id}: StreamShare
+    # What the organization shares, as the consumer sees it described.
+    /cdx/v1/provider-shared-resources/{id}: StreamSharedResource
     # Where the logs of custom connectors and Flink UDFs go.
     /ccl/v1/custom-code-loggings/{id}: CustomCodeLogging
     # Streaming Agents, on the region's Flink endpoint (README).
@@ -64,6 +66,7 @@ overrides:
   apiSamples:
     /cdx/v1/opt-in: {stream_share_enabled: true}
     /iam/v2/api-key-org-settings: {max_expiration_days: 90}
+    /cdx/v1/provider-shared-resources/{id}: {display_name: Orders, organization_contact: data@example.com}
     /cdx/v1/provider-shares/{id}: {resources: ["crn://confluent.cloud/organization=example-org/environment=env-123/cloud-cluster=lkc-123/kafka=lkc-123/topic=orders"]}
     /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name}:
       name: order-triage
@@ -99,6 +102,7 @@ overrides:
   - /sql/v1/organizations/{organization_id}/environments/{environment_id}/agents
   - /query/v1
   map:
+    confluent_role_binding: /iam/v2/role-bindings/{id}
     confluent_kafka_mirror_topic: /kafka/v3/clusters/{cluster_id}/links/{link_name}/mirrors/{mirror_topic_name}
     # A Flink SQL statement, on the region's Flink endpoint (README).
     confluent_flink_statement: /sql/v1/organizations/{organization_id}/environments/{environment_id}/statements/{statement_name}
@@ -258,3 +262,28 @@ overrides:
   - patchSqlv1Statement
   deletes:
     /kafka/v3/clusters/{cluster_id}/links/{link_name}/mirrors/{mirror_topic_name}: "/kafka/v3/clusters/{cluster_id}/topics/{current.mirror_topic_name}"
+
+# CRD descriptions in our own words, for behaviour a schema can't say.
+describe:
+  Connector:
+    spec.connectorName: The connector's name in the cluster. One that is there already is taken over.
+    spec.config: The whole list of settings, less the secret ones. A setting taken out of it is removed. The connector's name is added.
+    spec.secret_config: The secret settings, as a JSON object of strings. Fill it from a Secret with spec.secretRefs.secret_config.
+  KafkaClusterLink:
+    spec.linkName: The link's name in the cluster. One that is there already is taken over.
+    spec.source_cluster_id: Fixed.
+    spec.destination_cluster_id: Fixed.
+    spec.remote_cluster_id: Fixed. For a bidirectional link.
+    spec.configs: Sent when they change. The API does not answer them, so a change made elsewhere is not seen, and one taken out stays as it is.
+    spec.secret_configs: The secret settings (sasl.jaas.config), as a JSON object of strings. Fill it from a Secret with spec.secretRefs.secret_configs.
+  RoleBinding:
+    spec.principal: Whom the role is given to, as User:<id>. A changed binding is reported as drift. Delete the object and make another.
+  ScimUser:
+    spec.userName: The user's email address.
+    spec.active: Whether the user can use Confluent Cloud. A new user is active, and is made inactive at the next sync.
+  StreamSharedResource:
+    spec.resources: Decided by the share. Leave it out.
+    spec.crn: 'Deprecated: leave it out.'
+  UsmConnector:
+    spec.connectorName: The connector's name in the cluster. One that is there already is taken over.
+    spec.config: The whole list of settings. A setting taken out of it is removed. Give a secret one as a reference that the worker resolves (${provider:path:key}), never its value.

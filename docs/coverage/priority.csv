@@ -1,0 +1,3 @@
+resource,tier,category,rationale
+/notifications/v1/user-notifications/{id},3,action,"A message in one user's inbox: all that can be set is that it was read."
+/srcm/v2/clusters/{id},3,deprecated,"Confluent has deprecated these calls, and makes an environment's Schema Registry cluster itself."

@@ -1,0 +1,59 @@
+# Hand-written: one cluster link, by its name, on the Kafka REST endpoint of
+# the cluster it is made on. The create names it in the query; its settings
+# change by configs:alter. The read answers none of them: KafkaClusterLinkConfig
+# keeps one in step. Source: the pinned spec (createKafkaLink, getKafkaLink,
+# updateKafkaLinkConfigBatch, deleteKafkaLink). hooks.go adds secret_configs.
+terraform: [confluent_cluster_link]
+kind: KafkaClusterLink
+group: kafka
+shape: upsert
+params:
+  clusterID:
+    type: string
+    placeholder: cluster_id
+  linkName:
+    type: string
+    placeholder: link_name
+    minLength: 1
+fields:
+  source_cluster_id:
+    type: string
+  destination_cluster_id:
+    type: string
+  remote_cluster_id:
+    type: string
+  configs:
+    type: array
+    items:
+      type: object
+      required: [name, value]
+      properties:
+        name: {type: string}
+        value: {type: string}
+  secret_configs:
+    type: string
+writeOnly: [configs, secret_configs]
+sample:
+  clusterID: lkc-123
+  linkName: orders-from-us
+  source_cluster_id: lkc-456
+  configs: [{name: bootstrap.servers, value: 'pkc-456.example.com:9092'}, {name: security.protocol, value: SASL_SSL}]
+serverFields:
+  cluster_link_id: example-cluster-link-id
+  link_state: ACTIVE
+  topic_names: []
+create:
+  method: POST
+  path: /kafka/v3/clusters/{cluster_id}/links
+  query: {link_name: '{link_name}'}
+  # For the fake API, which finds the name in the body. hooks.go leaves it out.
+  body: {link_name: '{link_name}'}
+read:
+  method: GET
+  path: /kafka/v3/clusters/{cluster_id}/links/{link_name}
+update:
+  method: PUT
+  path: /kafka/v3/clusters/{cluster_id}/links/{link_name}/configs:alter
+delete:
+  method: DELETE
+  path: /kafka/v3/clusters/{cluster_id}/links/{link_name}

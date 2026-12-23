@@ -1,0 +1,93 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "ca": 280000004,
+    "env": 280000001,
+    "envcrn": "rehearsal-envcrn",
+    "hook": 280000005,
+    "idp": 280000003,
+    "sa": 280000002
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/scim/v2/sso/example-connection/Users",
+      "body": "{\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:User\"],\"userName\":\"person@example.com\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"id\":270000055,\"meta\":{\"resourceType\":\"User\"},\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"userName\":\"person@example.com\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/v2/sso/example-connection/Users/270000055",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000055,\"meta\":{\"resourceType\":\"User\"},\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"userName\":\"person@example.com\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/v2/sso/example-connection/Users/270000055",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000055,\"meta\":{\"resourceType\":\"User\"},\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"userName\":\"person@example.com\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/scim/v2/sso/example-connection/Users/270000055",
+      "body": "{\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:User\"],\"userName\":\"changed-userName\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000055,\"meta\":{\"resourceType\":\"User\"},\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"userName\":\"changed-userName\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/v2/sso/example-connection/Users/270000055",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000055,\"meta\":{\"resourceType\":\"User\"},\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"userName\":\"changed-userName\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/scim/v2/sso/example-connection/Users/270000055",
+      "body": "{\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:User\"],\"userName\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000055,\"meta\":{\"resourceType\":\"User\"},\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"userName\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/v2/sso/example-connection/Users/270000055",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000055,\"meta\":{\"resourceType\":\"User\"},\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"userName\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/scim/v2/sso/example-connection/Users/270000055",
+      "body": "{\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"schemas\":[\"urn:ietf:params:scim:schemas:core:2.0:User\"],\"userName\":\"changed-userName\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000055,\"meta\":{\"resourceType\":\"User\"},\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"userName\":\"changed-userName\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/scim/v2/sso/example-connection/Users/270000055",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":270000055,\"meta\":{\"resourceType\":\"User\"},\"name\":{\"familyName\":\"Example\",\"givenName\":\"Ada\"},\"userName\":\"changed-userName\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/scim/v2/sso/example-connection/Users/270000055",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/scim/v2/sso/example-connection/Users/270000055",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

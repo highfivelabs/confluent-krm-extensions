@@ -7,9 +7,6 @@
   "covered_by_operators": [
    "confluent_kafka_topic",
    "confluent_schema",
-   "confluent_connector",
-   "confluent_role_binding",
-   "confluent_cluster_link",
    "confluent_schema_exporter"
   ],
   "gaps": [
@@ -22,7 +19,9 @@
    "confluent_catalog_integration",
    "confluent_certificate_authority",
    "confluent_certificate_pool",
+   "confluent_cluster_link",
    "confluent_connect_artifact",
+   "confluent_connector",
    "confluent_custom_connector_plugin",
    "confluent_custom_connector_plugin_version",
    "confluent_dns_forwarder",
@@ -62,6 +61,7 @@
    "confluent_provider_integration",
    "confluent_provider_integration_authorization",
    "confluent_provider_integration_setup",
+   "confluent_role_binding",
    "confluent_rtce_topic",
    "confluent_schema_registry_cluster_config",
    "confluent_schema_registry_cluster_mode",

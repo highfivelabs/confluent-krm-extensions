@@ -1,0 +1,52 @@
+# Hand-written: one user of an SSO connection, as an identity provider
+# provisions them over SCIM. The create takes no active, and the update is a
+# whole user. Source: the pinned spec (createScimV2User, getScimV2User,
+# updateScimV2User, deleteScimV2User).
+kind: ScimUser
+group: scim
+shape: crud
+params:
+  connectionName:
+    type: string
+    placeholder: connection_name
+fields:
+  userName:
+    type: string
+  name:
+    type: object
+    properties:
+      givenName: {type: string}
+      familyName: {type: string}
+  active:
+    type: boolean
+required: [userName]
+id: id
+sample:
+  connectionName: example-connection
+  userName: person@example.com
+  name: {givenName: Ada, familyName: Example}
+serverFields:
+  meta: {resourceType: User}
+create:
+  method: POST
+  path: /scim/v2/sso/{connection_name}/Users
+  headers: {Content-Type: application/scim+json}
+  request:
+    schemas: ['urn:ietf:params:scim:schemas:core:2.0:User']
+    userName: '{userName}'
+    name: '{name}'
+read:
+  method: GET
+  path: /scim/v2/sso/{connection_name}/Users/{id}
+update:
+  method: PUT
+  path: /scim/v2/sso/{connection_name}/Users/{id}
+  headers: {Content-Type: application/scim+json}
+  request:
+    schemas: ['urn:ietf:params:scim:schemas:core:2.0:User']
+    userName: '{userName}'
+    name: '{name}'
+    active: '{active}'
+delete:
+  method: DELETE
+  path: /scim/v2/sso/{connection_name}/Users/{id}

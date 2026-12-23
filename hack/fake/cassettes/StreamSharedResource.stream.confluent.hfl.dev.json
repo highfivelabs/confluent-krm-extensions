@@ -1,0 +1,103 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "ca": 280000004,
+    "env": 280000001,
+    "envcrn": "rehearsal-envcrn",
+    "hook": 280000005,
+    "idp": 280000003,
+    "sa": 280000002
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "body": "{\"display_name\":\"Orders\",\"organization_contact\":\"data@example.com\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"display_name\":\"Orders\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_contact\":\"data@example.com\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"display_name\":\"Orders\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_contact\":\"data@example.com\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"display_name\":\"Orders\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_contact\":\"data@example.com\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "body": "{\"display_name\":\"changed-display_name\",\"organization_contact\":\"data@example.com\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"display_name\":\"changed-display_name\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_contact\":\"data@example.com\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"display_name\":\"changed-display_name\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_contact\":\"data@example.com\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "body": "{\"display_name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"display_name\":\"hfl-live-drift\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_contact\":\"data@example.com\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"display_name\":\"hfl-live-drift\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_contact\":\"data@example.com\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "body": "{\"display_name\":\"changed-display_name\",\"organization_contact\":\"data@example.com\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"display_name\":\"changed-display_name\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_contact\":\"data@example.com\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"display_name\":\"changed-display_name\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_contact\":\"data@example.com\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    },
+    {
+      "method": "PATCH",
+      "path": "/cdx/v1/provider-shared-resources/example-id",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cluster_name\":\"Published Trades\",\"description\":\"This topic provides realtime data for the orders placed through the website\",\"display_name\":\"changed-display_name\",\"environment_name\":\"Public Env\",\"kind\":\"ProviderSharedResource\",\"logo_url\":\"https://confluent.cloud/api/cdx/v1/provider-shared-resources/sr-123/images/logo\",\"organization_contact\":\"data@example.com\",\"organization_name\":\"ABC Corp\",\"schemas\":[],\"tags\":[]}\n"
+    }
+  ]
+}

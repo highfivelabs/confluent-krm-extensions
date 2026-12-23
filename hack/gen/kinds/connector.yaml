@@ -1,0 +1,46 @@
+# Hand-written: one fully managed or custom connector of a Kafka cluster, by
+# its name (an upsert: PUT .../config makes it or changes it). Source: the
+# pinned spec (createOrUpdateConnectv1ConnectorConfig, readConnectv1Connector,
+# deleteConnectv1Connector). The API takes the settings as a bare map and
+# answers each secret one as asterisks: hooks.go sends config and
+# secret_config as one map.
+terraform: [confluent_connector]
+kind: Connector
+group: connect
+shape: upsert
+params:
+  environmentID:
+    type: string
+    placeholder: environment_id
+  kafkaClusterID:
+    type: string
+    placeholder: kafka_cluster_id
+  connectorName:
+    type: string
+    placeholder: connector_name
+    minLength: 1
+fields:
+  config:
+    type: object
+    additionalProperties: {type: string}
+  secret_config:
+    type: string
+writeOnly: [secret_config]
+required: [config]
+sample:
+  environmentID: env-123
+  kafkaClusterID: lkc-123
+  connectorName: orders-to-gcs
+  config: {connector.class: GcsSink, topics: orders, tasks.max: '1'}
+serverFields:
+  type: sink
+  tasks: []
+read:
+  method: GET
+  path: /connect/v1/environments/{environment_id}/clusters/{kafka_cluster_id}/connectors/{connector_name}
+update:
+  method: PUT
+  path: /connect/v1/environments/{environment_id}/clusters/{kafka_cluster_id}/connectors/{connector_name}/config
+delete:
+  method: DELETE
+  path: /connect/v1/environments/{environment_id}/clusters/{kafka_cluster_id}/connectors/{connector_name}

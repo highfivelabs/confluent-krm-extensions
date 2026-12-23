@@ -13,6 +13,7 @@ resources:
 - certificate.confluent.hfl.dev_certificateauthorities.yaml
 - certificate.confluent.hfl.dev_certificatepools.yaml
 - connect.confluent.hfl.dev_connectartifacts.yaml
+- connect.confluent.hfl.dev_connectors.yaml
 - core.confluent.hfl.dev_connections.yaml
 - custom.confluent.hfl.dev_customcodeloggings.yaml
 - custom.confluent.hfl.dev_customconnectorplugins.yaml
@@ -39,6 +40,7 @@ resources:
 - kafka.confluent.hfl.dev_kafkaclientquotas.yaml
 - kafka.confluent.hfl.dev_kafkaclusterconfigs.yaml
 - kafka.confluent.hfl.dev_kafkaclusterlinkconfigs.yaml
+- kafka.confluent.hfl.dev_kafkaclusterlinks.yaml
 - kafka.confluent.hfl.dev_kafkaclusters.yaml
 - kafka.confluent.hfl.dev_kafkagroupconfigs.yaml
 - kafka.confluent.hfl.dev_kafkamirrortopics.yaml
@@ -59,12 +61,15 @@ resources:
 - private.confluent.hfl.dev_privatelinkattachments.yaml
 - provider.confluent.hfl.dev_providerintegrations.yaml
 - provider.confluent.hfl.dev_providerintegrationv2s.yaml
+- role.confluent.hfl.dev_rolebindings.yaml
 - rtce.confluent.hfl.dev_rtcetopics.yaml
 - schema.confluent.hfl.dev_schemaregistryclusterconfigs.yaml
 - schema.confluent.hfl.dev_schemaregistryclustermodes.yaml
 - schema.confluent.hfl.dev_schemaregistrydeks.yaml
 - schema.confluent.hfl.dev_schemaregistrykeks.yaml
+- scim.confluent.hfl.dev_scimusers.yaml
 - service.confluent.hfl.dev_serviceaccounts.yaml
+- stream.confluent.hfl.dev_streamsharedresources.yaml
 - stream.confluent.hfl.dev_streamshareoptins.yaml
 - stream.confluent.hfl.dev_streamshares.yaml
 - subject.confluent.hfl.dev_subjectconfigs.yaml
@@ -77,4 +82,5 @@ resources:
 - transit.confluent.hfl.dev_transitgatewayattachments.yaml
 - usm.confluent.hfl.dev_usmconnectclustermanagementmodes.yaml
 - usm.confluent.hfl.dev_usmconnectclusters.yaml
+- usm.confluent.hfl.dev_usmconnectors.yaml
 - usm.confluent.hfl.dev_usmkafkaclusters.yaml

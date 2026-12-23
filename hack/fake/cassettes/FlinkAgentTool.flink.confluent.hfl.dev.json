@@ -1,0 +1,41 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "ca": 280000004,
+    "env": 280000001,
+    "envcrn": "rehearsal-envcrn",
+    "hook": 280000005,
+    "idp": 280000003,
+    "sa": 280000002
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/sql/v1/organizations/example-organization-id/environments/example-environment-id/databases/example-database-name/tools",
+      "body": "{\"name\":\"ticket-search\",\"spec\":{\"comment\":\"Finds tickets.\",\"connection\":\"ticket-mcp-connection\",\"options\":{\"request_timeout\":\"30\"}}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"sql/v1\",\"kind\":\"Tool\",\"name\":\"ticket-search\",\"spec\":{\"comment\":\"Finds tickets.\",\"connection\":\"ticket-mcp-connection\",\"options\":{\"request_timeout\":\"30\"}},\"status\":{\"phase\":\"ACTIVE\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/sql/v1/organizations/example-organization-id/environments/example-environment-id/databases/example-database-name/tools/ticket-search",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"sql/v1\",\"kind\":\"Tool\",\"name\":\"ticket-search\",\"spec\":{\"comment\":\"Finds tickets.\",\"connection\":\"ticket-mcp-connection\",\"options\":{\"request_timeout\":\"30\"}},\"status\":{\"phase\":\"ACTIVE\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/sql/v1/organizations/example-organization-id/environments/example-environment-id/databases/example-database-name/tools/ticket-search",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/sql/v1/organizations/example-organization-id/environments/example-environment-id/databases/example-database-name/tools/ticket-search",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

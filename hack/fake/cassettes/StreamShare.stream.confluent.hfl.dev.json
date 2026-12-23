@@ -1,0 +1,41 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "ca": 280000004,
+    "env": 280000001,
+    "envcrn": "rehearsal-envcrn",
+    "hook": 280000005,
+    "idp": 280000003,
+    "sa": 280000002
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/cdx/v1/provider-shares",
+      "body": "{\"consumer_restriction\":{\"email\":\"example-email\",\"kind\":\"Email\"},\"delivery_method\":\"EMAIL\",\"resources\":[\"crn://confluent.cloud/organization=example-org/environment=env-123/cloud-cluster=lkc-123/kafka=lkc-123/topic=orders\"]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cloud_cluster\":{\"id\":\"example-id\",\"related\":\"example-related\",\"resource_name\":\"example-resource-name\"},\"consumer_organization_name\":\"Nasdaq\",\"consumer_restriction\":{\"email\":\"example-email\",\"kind\":\"Email\"},\"consumer_user_name\":\"John Doe\",\"delivery_method\":\"EMAIL\",\"id\":270000050,\"invite_expires_at\":\"2006-01-02T15:04:05-07:00\",\"invited_at\":\"2006-01-02T15:04:05-07:00\",\"kind\":\"ProviderShare\",\"provider_user\":{\"id\":\"example-id\",\"related\":\"example-related\",\"resource_name\":\"example-resource-name\"},\"provider_user_name\":\"Jane Doe\",\"redeemed_at\":\"2006-01-02T15:04:05-07:00\",\"service_account\":{\"id\":\"example-id\",\"related\":\"example-related\",\"resource_name\":\"example-resource-name\"},\"status\":{\"phase\":\"ACTIVE\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/cdx/v1/provider-shares/270000050",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"cdx/v1\",\"cloud_cluster\":{\"id\":\"example-id\",\"related\":\"example-related\",\"resource_name\":\"example-resource-name\"},\"consumer_organization_name\":\"Nasdaq\",\"consumer_restriction\":{\"email\":\"example-email\",\"kind\":\"Email\"},\"consumer_user_name\":\"John Doe\",\"delivery_method\":\"EMAIL\",\"id\":270000050,\"invite_expires_at\":\"2006-01-02T15:04:05-07:00\",\"invited_at\":\"2006-01-02T15:04:05-07:00\",\"kind\":\"ProviderShare\",\"provider_user\":{\"id\":\"example-id\",\"related\":\"example-related\",\"resource_name\":\"example-resource-name\"},\"provider_user_name\":\"Jane Doe\",\"redeemed_at\":\"2006-01-02T15:04:05-07:00\",\"service_account\":{\"id\":\"example-id\",\"related\":\"example-related\",\"resource_name\":\"example-resource-name\"},\"status\":{\"phase\":\"ACTIVE\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/cdx/v1/provider-shares/270000050",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/cdx/v1/provider-shares/270000050",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

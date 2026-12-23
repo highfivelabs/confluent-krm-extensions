@@ -2322,6 +2322,140 @@ kinds:
       resource_name: example-resource-name
     display_name: example-display-name
   readiness: fake
+- kind: CustomCodeLogging
+  group: custom.confluent.hfl.dev
+  version: v1alpha1
+  plural: customcodeloggings
+  shape: crud
+  create:
+    method: POST
+    path: /ccl/v1/custom-code-loggings
+  read:
+    method: GET
+    path: /ccl/v1/custom-code-loggings/{id}
+    query:
+      environment: "{environment.id}"
+  update:
+    method: PATCH
+    path: /ccl/v1/custom-code-loggings/{id}
+    query:
+      environment: "{environment.id}"
+  delete:
+    method: DELETE
+    path: /ccl/v1/custom-code-loggings/{id}
+    query:
+      environment: "{environment.id}"
+  id:
+    param: id
+    from: id
+  createOnly:
+  - cloud
+  - region
+  terraform: []
+  sample:
+    cloud: AWS
+    destination_settings:
+      cluster_id: lkc-123
+      kind: Kafka
+      topic: topic-123
+    environment:
+      id: example-id
+      related: example-related
+      resource_name: example-resource-name
+    region: us-west-2
+  serverFields:
+    api_version: ccl/v1
+    kind: CustomCodeLogging
+  readiness: fake
+- kind: StreamShareOptIn
+  group: stream.confluent.hfl.dev
+  version: v1alpha1
+  plural: streamshareoptins
+  shape: settings
+  read:
+    method: GET
+    path: /cdx/v1/opt-in
+  update:
+    method: PATCH
+    path: /cdx/v1/opt-in
+  terraform: []
+  sample:
+    stream_share_enabled: true
+  serverFields:
+    api_version: cdx/v1
+    kind: OptIn
+  readiness: fake
+- kind: StreamShare
+  group: stream.confluent.hfl.dev
+  version: v1alpha1
+  plural: streamshares
+  shape: crud
+  create:
+    method: POST
+    path: /cdx/v1/provider-shares
+  read:
+    method: GET
+    path: /cdx/v1/provider-shares/{id}
+  delete:
+    method: DELETE
+    path: /cdx/v1/provider-shares/{id}
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - resources
+  terraform: []
+  sample:
+    consumer_restriction:
+      email: example-email
+      kind: Email
+    delivery_method: EMAIL
+    resources:
+    - crn://confluent.cloud/organization=example-org/environment=env-123/cloud-cluster=lkc-123/kafka=lkc-123/topic=orders
+  serverFields:
+    api_version: cdx/v1
+    cloud_cluster:
+      id: example-id
+      related: example-related
+      resource_name: example-resource-name
+    consumer_organization_name: Nasdaq
+    consumer_user_name: John Doe
+    invite_expires_at: '2006-01-02T15:04:05-07:00'
+    invited_at: '2006-01-02T15:04:05-07:00'
+    kind: ProviderShare
+    provider_user:
+      id: example-id
+      related: example-related
+      resource_name: example-resource-name
+    provider_user_name: Jane Doe
+    redeemed_at: '2006-01-02T15:04:05-07:00'
+    service_account:
+      id: example-id
+      related: example-related
+      resource_name: example-resource-name
+    status:
+      phase: ACTIVE
+  readiness: fake
+- kind: ApiKeyOrganizationConfiguration
+  group: api.confluent.hfl.dev
+  version: v1alpha1
+  plural: apikeyorganizationconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /iam/v2/api-key-org-settings
+  update:
+    method: PATCH
+    path: /iam/v2/api-key-org-settings
+  envelope: spec
+  bodyEnvelope: spec
+  terraform: []
+  sample:
+    max_expiration_days: 90
+  serverFields:
+    max_expiration_days_is_default: true
+    retention_days_is_default: true
+  readiness: fake
 - kind: KafkaGroupConfig
   group: kafka.confluent.hfl.dev
   version: v1alpha1
@@ -2358,6 +2492,46 @@ kinds:
     kind: example-kind
     metadata:
       self: example-self
+    source: example-source
+    synonyms: []
+  readiness: fake
+- kind: KafkaClusterLinkConfig
+  group: kafka.confluent.hfl.dev
+  version: v1alpha1
+  plural: kafkaclusterlinkconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /kafka/v3/clusters/{cluster_id}/links/{link_name}/configs/{config_name}
+  update:
+    method: PUT
+    path: /kafka/v3/clusters/{cluster_id}/links/{link_name}/configs/{config_name}
+  delete:
+    method: DELETE
+    path: /kafka/v3/clusters/{cluster_id}/links/{link_name}/configs/{config_name}
+  params:
+  - name: cluster_id
+    field: clusterID
+  - name: link_name
+    field: linkName
+  - name: config_name
+    field: configName
+  terraform: []
+  sample:
+    clusterID: example-cluster-id
+    linkName: example-link-name
+    configName: example-config-name
+    value: example-value
+  serverFields:
+    cluster_id: example-cluster-id
+    is_default: true
+    is_read_only: true
+    is_sensitive: true
+    kind: example-kind
+    link_name: example-link-name
+    metadata:
+      self: example-self
+    name: example-name
     source: example-source
     synonyms: []
   readiness: fake
@@ -2400,6 +2574,122 @@ kinds:
     synonyms: []
     topic_name: example-topic-name
   readiness: fake
+- kind: OrganizationConfiguration
+  group: organization.confluent.hfl.dev
+  version: v1alpha1
+  plural: organizationconfigurations
+  shape: settings
+  read:
+    method: GET
+    path: /org/v2/organizations/{id}
+  update:
+    method: PATCH
+    path: /org/v2/organizations/{id}
+  params:
+  - name: id
+    field: organizationID
+  terraform: []
+  sample:
+    organizationID: example-id
+    display_name: example-display-name
+  serverFields:
+    api_version: org/v2
+    kind: Organization
+  readiness: fake
+- kind: FlinkAgentTool
+  group: flink.confluent.hfl.dev
+  version: v1alpha1
+  plural: flinkagenttools
+  shape: crud
+  create:
+    method: POST
+    path: /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{database_name}/tools
+  read:
+    method: GET
+    path: /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{database_name}/tools/{tool_name}
+  delete:
+    method: DELETE
+    path: /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{database_name}/tools/{tool_name}
+  params:
+  - name: organization_id
+    field: organizationID
+  - name: environment_id
+    field: environmentID
+  - name: database_name
+    field: databaseName
+  id:
+    param: tool_name
+    from: name
+  terraform: []
+  sample:
+    organizationID: example-organization-id
+    environmentID: example-environment-id
+    databaseName: example-database-name
+    name: ticket-search
+    spec:
+      connection: ticket-mcp-connection
+      comment: Finds tickets.
+      options:
+        request_timeout: '30'
+  serverFields:
+    api_version: sql/v1
+    kind: Tool
+    status:
+      phase: ACTIVE
+  readiness: fake
+- kind: FlinkAgent
+  group: flink.confluent.hfl.dev
+  version: v1alpha1
+  plural: flinkagents
+  shape: crud
+  create:
+    method: POST
+    path: /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents
+  read:
+    method: GET
+    path: /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name}
+  update:
+    method: PUT
+    path: /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name}
+    carry:
+    - name
+    - metadata.resource_version
+  delete:
+    method: DELETE
+    path: /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name}
+  params:
+  - name: organization_id
+    field: organizationID
+  - name: environment_id
+    field: environmentID
+  - name: kafka_cluster_id
+    field: kafkaClusterID
+  id:
+    param: agent_name
+    from: name
+  createOnly:
+  - name
+  terraform: []
+  sample:
+    organizationID: example-organization-id
+    environmentID: example-environment-id
+    kafkaClusterID: example-kafka-cluster-id
+    metadata:
+      labels:
+        team: orders
+    name: order-triage
+    spec:
+      model: triage_model
+      prompt: Sort each order by urgency.
+      tools:
+      - ticket-search
+  serverFields:
+    api_version: sql/v1
+    environment_id: example-environment-id
+    kind: Agent
+    organization_id: 00000000-0000-0000-0000-000000000000
+    status: {}
+  readiness: fake
 - kind: UsmConnectCluster
   group: usm.confluent.hfl.dev
   version: v1alpha1
@@ -2434,6 +2724,32 @@ kinds:
     kind: ConnectCluster
     management_mode: CLOUD_MANAGED
     usm_kafka_cluster_id: usmkc-00000
+  readiness: fake
+- kind: UsmConnectClusterManagementMode
+  group: usm.confluent.hfl.dev
+  version: v1alpha1
+  plural: usmconnectclustermanagementmodes
+  shape: settings
+  read:
+    method: GET
+    path: /usm/v1/connect-clusters/{id}/management-mode
+    query:
+      environment: "{environment}"
+  update:
+    method: PUT
+    path: /usm/v1/connect-clusters/{id}/management-mode
+    query:
+      environment: "{environment}"
+  params:
+  - name: id
+    field: connectClusterID
+  queryFields:
+  - environment
+  terraform: []
+  sample:
+    connectClusterID: example-id
+    environment: example-environment
+    management_mode: CLOUD_MANAGED
   readiness: fake
 - kind: UsmKafkaCluster
   group: usm.confluent.hfl.dev

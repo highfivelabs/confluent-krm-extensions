@@ -45,8 +45,33 @@ overrides:
   apiResources:
     /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}: KafkaGroupConfig
     /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}: KafkaTopicConfig
+    /kafka/v3/clusters/{cluster_id}/links/{link_name}/configs/{config_name}: KafkaClusterLinkConfig
     /usm/v1/connect-clusters/{id}: UsmConnectCluster
+    /usm/v1/connect-clusters/{id}/management-mode: UsmConnectClusterManagementMode
     /usm/v1/kafka-clusters/{id}: UsmKafkaCluster
+    # Organization-wide settings: one object of each per organization.
+    /iam/v2/api-key-org-settings: ApiKeyOrganizationConfiguration
+    /org/v2/organizations/{id}: OrganizationConfiguration
+    # Stream Sharing: the organization's opt-in, and an invitation to read topics.
+    /cdx/v1/opt-in: StreamShareOptIn
+    /cdx/v1/provider-shares/{id}: StreamShare
+    # Where the logs of custom connectors and Flink UDFs go.
+    /ccl/v1/custom-code-loggings/{id}: CustomCodeLogging
+    # Streaming Agents, on the region's Flink endpoint (README).
+    /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name}: FlinkAgent
+    /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{database_name}/tools/{tool_name}: FlinkAgentTool
+  # Samples where the spec requires no field, or gives only its own prose.
+  apiSamples:
+    /cdx/v1/opt-in: {stream_share_enabled: true}
+    /iam/v2/api-key-org-settings: {max_expiration_days: 90}
+    /cdx/v1/provider-shares/{id}: {resources: ["crn://confluent.cloud/organization=example-org/environment=env-123/cloud-cluster=lkc-123/kafka=lkc-123/topic=orders"]}
+    /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name}:
+      name: order-triage
+      metadata: {labels: {team: orders}}
+      spec: {model: triage_model, prompt: Sort each order by urgency., tools: [ticket-search]}
+    /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{database_name}/tools/{tool_name}:
+      name: ticket-search
+      spec: {connection: ticket-mcp-connection, comment: Finds tickets., options: {request_timeout: "30"}}
   # Confluent never reads a webhook integration's URL back (the live run of
   # 2026-11-20 read target = {kind: Webhook} after sending the url), so it
   # is not compared for drift; it is sent when the spec changes (HFL-675).
@@ -62,8 +87,8 @@ overrides:
   # is that host and whose Secret holds that endpoint's API key (README,
   # "Data-plane kinds"). Kept out: what Confluent for Kubernetes covers
   # (schemas, schema exporters), what only reads (contexts, cluster config,
-  # compatibility checks), and the rest of Flink SQL (/sql/v1, statements
-  # and connections aside).
+  # compatibility checks), and what is left of Flink SQL (the
+  # organization-wide agent list, which only reads).
   excludePathPrefixes:
   - /exporters
   - /subjects
@@ -71,8 +96,6 @@ overrides:
   - /compatibility
   - /contexts
   - /clusterconfig
-  - /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents
-  - /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{database_name}/tools
   - /sql/v1/organizations/{organization_id}/environments/{environment_id}/agents
   - /query/v1
   map:
@@ -119,10 +142,12 @@ overrides:
     confluent_business_metadata_binding: /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/businessmetadata/{bmName}
   kindNames:
     /pim/v2/integrations/{id}: ProviderIntegrationV2
+  # A Connect cluster's management mode, whose body has no environment.
   # Disaster-recovery switchover: every call but the create needs
   # ?environment=<env id>, which the body carries only inside a CRN
   # (parent_resource_crn, environment_crn): the spec names it again.
   queryFields:
+    /usm/v1/connect-clusters/{id}/management-mode: [environment]
     /switchover/v1/switchover-endpoints/{id}: [environment]
     /switchover/v1/switchover-pairs/{id}: [environment]
   # A Kafka ACL is a link: made by POST .../acls, found in the cluster's
@@ -186,6 +211,8 @@ overrides:
     /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/tags/{tagName}: typeName
     /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/businessmetadata/{bmName}: typeName
     /sql/v1/organizations/{organization_id}/environments/{environment_id}/statements/{statement_name}: name
+    /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name}: name
+    /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{database_name}/tools/{tool_name}: name
     /sql/v1/organizations/{organization_id}/environments/{environment_id}/connections/{connection_name}: name
     /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/materialized-tables/{table_name}: name
     /catalog/v1/types/tagdefs/{tagName}: name
@@ -194,6 +221,7 @@ overrides:
   createOnly:
     # A materialized table is named once; its PUT names it as the read does.
     /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/materialized-tables/{table_name}: [name]
+    /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name}: [name]
     # A binding's business metadata is named once; the update names it so.
     /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/businessmetadata/{bmName}: [typeName]
     /dek-registry/v1/keks/{name}: [name, kmsType, kmsKeyId, deleted]
@@ -214,7 +242,10 @@ overrides:
     # A materialized table is too (resource_flink_materialized_table.go:
     # GET, change the spec, PUT the table with what the read answered).
     /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/materialized-tables/{table_name}: {response: "", request: ""}
+    /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name}: {response: "", request: ""}
+    /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{database_name}/tools/{tool_name}: {response: "", request: ""}
   carry:
+    /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/agents/{agent_name}: [name, metadata.resource_version]
     /sql/v1/organizations/{organization_id}/environments/{environment_id}/statements/{statement_name}: [name, metadata.resource_version]
     /sql/v1/organizations/{organization_id}/environments/{environment_id}/connections/{connection_name}: [name]
     /sql/v1/organizations/{organization_id}/environments/{environment_id}/databases/{kafka_cluster_id}/materialized-tables/{table_name}: [name, metadata.resource_version]

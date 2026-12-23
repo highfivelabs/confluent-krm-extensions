@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
+	"github.com/highfivelabs/krm-rest-runtime/kindtest"
 	"github.com/highfivelabs/krm-rest-runtime/reconciler"
 	"github.com/highfivelabs/krm-rest-runtime/rest"
 )
@@ -66,29 +67,100 @@ func TestSettingsAreSentWithTheSecretOnes(t *testing.T) {
 	}
 }
 
-// A masked secret is not a difference; any other setting is.
+// A masked secret is not a difference; any other setting is. A changed spec
+// has a write-only field in any case, so it is written, and a setting that was
+// taken out of it goes.
 func TestConnectorAnswers(t *testing.T) {
 	const answer = `{"name":"orders","type":"sink","tasks":[],"config":{"cloud.provider":"aws","connector.class":"GcsSink","tasks.max":"1","kafka.api.secret":"****************"}}`
-	for spec, drift := range map[string]string{
-		`{"config":{"connector.class":"GcsSink","tasks.max":"1"}}`:                 "",
-		`{"config":{"connector.class":"GcsSink","kafka.api.secret":"s"}}`:          "",
-		`{"config":{"connector.class":"GcsSink","tasks.max":"2"}}`:                 "config.tasks.max",
-		`{"config":{"connector.class":"GcsSink","topics":"orders"}}`:               "config.topics",
-		`{"config":{"connector.class":"GcsSink"},"secret_config":"{\"a\":\"b\"}"}`: "",
-	} {
-		body := decode(t, spec)
-		got, err := exchanged(t, "Connector", body, http.MethodGet, answer, nil)
+	for _, kind := range []string{"Connector", "UsmConnector"} {
+		k := kindOf(t, kind)
+		for spec, drift := range map[string]string{
+			`{"config":{"connector.class":"GcsSink","tasks.max":"1"}}`:        "",
+			`{"config":{"connector.class":"GcsSink","kafka.api.secret":"s"}}`: "",
+			`{"config":{"connector.class":"GcsSink","tasks.max":"2"}}`:        "config.tasks.max",
+			`{"config":{"connector.class":"GcsSink","topics":"orders"}}`:      "config.topics",
+		} {
+			body := decode(t, spec)
+			got, err := exchanged(t, kind, body, http.MethodGet, answer, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if text, _ := json.Marshal(got); strings.Contains(string(text), `"s"`) {
+				t.Errorf("the answer, which goes in the status, shows the secret: %s", text)
+			}
+			if d := reconciler.Drift(body, got, k.IsWriteOnly); d != drift {
+				t.Errorf("%s: %s: drift %q, want %q", kind, spec, d, drift)
+			}
+			if !k.IsWriteOnly("config.name") || body["config"].(map[string]any)["name"] != "orders" {
+				t.Errorf("%s: %s: no write-only field: a setting taken out would stay", kind, spec)
+			}
+		}
+	}
+}
+
+// What is in spec.secret_config is hidden, also where the API shows it.
+func TestSecretSettingsAreHidden(t *testing.T) {
+	const answer = `{"name":"orders","config":{"connector.class":"Custom","password":"hunter2","other":"shown"}}`
+	for _, method := range []string{http.MethodGet, http.MethodPut} {
+		var sent map[string]any
+		got, err := exchanged(t, "Connector", decode(t, `{"config":{"connector.class":"Custom"},"secret_config":"{\"password\":\"hunter2\"}"}`), method, answer, &sent)
 		if err != nil {
 			t.Fatal(err)
 		}
-		skip := func(f string) bool { return f == "secret_config" }
-		if text, _ := json.Marshal(got); strings.Contains(string(text), `"s"`) {
-			t.Errorf("the answer, which goes in the status, shows the secret: %s", text)
+		if want := decode(t, `{"name":"orders","config":{"connector.class":"Custom","password":"****","other":"shown"}}`); !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: answer %v, want %v", method, got, want)
 		}
-		if d := reconciler.Drift(body, got, skip); d != drift {
-			t.Errorf("%s: drift %q, want %q", spec, d, drift)
+		if method == http.MethodPut && sent["password"] != "hunter2" {
+			t.Errorf("sent %v", sent)
 		}
 	}
+}
+
+// The controllers, and an MCP dry run, send what the hooks make of a manifest.
+func TestManifestIsSentWithHooks(t *testing.T) {
+	f, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct{ kind, spec, method, sent string }{
+		{"Connector", `{"environmentID":"env-1","kafkaClusterID":"lkc-1","connectorName":"orders","config":{"connector.class":"GcsSink"},"secretRefs":{"secret_config":{"name":"s","key":"config"}}}`,
+			http.MethodPut, `{"name":"orders","connector.class":"GcsSink","password":"p"}`},
+		{"UsmConnector", `{"environment":"env-1","connectClusterID":"lcc-1","connectorName":"orders","config":{"connector.class":"X"}}`,
+			http.MethodPut, `{"name":"orders","connector.class":"X"}`},
+		{"KafkaClusterLink", `{"clusterID":"lkc-1","linkName":"l","source_cluster_id":"lkc-2","secretRefs":{"secret_configs":{"name":"s","key":"config"}}}`,
+			http.MethodPost, `{"source_cluster_id":"lkc-2","configs":[{"name":"password","value":"p"}]}`},
+	} {
+		k := kindOf(t, c.kind)
+		run, err := kindtest.RunManifest(t.Context(), f, Vendor, Hooks, []map[string]any{
+			{"apiVersion": "v1", "kind": "Secret", "metadata": map[string]any{"name": "s"}, "stringData": map[string]any{"config": `{"password":"p"}`}},
+			{"apiVersion": k.Group + "/" + k.Version, "kind": c.kind, "metadata": map[string]any{"name": "x"}, "spec": decode(t, c.spec)},
+		}, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(run.Objects) != 1 || !run.Objects[0].Ready {
+			t.Fatalf("%s: %+v", c.kind, run)
+		}
+		calls := run.Objects[0].Create
+		if last := calls[len(calls)-1]; last.Method != c.method || !reflect.DeepEqual(last.Body, any(decode(t, c.sent))) {
+			t.Errorf("%s: sent %s %v, want %s %s", c.kind, last.Method, last.Body, c.method, c.sent)
+		}
+	}
+}
+
+func kindOf(t *testing.T, name string) *descriptor.Kind {
+	t.Helper()
+	f, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range f.Kinds {
+		if f.Kinds[i].Kind == name {
+			return &f.Kinds[i]
+		}
+	}
+	t.Fatalf("no kind %s", name)
+	return nil
 }
 
 // exchanged is what a kind's hooks make of a read that is answered now and,

@@ -33,21 +33,39 @@ var Hooks = map[string][]reconciler.Hook{
 // and restarted, at every sync.
 func connectorConfig(_ context.Context, api *rest.Client, _ *descriptor.Kind, params map[string]string, body map[string]any) error {
 	config, _ := body["config"].(map[string]any)
-	whole := map[string]any{"name": params["connector_name"]}
+	if config == nil {
+		config = map[string]any{}
+		body["config"] = config
+	}
+	// Write-only in types.yaml, and always there: a changed spec is then
+	// written even where nothing differs, so a setting taken out of it goes.
+	if _, ok := config["name"]; !ok {
+		config["name"] = params["connector_name"]
+	}
+	whole := map[string]any{}
 	for k, v := range config {
 		whole[k] = v
 	}
+	var secret []string
 	if err := addSecrets(body, "secret_config", func(name, value string) error {
 		if _, twice := config[name]; twice {
 			return fmt.Errorf("%s is in spec.config too", name)
 		}
 		whole[name] = value
+		secret = append(secret, name)
 		return nil
 	}); err != nil {
 		return err
 	}
 	through(api, func(*http.Request) (any, error) { return whole, nil }, func(answer map[string]any) {
 		read, _ := answer["config"].(map[string]any)
+		// The API hides those it knows to be secret. A custom connector's
+		// plugin says which are, and can have left one out.
+		for _, name := range secret {
+			if _, ok := read[name]; ok {
+				read[name] = "****"
+			}
+		}
 		for k := range config {
 			// Compared as it is read, and never the other way: the answer
 			// goes in the status.
@@ -103,12 +121,9 @@ func linkConfigs(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[
 }
 
 // addSecrets gives add each setting of body's field, the text of a JSON
-// object of strings that came from a Secret. The field is then in the body
-// in any case: it is write-only, so a changed spec is always written, and a
-// setting that was taken out of it goes.
+// object of strings that came from a Secret.
 func addSecrets(body map[string]any, field string, add func(name, value string) error) error {
 	text, _ := body[field].(string)
-	body[field] = text
 	if text == "" {
 		return nil
 	}

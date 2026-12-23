@@ -2939,6 +2939,7 @@ kinds:
   - name: connector_name
     field: connectorName
   writeOnly:
+  - config.name
   - secret_config
   terraform:
   - confluent_connector
@@ -3030,6 +3031,8 @@ kinds:
     field: connectClusterID
   - name: connector_name
     field: connectorName
+  writeOnly:
+  - config.name
   terraform: []
   sample:
     environment: env-123

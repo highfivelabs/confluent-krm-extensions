@@ -270,7 +270,8 @@ spec:
 
 The connector is written again when the spec or the Secret changes. The API
 answers a secret setting as asterisks, so a change made elsewhere to one is
-not seen. Deleting the object deletes the connector, and with it the offsets
+not seen. Whatever is in `secret_config` is hidden in the status, also where a
+custom connector's plugin does not say that it is secret. Deleting the object deletes the connector, and with it the offsets
 it had reached. Pausing and resuming are not done.
 
 `UsmConnector` is the same for a Connect cluster of your own that is

@@ -22,6 +22,8 @@ fields:
   config:
     type: object
     additionalProperties: {type: string}
+# hooks.go adds it.
+writeOnly: [config.name]
 required: [config]
 sample:
   environment: env-123

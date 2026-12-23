@@ -25,7 +25,8 @@ fields:
     additionalProperties: {type: string}
   secret_config:
     type: string
-writeOnly: [secret_config]
+# config.name: hooks.go adds it.
+writeOnly: [config.name, secret_config]
 required: [config]
 sample:
   environmentID: env-123

@@ -622,7 +622,9 @@ kinds:
     param: id
     from: id
   createOnly:
+  - byok
   - cloud
+  - default_pool
   - enable_ai
   - network
   - region
@@ -639,7 +641,7 @@ kinds:
       resource_name: example-resource-name
     max_cfu: 5
     region: us-west-1
-  readiness: live
+  readiness: fake
 - kind: FlinkComputePoolConfig
   group: flink.confluent.hfl.dev
   version: v1alpha1
@@ -2319,6 +2321,154 @@ kinds:
       related: example-related
       resource_name: example-resource-name
     display_name: example-display-name
+  readiness: fake
+- kind: KafkaGroupConfig
+  group: kafka.confluent.hfl.dev
+  version: v1alpha1
+  plural: kafkagroupconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}
+  update:
+    method: PUT
+    path: /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}
+  delete:
+    method: DELETE
+    path: /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}
+  params:
+  - name: cluster_id
+    field: clusterID
+  - name: group_id
+    field: groupID
+  - name: name
+    field: name
+  terraform: []
+  sample:
+    clusterID: example-cluster-id
+    groupID: example-group-id
+    name: example-name
+    value: example-value
+  serverFields:
+    cluster_id: example-cluster-id
+    group_id: example-group-id
+    is_default: true
+    is_read_only: true
+    is_sensitive: true
+    kind: example-kind
+    metadata:
+      self: example-self
+    source: example-source
+    synonyms: []
+  readiness: fake
+- kind: KafkaTopicConfig
+  group: kafka.confluent.hfl.dev
+  version: v1alpha1
+  plural: kafkatopicconfigs
+  shape: upsert
+  read:
+    method: GET
+    path: /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}
+  update:
+    method: PUT
+    path: /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}
+  delete:
+    method: DELETE
+    path: /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}
+  params:
+  - name: cluster_id
+    field: clusterID
+  - name: topic_name
+    field: topicName
+  - name: name
+    field: name
+  terraform: []
+  sample:
+    clusterID: example-cluster-id
+    topicName: example-topic-name
+    name: example-name
+    value: example-value
+  serverFields:
+    cluster_id: example-cluster-id
+    is_default: true
+    is_read_only: true
+    is_sensitive: true
+    kind: example-kind
+    metadata:
+      self: example-self
+    source: example-source
+    synonyms: []
+    topic_name: example-topic-name
+  readiness: fake
+- kind: UsmConnectCluster
+  group: usm.confluent.hfl.dev
+  version: v1alpha1
+  plural: usmconnectclusters
+  shape: crud
+  create:
+    method: POST
+    path: /usm/v1/connect-clusters
+  read:
+    method: GET
+    path: /usm/v1/connect-clusters/{id}
+    query:
+      environment: "{environment.id}"
+  delete:
+    method: DELETE
+    path: /usm/v1/connect-clusters/{id}
+    query:
+      environment: "{environment.id}"
+  id:
+    param: id
+    from: id
+  terraform: []
+  sample:
+    confluent_platform_connect_cluster_id: connect-group-xyz123
+    environment:
+      id: example-id
+      related: example-related
+      resource_name: example-resource-name
+    kafka_cluster_id: 4k0R9d1GTS5tI9f4Y2xZ0Q
+  serverFields:
+    api_version: usm/v1
+    kind: ConnectCluster
+    management_mode: CLOUD_MANAGED
+    usm_kafka_cluster_id: usmkc-00000
+  readiness: fake
+- kind: UsmKafkaCluster
+  group: usm.confluent.hfl.dev
+  version: v1alpha1
+  plural: usmkafkaclusters
+  shape: crud
+  create:
+    method: POST
+    path: /usm/v1/kafka-clusters
+  read:
+    method: GET
+    path: /usm/v1/kafka-clusters/{id}
+    query:
+      environment: "{environment.id}"
+  delete:
+    method: DELETE
+    path: /usm/v1/kafka-clusters/{id}
+    query:
+      environment: "{environment.id}"
+  id:
+    param: id
+    from: id
+  terraform: []
+  sample:
+    cloud: AWS
+    confluent_platform_kafka_cluster_id: 4k0R9d1GTS5tI9f4Y2xZ0Q
+    display_name: My-Prod-CP-Cluster
+    environment:
+      id: example-id
+      related: example-related
+      resource_name: example-resource-name
+    region: us-east-1
+  serverFields:
+    api_version: usm/v1
+    kind: KafkaCluster
   readiness: fake
 - kind: CatalogEntityAttributes
   group: catalog.confluent.hfl.dev

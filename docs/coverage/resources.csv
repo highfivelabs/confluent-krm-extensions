@@ -37,12 +37,12 @@ iam,/iam/v2/sso/group-mappings/{id},crud,confluent_group_mapping,,GroupMapping
 kafka-quotas,/kafka-quotas/v1/client-quotas/{id},crud,confluent_kafka_client_quota,,KafkaClientQuota
 kafka,/kafka/v3/clusters/{cluster_id}/acls,assoc,confluent_kafka_acl,,KafkaAcl
 kafka,/kafka/v3/clusters/{cluster_id}/broker-configs/{name},upsert,confluent_kafka_cluster_config,,KafkaClusterConfig
-kafka,/kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name},upsert,,,
+kafka,/kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name},upsert,,,KafkaGroupConfig
 kafka,/kafka/v3/clusters/{cluster_id}/links/{link_name},crud,,,
 kafka,/kafka/v3/clusters/{cluster_id}/links/{link_name}/configs/{config_name},upsert,,,
 kafka,/kafka/v3/clusters/{cluster_id}/links/{link_name}/mirrors/{mirror_topic_name},crud,confluent_kafka_mirror_topic,,KafkaMirrorTopic
 kafka,/kafka/v3/clusters/{cluster_id}/topics/{topic_name},crud,,,KafkaMirrorTopic
-kafka,/kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name},upsert,,,
+kafka,/kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name},upsert,,,KafkaTopicConfig
 ksqldbcm,/ksqldbcm/v2/clusters/{id},crud,confluent_ksql_cluster,,KsqlCluster
 mode,/mode,settings,confluent_schema_registry_cluster_mode,,SchemaRegistryClusterMode
 mode,/mode/{subject},upsert,confluent_subject_mode,,SubjectMode
@@ -79,6 +79,6 @@ tableflow,/tableflow/v1/catalog-integrations/{id},crud,confluent_catalog_integra
 tableflow,/tableflow/v1/tableflow-topics/{display_name},crud,confluent_tableflow_topic,,TableflowTopic
 usm,/usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name},crud,,,
 usm,/usm/v1/connect-clusters/{connect_cluster_id}/connectors/{connector_name}/config,settings,,,
-usm,/usm/v1/connect-clusters/{id},crud,,,
+usm,/usm/v1/connect-clusters/{id},crud,,,UsmConnectCluster
 usm,/usm/v1/connect-clusters/{id}/management-mode,settings,,,
-usm,/usm/v1/kafka-clusters/{id},crud,,,
+usm,/usm/v1/kafka-clusters/{id},crud,,,UsmKafkaCluster

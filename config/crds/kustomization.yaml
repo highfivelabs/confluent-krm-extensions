@@ -35,7 +35,9 @@ resources:
 - kafka.confluent.hfl.dev_kafkaclientquotas.yaml
 - kafka.confluent.hfl.dev_kafkaclusterconfigs.yaml
 - kafka.confluent.hfl.dev_kafkaclusters.yaml
+- kafka.confluent.hfl.dev_kafkagroupconfigs.yaml
 - kafka.confluent.hfl.dev_kafkamirrortopics.yaml
+- kafka.confluent.hfl.dev_kafkatopicconfigs.yaml
 - ksql.confluent.hfl.dev_ksqlclusters.yaml
 - network.confluent.hfl.dev_networklinkendpoints.yaml
 - network.confluent.hfl.dev_networklinkservices.yaml
@@ -65,3 +67,5 @@ resources:
 - tag.confluent.hfl.dev_tagbindings.yaml
 - tag.confluent.hfl.dev_tags.yaml
 - transit.confluent.hfl.dev_transitgatewayattachments.yaml
+- usm.confluent.hfl.dev_usmconnectclusters.yaml
+- usm.confluent.hfl.dev_usmkafkaclusters.yaml

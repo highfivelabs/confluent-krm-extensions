@@ -1,0 +1,38 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "env": 280000001,
+    "envcrn": "rehearsal-envcrn",
+    "sa": 280000002
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/usm/v1/kafka-clusters",
+      "body": "{\"cloud\":\"AWS\",\"confluent_platform_kafka_cluster_id\":\"4k0R9d1GTS5tI9f4Y2xZ0Q\",\"display_name\":\"My-Prod-CP-Cluster\",\"environment\":{\"id\":\"example-id\",\"related\":\"example-related\",\"resource_name\":\"example-resource-name\"},\"region\":\"us-east-1\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"usm/v1\",\"cloud\":\"AWS\",\"confluent_platform_kafka_cluster_id\":\"4k0R9d1GTS5tI9f4Y2xZ0Q\",\"display_name\":\"My-Prod-CP-Cluster\",\"environment\":{\"id\":\"example-id\",\"related\":\"example-related\",\"resource_name\":\"example-resource-name\"},\"id\":270000002,\"kind\":\"KafkaCluster\",\"region\":\"us-east-1\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/usm/v1/kafka-clusters/270000002?environment=example-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"api_version\":\"usm/v1\",\"cloud\":\"AWS\",\"confluent_platform_kafka_cluster_id\":\"4k0R9d1GTS5tI9f4Y2xZ0Q\",\"display_name\":\"My-Prod-CP-Cluster\",\"environment\":{\"id\":\"example-id\",\"related\":\"example-related\",\"resource_name\":\"example-resource-name\"},\"id\":270000002,\"kind\":\"KafkaCluster\",\"region\":\"us-east-1\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/usm/v1/kafka-clusters/270000002?environment=example-id",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/usm/v1/kafka-clusters/270000002?environment=example-id",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ terraform:
 specs:
 - file: specs/confluent.yaml
   url: https://docs.confluent.io/cloud/current/openapi.yaml
-  sha256: 4d79d073584e150898b619c6503f29735a4afd81acc02712681acc33f4b604b3
+  sha256: 062812e3bf4e6309dfc72b1084934181dcab54027a07c220ddaa00c0691282f6
 # Required query parameters filled from the spec: Confluent Cloud reads,
 # updates and deletes most resources only with ?environment=<the spec's
 # environment.id> (and Tableflow's with ?spec.kafka_cluster=...).
@@ -41,6 +41,12 @@ hardBlocks:
     Not an API resource: it reads existing resources and writes Terraform
     configuration and state for them, on the machine running Terraform.
 overrides:
+  # Kafka REST exposes these per-setting APIs without standalone Terraform types.
+  apiResources:
+    /kafka/v3/clusters/{cluster_id}/groups/{group_id}/configs/{name}: KafkaGroupConfig
+    /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}: KafkaTopicConfig
+    /usm/v1/connect-clusters/{id}: UsmConnectCluster
+    /usm/v1/kafka-clusters/{id}: UsmKafkaCluster
   # Confluent never reads a webhook integration's URL back (the live run of
   # 2026-11-20 read target = {kind: Webhook} after sending the url), so it
   # is not compared for drift; it is sent when the spec changes (HFL-675).
@@ -113,10 +119,6 @@ overrides:
     confluent_business_metadata_binding: /catalog/v1/entity/type/{typeName}/name/{qualifiedName}/businessmetadata/{bmName}
   kindNames:
     /pim/v2/integrations/{id}: ProviderIntegrationV2
-  excludePaths:
-  # Unified Stream Manager registers clusters outside Confluent Cloud; it
-  # only shares words with confluent_kafka_cluster_config.
-  - /usm/v1/kafka-clusters/{id}
   # Disaster-recovery switchover: every call but the create needs
   # ?environment=<env id>, which the body carries only inside a CRN
   # (parent_resource_crn, environment_crn): the spec names it again.
@@ -161,6 +163,8 @@ overrides:
   # The spec gives the client-quota create body as an example only, without a
   # schema; the body is the same {spec: ClientQuotaSpec} the update takes.
   extraFields:
+    /kafka/v3/clusters/{cluster_id}/topics/{topic_name}/configs/{name}:
+      value: {type: string, required: true}
     /kafka-quotas/v1/client-quotas/{id}:
       spec:
         $ref: '#/components/schemas/kafka-quotas.v1.ClientQuotaSpec'

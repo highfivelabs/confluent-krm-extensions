@@ -59,21 +59,6 @@
     "target": "Confluent Cloud trial",
     "lastPass": "2026-11-20T23:56:38Z"
   },
-  "FlinkComputePool.flink.confluent.hfl.dev": {
-    "result": "pass",
-    "steps": [
-      "create",
-      "read",
-      "update",
-      "drift",
-      "delete",
-      "gone"
-    ],
-    "run": "hfl-live-2611202356-ee33",
-    "date": "2026-11-20T23:57:25Z",
-    "target": "Confluent Cloud trial",
-    "lastPass": "2026-11-20T23:57:25Z"
-  },
   "IdentityPool.identity.confluent.hfl.dev": {
     "result": "pass",
     "steps": [

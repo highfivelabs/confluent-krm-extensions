@@ -10,11 +10,11 @@
  },
  "join": "types.yaml terraform",
  "counts": {
-  "ours": 62,
-  "matched": 10,
-  "references": 9,
-  "referencesOur": 9,
-  "handExamples": 8,
+  "ours": 65,
+  "matched": 11,
+  "references": 10,
+  "referencesOur": 10,
+  "handExamples": 9,
   "notTested": 0
  },
  "entries": [
@@ -716,6 +716,76 @@
   },
   {
    "ours": {
+    "kind": "RoleBinding",
+    "group": "role.confluent.hfl.dev"
+   },
+   "facts": {
+    "terraform": "confluent_role_binding",
+    "group": "confluent.crossplane.io",
+    "version": "v1alpha1",
+    "kind": "RoleBinding",
+    "tested": true,
+    "generated": true,
+    "externalName": {
+     "style": "provider",
+     "expr": "config.IdentifierFromProvider",
+     "at": "config/external_name.go:20"
+    },
+    "references": [
+     {
+      "field": "principal",
+      "target": "confluent_service_account",
+      "targetKind": "confluent.crossplane.io/ServiceAccount",
+      "extractor": "common.ExtractPrincipalIDFuncPath",
+      "source": "both",
+      "at": "config/confluent_role_binding/config.go:17"
+     }
+    ],
+    "async": {
+     "at": "config/confluent_role_binding/config.go:13"
+    },
+    "examples": [
+     {
+      "id": "confluent/v1alpha1/rolebinding",
+      "at": "examples-generated/confluent/rolebinding.yaml",
+      "origin": "generated",
+      "fields": [
+       "crn_pattern",
+       "role_name"
+      ],
+      "refFields": [
+       "principal"
+      ]
+     },
+     {
+      "at": "examples/rolebinding/rolebinding.yaml",
+      "origin": "hand",
+      "fields": [
+       "crn_pattern",
+       "principal",
+       "role_name"
+      ],
+      "values": {
+       "crn_pattern": "crn://confluent.cloud/organization=${data.confluent_org_id}/environment=${data.confluent_environment_id}/cloud-cluster=${data.confluent_kafka_cluster_id}",
+       "principal": "${data.confluent_principal}",
+       "role_name": "CloudClusterAdmin"
+      }
+     }
+    ],
+    "renamed": {
+     "kind": "RoleBinding",
+     "shortGroup": "confluent",
+     "at": "config/confluent_role_binding/config.go:12"
+    }
+   },
+   "targetsOurs": {
+    "confluent_service_account": [
+     "service.confluent.hfl.dev/ServiceAccount"
+    ]
+   }
+  },
+  {
+   "ours": {
     "kind": "ServiceAccount",
     "group": "service.confluent.hfl.dev"
    },
@@ -773,6 +843,7 @@
   "catalog.confluent.hfl.dev/CatalogEntityAttributes",
   "catalog.confluent.hfl.dev/CatalogIntegration",
   "connect.confluent.hfl.dev/ConnectArtifact",
+  "connect.confluent.hfl.dev/Connector",
   "custom.confluent.hfl.dev/CustomConnectorPlugin",
   "custom.confluent.hfl.dev/CustomConnectorPluginVersion",
   "dns.confluent.hfl.dev/DnsForwarder",
@@ -789,6 +860,7 @@
   "ip.confluent.hfl.dev/IpFilter",
   "ip.confluent.hfl.dev/IpGroup",
   "kafka.confluent.hfl.dev/KafkaClientQuota",
+  "kafka.confluent.hfl.dev/KafkaClusterLink",
   "kafka.confluent.hfl.dev/KafkaMirrorTopic",
   "ksql.confluent.hfl.dev/KsqlCluster",
   "network.confluent.hfl.dev/Network",
